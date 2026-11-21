@@ -116,3 +116,17 @@
     mission tasks, scoring, and safety requirements. Never reproduce rubric
     tables, mission descriptions, or specification text. Paraphrase, cite the
     section, and link to the official manual. Verify the copyright page.
+
+- id: mate-angelfish
+  use: adapt
+  title: "AngelFish ROV educational resources (MATE Educational Resources)"
+  author: "Marine Advanced Technology Education (MATE) Center, now part of the Marine Technology Society"
+  year: 2023
+  licence: "CC BY-NC-SA 4.0"
+  licence_url: "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  link_label: "original slides"
+  notes: >-
+    The slide decks carry this licence on their second slide (download, modify and share with credit,
+    keep the licence slide, no commercial use, share alike). Read 2026-11-20 from the links in SeaMATE's
+    AngelFish General Guide. The Google Docs and PDFs in the guide have not been checked for the same
+    notice, so they are linked to, not copied.

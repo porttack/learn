@@ -158,6 +158,21 @@
     library of lesson cards covering water physics, electricity, control,
     software, and ocean science.
 
+- id: rov
+  banner: /assets/img/rov/banner.png
+  banner_alt: "ROV Scout: a yellow frame ROV with two thrusters and a tether"
+  title: "ROV Scout Journey"
+  collection: rov
+  url: /rov/
+  item_label: "Session"
+  suggest_edits: true
+  blurb: >-
+    Eleven four-hour sessions for a first MATE ROV team: build an AngelFish
+    ROV from SeaMATE's kit and materials, test it in the pool, then add a
+    float, props, leadership roles and a final presentation. A teacher's
+    plan for each session, with the slide decks, documents and standards
+    PDFs it uses.
+
 - id: openscad
   banner: /assets/img/openscad/banner.png
   banner_alt: "OpenSCAD: a yellow washer with bolt holes next to a few lines of OpenSCAD code"

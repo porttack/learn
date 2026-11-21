@@ -1,0 +1,20 @@
+- id: 1
+  hue: 200
+  title: "Meet the ROV and build the body"
+  blurb: "Fly a quick ROV on day one, then build the frame, name the company and learn the basic electronics."
+  sessions: [1, 2]
+- id: 2
+  hue: 28
+  title: "Power, control and propulsion"
+  blurb: "Wire the power, build the control box, connect the tether and motors, then learn to find a fault and test in the pool."
+  sessions: [3, 4]
+- id: 3
+  hue: 150
+  title: "Pool, payload, props and the float"
+  blurb: "Add a payload, practice the mission tasks with props, then design, build and test the float."
+  sessions: [5, 6, 7, 8]
+- id: 4
+  hue: 345
+  title: "Lead, rehearse and show"
+  blurb: "Run the company with real roles, write it up, rehearse the mission and the presentation, then show it."
+  sessions: [9, 10, 11]

@@ -2364,3 +2364,22 @@ html.show-key .movie-page .movie-key { display: block; }
   .movie-page .movie-actions { display: none; }
   .movie-page iframe { display: none !important; }
 }
+
+/* ROV Scout journey (/rov): session agendas, library lists, phases. */
+.rov-items { list-style: none; margin: .4rem 0 1rem; padding: 0; }
+.rov-item { margin: .3rem 0; padding: .35rem .6rem; border: 1px solid #d0d7de; border-radius: 8px; font-size: .92rem; background: #fbfcfd; }
+.rov-kind { display: inline-block; min-width: 4.8rem; margin-right: .5rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #57606a; }
+.rov-meta { color: #57606a; font-size: .84rem; margin: 0 .4rem; }
+.rov-out { font-size: .84rem; }
+.rov-min { display: inline-block; margin-left: .5rem; padding: .05rem .5rem; border-radius: 999px; background: #e0f1f2; color: #1b1f23; font-size: .78rem; font-weight: 600; vertical-align: middle; }
+.rov-phase { margin: 1.4rem 0; padding: .8rem 1rem 1rem; border-left: 5px solid var(--c, #3a86c8); background: var(--cb, rgba(58, 134, 200, .08)); border-radius: 0 10px 10px 0; }
+.rov-phase h3 { margin: 0 0 .2rem; }
+.rov-phase p { margin: 0 0 .5rem; color: #57606a; }
+.rov-sessions { list-style: none; margin: 0; padding: 0; }
+.rov-sessions li { margin: .25rem 0; }
+.rov-sessions .rov-num { display: inline-block; width: 1.9rem; height: 1.9rem; line-height: 1.9rem; margin-right: .5rem; text-align: center; border-radius: 50%; background: var(--c, #3a86c8); color: #fff; font-weight: 700; font-size: .85rem; }
+.rov-sessions .rov-sub { color: #57606a; font-size: .9rem; }
+.rov-back { margin: 0 0 1rem; }
+.rov-clock { width: 100%; border-collapse: collapse; margin: .5rem 0 1.2rem; font-size: .92rem; }
+.rov-clock th, .rov-clock td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #d0d7de; vertical-align: top; }
+@media print { .rov-item { break-inside: avoid; } .rov-out { display: none; } }
