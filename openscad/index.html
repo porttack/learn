@@ -268,7 +268,7 @@ permalink: /openscad/
     </div>
     <div id="legend" hidden></div>
     <div id="sizepanel" hidden></div>
-    <div id="hint">Drag to turn, scroll to zoom, right-drag to pan. Z is up.</div></div>
+    <div id="hint">Drag to turn, scroll to zoom, right-drag to pan. Z is up. Click the model to jump to the code that made that spot.</div></div>
 </main>
 
 <script type="module">
@@ -1528,6 +1528,8 @@ async function render() {
   if (job !== renderJob) return;   // Stop was pressed meanwhile
   statusEl.textContent = "Rendering...";
   t0 = performance.now();
+  renderedCode = code;
+  prov = null;
   worker.postMessage({ code, ...(deps || {}) });
 }
 $("render").onclick = render;
@@ -1537,6 +1539,180 @@ $("stop").onclick = () => {
   statusEl.textContent = "Stopped";
   addLog("Stopped.");
 };
+
+// ---- click a part of the model: jump to the line that makes it ----
+// The engine only gives back a mesh, so this is worked out by experiment: the script is
+// rendered again with each shape (cube, cylinder, ...) taken out in turn, and the shapes whose
+// removal makes the clicked spot disappear are the ones that made it. Where a hole and the
+// body around it both qualify, a shape that cuts (taking it out adds material) is left out, so a
+// click inside a hole finds the part the hole is in. The results are kept, so only the first click after a render has to wait.
+let renderedCode = "", prov = null, provJob = 0;
+const SHAPES = "cube|sphere|cylinder|polyhedron|circle|square|polygon|text|import|surface|linear_extrude|rotate_extrude";
+function maskSource(code) {   // same length; comments and strings blanked
+  const out = code.split("");
+  for (let i = 0; i < code.length; i++) {
+    const c = code[i], d = code[i + 1];
+    if (c === "/" && d === "/") { while (i < code.length && code[i] !== "\n") out[i++] = " "; i--; }
+    else if (c === "/" && d === "*") { const e = code.indexOf("*/", i + 2), end = e < 0 ? code.length : e + 2; for (; i < end; i++) if (code[i] !== "\n") out[i] = " "; i--; }
+    else if (c === '"') { let j = i + 1; while (j < code.length && code[j] !== '"') j += code[j] === "\\" ? 2 : 1; for (let k = i; k <= j && k < code.length; k++) if (code[k] !== "\n") out[k] = " "; i = j; }
+  }
+  return out.join("");
+}
+function findShapes(code) {
+  const m = maskSource(code), list = [];
+  for (const x of m.matchAll(new RegExp("(?<![\\w$.])(" + SHAPES + ")\\s*\\(", "g"))) {
+    let depth = 0, i = x.index + x[0].length - 1;
+    for (; i < m.length; i++) { if (m[i] === "(") depth++; else if (m[i] === ")" && --depth === 0) break; }
+    if (i >= m.length) continue;
+    list.push({ start: x.index, end: i + 1, name: x[1] });
+  }
+  return list;
+}
+function volumeOf(pos) {   // signed volume of a closed mesh (bigger when there is more material)
+  let v = 0;
+  for (let t = 0; t < pos.length; t += 9) v += pos[t] * (pos[t + 4] * pos[t + 8] - pos[t + 5] * pos[t + 7]) - pos[t + 1] * (pos[t + 3] * pos[t + 8] - pos[t + 5] * pos[t + 6]) + pos[t + 2] * (pos[t + 3] * pos[t + 7] - pos[t + 4] * pos[t + 6]);
+  return v / 6;
+}
+function stlPositions(buf) {
+  const dv = new DataView(buf), n = dv.getUint32(80, true), out = new Float32Array(n * 9);
+  for (let t = 0; t < n; t++) for (let k = 0; k < 9; k++) out[t * 9 + k] = dv.getFloat32(84 + t * 50 + 12 + k * 4, true);
+  return out;
+}
+function sampleSurface(pos, count) {   // random points spread over the surface by area (corners are left out: they sit on two parts at once)
+  const n = pos.length / 9, pts = [], nrm = [];
+  const cum = new Float64Array(n), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), tn = new Float32Array(n * 3);
+  let tot = 0;
+  for (let t = 0; t < n; t++) {   // each triangle's area (running total) and its facing
+    a.fromArray(pos, t * 9); b.fromArray(pos, t * 9 + 3); c.fromArray(pos, t * 9 + 6);
+    const x = b.sub(a).cross(c.sub(a)); tot += x.length(); cum[t] = tot;
+    if (x.lengthSq() > 0) x.normalize(); x.toArray(tn, t * 3);
+  }
+  for (let s = 0; s < count && tot > 0; s++) {
+    const r = Math.random() * tot; let lo = 0, hi = n - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] < r) lo = mid + 1; else hi = mid; }
+    let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+    for (let k = 0; k < 3; k++) { const o = lo * 9; pts.push(pos[o + k] + u * (pos[o + 3 + k] - pos[o + k]) + v * (pos[o + 6 + k] - pos[o + k])); }
+    nrm.push(tn[lo * 3], tn[lo * 3 + 1], tn[lo * 3 + 2]);
+  }
+  return { pts: new Float32Array(pts), nrm: new Float32Array(nrm) };
+}
+function surfaceIndex(pos, box, tol) {   // grid of triangles, to ask "is this point on the surface?"
+  const size = box.getSize(new THREE.Vector3()), cell = Math.max(size.length() / 40, 1e-6), cells = new Map();
+  const key = (x, y, z) => x + "," + y + "," + z, cl = (v, lo) => Math.floor((v - lo) / cell);
+  for (let t = 0; t < pos.length / 9; t++) {
+    let lx = 1e30, ly = 1e30, lz = 1e30, hx = -1e30, hy = -1e30, hz = -1e30;
+    for (let k = 0; k < 3; k++) { const x = pos[t * 9 + k * 3], y = pos[t * 9 + k * 3 + 1], z = pos[t * 9 + k * 3 + 2]; lx = Math.min(lx, x); hx = Math.max(hx, x); ly = Math.min(ly, y); hy = Math.max(hy, y); lz = Math.min(lz, z); hz = Math.max(hz, z); }
+    for (let x = cl(lx - tol, box.min.x); x <= cl(hx + tol, box.min.x); x++) for (let y = cl(ly - tol, box.min.y); y <= cl(hy + tol, box.min.y); y++) for (let z = cl(lz - tol, box.min.z); z <= cl(hz + tol, box.min.z); z++) {
+      const kk = key(x, y, z); let l = cells.get(kk); if (!l) cells.set(kk, l = []); l.push(t);
+    }
+  }
+  const tri = new THREE.Triangle(), cp = new THREE.Vector3(), q = new THREE.Vector3();
+  return (x, y, z) => {
+    const l = cells.get(key(cl(x, box.min.x), cl(y, box.min.y), cl(z, box.min.z)));
+    if (!l) return false;
+    q.set(x, y, z);
+    for (const t of l) { tri.a.fromArray(pos, t * 9); tri.b.fromArray(pos, t * 9 + 3); tri.c.fromArray(pos, t * 9 + 6); tri.closestPointToPoint(q, cp); if (cp.distanceTo(q) <= tol) return true; }
+    return false;
+  };
+}
+async function analyseParts() {
+  const code = renderedCode, shapes = findShapes(code);
+  if (!shapes.length) return null;
+  const base = stlPositions(stlBytes), box = new THREE.Box3().setFromArray(base);
+  const tol = box.getSize(new THREE.Vector3()).length() * 0.0004, { pts: samples, nrm: normals } = sampleSurface(base, 8000), K = samples.length / 3;
+  let deps = null; try { deps = await gatherDeps(code); } catch (e) { deps = null; }
+  const lost = new Array(shapes.length), cands = new Array(shapes.length).fill(null), cuts = new Array(shapes.length).fill(false), job = ++provJob, baseVol = volumeOf(base);
+  let kept = 0;   // bytes of results kept for the exact check at click time
+  const pool = Array.from({ length: Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 4) - 1), shapes.length) }, () => new Worker(new URL("./worker.js", import.meta.url), { type: "module" }));
+  let next = 0, done = 0;
+  const runOne = (w) => new Promise((resolve) => {
+    const i = next++;
+    if (i >= shapes.length) return resolve(false);
+    const sh = shapes[i];
+    w.onmessage = (e) => {
+      const gone = new Uint8Array(K);
+      if (e.data.ok) {
+        const pos = stlPositions(e.data.stl), onSurface = surfaceIndex(pos, box, tol);
+        cuts[i] = volumeOf(pos) > baseVol + Math.abs(baseVol) * 1e-6;   // taking it out ADDS material, so it was a cutter (a hole)
+        if (kept + pos.byteLength < 400e6) { cands[i] = pos; kept += pos.byteLength; }
+        for (let s = 0; s < K; s++) gone[s] = onSurface(samples[s * 3], samples[s * 3 + 1], samples[s * 3 + 2]) ? 0 : 1;
+      } else gone.fill(1);   // nothing left at all
+      lost[i] = gone; done++;
+      statusEl.textContent = `Finding the part's source... ${done} of ${shapes.length} shapes tried`;
+      resolve(true);
+    };
+    w.onerror = () => { lost[i] = new Uint8Array(K).fill(1); done++; resolve(true); };
+    w.postMessage({ code: code.slice(0, sh.start) + code.slice(sh.end), ...(deps || {}) });
+  });
+  await Promise.all(pool.map(async (w) => { while (job === provJob && await runOne(w)); w.terminate(); }));
+  if (job !== provJob) return null;
+  return { code, shapes, samples, normals, lost, K, base, box, tol, cands, cuts, index: [] };
+}
+function pickShape(pv, p, n) {   // p and n (the face's facing) in the engine's own coordinates
+  // Points on the clicked face and the faces like it nearby, plus the click itself.
+  const base = pv.base, T = base.length / 9, R2 = (pv.box.getSize(new THREE.Vector3()).length() * 0.03) ** 2;
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), x = new THREE.Vector3();
+  const near = [], cum = [];
+  let tot = 0;
+  for (let t = 0; t < T; t++) {
+    a.fromArray(base, t * 9); b.fromArray(base, t * 9 + 3); c.fromArray(base, t * 9 + 6);
+    if (x.copy(a).add(b).add(c).divideScalar(3).distanceToSquared(p) > R2) continue;
+    const nm = b.clone().sub(a).cross(c.clone().sub(a)), area = nm.length();
+    if (area <= 0 || nm.normalize().dot(n) < 0.8) continue;
+    near.push(t); tot += area; cum.push(tot);
+  }
+  const local = [p.clone()];
+  for (let s = 0; s < 300 && tot > 0; s++) {
+    const r = Math.random() * tot; let lo = 0, hi = near.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] < r) lo = mid + 1; else hi = mid; }
+    let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+    const o = near[lo] * 9, q = new THREE.Vector3();
+    for (let k = 0; k < 3; k++) q.setComponent(k, base[o + k] + u * (base[o + 3 + k] - base[o + k]) + v * (base[o + 6 + k] - base[o + k]));
+    local.push(q);
+  }
+  const frac = pv.shapes.map((sh, i) => {   // share of those points that vanish when this shape is taken out
+    const pos = pv.cands[i];
+    if (!pos) return { f: 1, p: true };
+    const on = pv.index[i] || (pv.index[i] = surfaceIndex(pos, pv.box, pv.tol));
+    let gone = 0; for (const q of local) if (!on(q.x, q.y, q.z)) gone++;
+    return { f: gone / local.length, p: !on(p.x, p.y, p.z) };
+  });
+  let win = -1, winCount = 1e30;
+  pv.shapes.forEach((sh, i) => {
+    if (pv.cuts[i] || !frac[i].p || frac[i].f < 0.5) return;   // cutters (holes) are not looked for: the part around a hole is
+    let count = 0; for (let s = 0; s < pv.K; s++) count += pv.lost[i][s];
+    if (count < winCount) { win = i; winCount = count; }
+  });
+  return win;
+}
+{
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null, busyParts = false;
+  const el = renderer ? renderer.domElement : view;
+  el.addEventListener("pointerdown", (e) => { down = e.button === 0 ? { x: e.clientX, y: e.clientY } : null; });
+  el.addEventListener("pointerup", async (e) => {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4 || !mesh || !stlBytes || busyParts || running) return;
+    down = null;
+    const r = el.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObject(mesh, false)[0];
+    if (!hit) return;
+    busyParts = true;
+    try {
+      if (!prov) { statusEl.textContent = "Finding the part's source..."; prov = await analyseParts(); }
+      if (!prov) { statusEl.textContent = "No cube, cylinder or other shape found in the code."; return; }
+      const p = hit.point.clone().applyMatrix4(orient.clone().invert());
+      const n = hit.face.normal.clone().transformDirection(orient.clone().invert());
+      const i = pickShape(prov, p, n);
+      if (i < 0) { statusEl.textContent = "That spot is inside a hole or cut, or I could not tell. Click the solid part around it."; return; }
+      const sh = prov.shapes[i], line = prov.code.slice(0, sh.start).split("\n").length;
+      const same = editor.get() === prov.code;
+      editor.select(Math.min(sh.start, editor.get().length), Math.min(sh.end, editor.get().length));
+      statusEl.textContent = `That part comes from line ${line}: ${sh.name}(...)${same ? "" : " (the code has changed since this render, so the line may be off)"}`;
+    } finally { busyParts = false; }
+  });
+}
 $("download").onclick = () => {
   if (!stlBytes) return;
   let bytes = stlBytes;

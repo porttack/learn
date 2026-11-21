@@ -140,5 +140,7 @@ export function createEditor(parent, doc, { onChange, onRun, onUpdate } = {}) {
     redo: () => { redo(view); view.focus(); },
     remeasure: () => view.requestMeasure(),
     focus: () => view.focus(),
+    // Select a range (used to jump to the line a clicked part of the model comes from).
+    select: (from, to) => { view.dispatch({ selection: { anchor: from, head: to }, scrollIntoView: true }); view.focus(); },
   };
 }
