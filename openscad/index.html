@@ -1120,6 +1120,38 @@ for (const [name, dir, col] of [["X", [1, 0, 0], 0xc62828], ["Y", [0, 1, 0], 0x2
   gizmoScene.add(sp);
 }
 new ResizeObserver(resize).observe(view);
+
+// ---- cursor position: estimate x, y, z of the point under the mouse (bottom right, above the arrows) ----
+{
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const tip = document.createElement("div");
+  tip.style.cssText = "position:absolute;right:10px;z-index:3;background:rgba(255,255,255,.93);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;pointer-events:none;white-space:pre;display:none;bottom:8px";
+  tip.setAttribute("aria-live", "off");
+  view.appendChild(tip);
+  let busy = false, last = null;
+  const hide = () => { tip.style.display = "none"; };
+  function probe() {
+    busy = false;
+    const obj = mesh;
+    if (!renderer || !obj || !last) return hide();
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set((last.x - r.left) / r.width * 2 - 1, -((last.y - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObject(obj, true)[0];
+    if (!hit) return hide();
+    const p = hit.point;
+    tip.textContent = `x ${p.x.toFixed(2)}   y ${p.y.toFixed(2)}   z ${p.z.toFixed(2)}  mm`;
+    tip.style.display = "block";
+  }
+  const el = renderer ? renderer.domElement : view;
+  el.addEventListener("pointermove", (e) => {
+    if (e.buttons) return hide();   // turning or panning the view
+    last = { x: e.clientX, y: e.clientY };
+    if (!busy) { busy = true; setTimeout(probe, 40); }
+  });
+  el.addEventListener("pointerleave", () => { last = null; hide(); });
+  el.addEventListener("wheel", hide, { passive: true });
+}
 (function loop() {
   requestAnimationFrame(loop);
   for (const sp of labelSprites) { const k = camera.position.distanceTo(sp.position) * 0.034; sp.scale.set(k * (sp.userData.big ? 2.3 : 1.7), k * 0.9, 1); }
@@ -1138,7 +1170,7 @@ new ResizeObserver(resize).observe(view);
       gizmoCam.up.copy(camera.up); gizmoCam.lookAt(0, 0, 0);
       renderer.clearDepth();
       renderer.setScissorTest(true);
-      renderer.setViewport(w - S - 10, 10, S, S); renderer.setScissor(w - S - 10, 10, S, S);
+      renderer.setViewport(w - S - 10, 32, S, S); renderer.setScissor(w - S - 10, 32, S, S);
       renderer.render(gizmoScene, gizmoCam);
       renderer.setScissorTest(false);
     }
