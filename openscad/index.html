@@ -1182,6 +1182,8 @@ new ResizeObserver(resize).observe(view);
 let ovhBeforeOrient = null;
 let baseGeom = null, orient = new THREE.Matrix4(), turned = false;
 const RED = new THREE.Color(0xe5383b);
+const HILITE = new THREE.Color(0xc026d3);   // faces made by a # (debug) shape; not the overhang red
+let hiliTris = null;                        // one 0 or 1 for each triangle of baseGeom, or null
 
 // Per-triangle facts for a flat (non indexed) geometry: normal z and area.
 function triFacts(geom, m) {
@@ -1225,29 +1227,31 @@ function rebuild(frame) {
   if (turned) { g.translate(0, 0, -g.boundingBox.min.z); g.computeBoundingBox(); }
   const lo = g.boundingBox.min.z;
   const facts = triFacts(g, null);
-  const tilt = $("ovh").checked;
+  const tilt = $("ovh").checked, hili = hiliTris && hiliTris.length === facts.length ? hiliTris : null;
   g = toCreasedNormals(g, 0.6);
-  if (tilt) {
+  if (tilt || hili) {
     const lim = -(Math.sin(limit() * Math.PI / 180) + SLACK), col = new Float32Array(g.attributes.position.count * 3);
     const base = new THREE.Color(0xf2b134);
     for (let t = 0; t < facts.length; t++) {
-      const f = facts[t], c = (f.maxZ > lo + 0.01 && f.nz < lim) ? RED : base;
+      const f = facts[t], c = hili && hili[t] ? HILITE : (tilt && f.maxZ > lo + 0.01 && f.nz < lim) ? RED : base;
       for (let k = 0; k < 3; k++) { col[(3 * t + k) * 3] = c.r; col[(3 * t + k) * 3 + 1] = c.g; col[(3 * t + k) * 3 + 2] = c.b; }
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
   }
   // With vertex colors the material color multiplies them, so it must be white then
   // (otherwise the yellow is multiplied by itself and turns orange).
-  mat.vertexColors = tilt; mat.color.set(tilt ? 0xffffff : 0xf2b134); mat.needsUpdate = true;
+  const colored = tilt || !!hili;
+  mat.vertexColors = colored; mat.color.set(colored ? 0xffffff : 0xf2b134); mat.needsUpdate = true;
   if (tilt) {
     const o = overhangArea(facts, lo, limit());
     const pct = o.total ? o.over / o.total * 100 : 0;
     $("ovhInfo").textContent = o.over < 1e-9 ? `No faces steeper than ${limit()}\u00b0: nothing needs support.` : `${pct.toFixed(1)}% of the surface (${o.over.toFixed(0)} mm\u00b2, red) needs support.`;
-    $("legend").hidden = false;
     $("legend").innerHTML = o.over < 1e-9
       ? `No overhang steeper than ${limit()}\u00b0: nothing needs support`
       : `<i></i>Overhang (red, steeper than ${limit()}\u00b0): <b>${o.over.toFixed(1)} mm\u00b2</b> of ${o.total.toFixed(0)} mm\u00b2 (${pct.toFixed(1)}%)`;
-  } else { $("ovhInfo").textContent = "Turn on to see which faces need support."; $("legend").hidden = true; }
+  } else { $("ovhInfo").textContent = "Turn on to see which faces need support."; $("legend").innerHTML = ""; }
+  if (hili) $("legend").innerHTML += `${tilt ? "<br>" : ""}<i style="background:#c026d3"></i>Made by a # (debug) shape`;
+  $("legend").hidden = !$("legend").innerHTML;
   if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); }
   mesh = new THREE.Mesh(g, mat);
   scene.add(mesh);
@@ -1356,6 +1360,7 @@ for (const [id, fn, dflt] of [["optScale", buildScale, "0"], ["optScaleX", build
 }
 
 function show(buffer) {
+  hiliTris = null;
   if (baseGeom) baseGeom.dispose();
   baseGeom = new STLLoader().parse(buffer);
   orient = new THREE.Matrix4(); turned = false; ovhBeforeOrient = null;
@@ -1473,7 +1478,7 @@ function onResult(e) {
   finish();
   if (ok) {
     stlBytes = stl;
-    if (renderer) show(stl);
+    if (renderer) { show(stl); highlightDebug(renderedCode, stl); }
     $("download").disabled = false;
     statusEl.textContent = `Done in ${secs} s`;
   } else {
@@ -1528,7 +1533,7 @@ async function render() {
   if (job !== renderJob) return;   // Stop was pressed meanwhile
   statusEl.textContent = "Rendering...";
   t0 = performance.now();
-  renderedCode = code;
+  renderedCode = code; lastDeps = deps;
   prov = null;
   worker.postMessage({ code, ...(deps || {}) });
 }
@@ -1540,13 +1545,66 @@ $("stop").onclick = () => {
   addLog("Stopped.");
 };
 
+
+// ---- # (debug) shapes ----
+// The engine's STL leaves out the pink highlight OpenSCAD shows in a preview. So the script is
+// rendered once more with every # statement taken out, and the faces of the real model that are
+// not on that second model's surface are the ones the # shapes made (or, for a # cutter, the
+// walls it cut), which are painted a magenta that is not the overhang red.
+function findDebugStatements(code) {
+  const m = maskSource(code), out = [];
+  const skipWs = (i) => { while (i < m.length && /\s/.test(m[i])) i++; return i; };
+  const close = (i, open, shut) => { let d = 0; for (; i < m.length; i++) { if (m[i] === open) d++; else if (m[i] === shut && --d === 0) return i + 1; } return -1; };
+  for (let h = m.indexOf("#"); h >= 0; h = m.indexOf("#", h + 1)) {
+    if (out.length && h < out[out.length - 1].end) continue;   // inside one already found
+    let i = h + 1, end = -1;
+    for (let guard = 0; guard < 50 && end < 0; guard++) {
+      i = skipWs(i);
+      if (m[i] === ";") { end = i + 1; break; }
+      if (m[i] === "{") { end = close(i, "{", "}"); break; }
+      const id = /^[A-Za-z_]\w*/.exec(m.slice(i, i + 80));
+      if (!id) break;
+      i = skipWs(i + id[0].length);
+      if (m[i] === "(") { i = close(i, "(", ")"); if (i < 0) break; }
+    }
+    if (end > h) out.push({ start: h, end });
+  }
+  return out;
+}
+async function highlightDebug(code, stl) {
+  const found = findDebugStatements(code);
+  if (!found.length) return;
+  let without = code;
+  for (const f of [...found].reverse()) without = without.slice(0, f.start) + ";" + without.slice(f.end);
+  const w = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+  const res = await new Promise((resolve) => {
+    w.onmessage = (e) => resolve(e.data); w.onerror = () => resolve({ ok: false });
+    w.postMessage({ code: without, ...(lastDeps || {}) });
+  });
+  w.terminate();
+  if (renderedCode !== code || !baseGeom) return;   // a newer render has come since
+  const full = stlPositions(stl), n = full.length / 9, tris = new Uint8Array(n);
+  if (res.ok) {
+    const box = new THREE.Box3().setFromArray(full), tol = box.getSize(new THREE.Vector3()).length() * 0.0004;
+    const on = surfaceIndex(stlPositions(res.stl), box, tol);
+    for (let t = 0; t < n; t++) {
+      const o = t * 9; let off = 0;
+      const cx = (full[o] + full[o + 3] + full[o + 6]) / 3, cy = (full[o + 1] + full[o + 4] + full[o + 7]) / 3, cz = (full[o + 2] + full[o + 5] + full[o + 8]) / 3;
+      if (!on(cx, cy, cz)) off++;
+      for (let k = 0; k < 3; k++) if (!on((full[o + k * 3] + 2 * cx) / 3, (full[o + k * 3 + 1] + 2 * cy) / 3, (full[o + k * 3 + 2] + 2 * cz) / 3)) off++;
+      tris[t] = off >= 3 ? 1 : 0;
+    }
+  } else tris.fill(1);   // nothing is left without them: all of it is theirs
+  hiliTris = tris;
+  rebuild(false);
+}
 // ---- click a part of the model: jump to the line that makes it ----
 // The engine only gives back a mesh, so this is worked out by experiment: the script is
 // rendered again with each shape (cube, cylinder, ...) taken out in turn, and the shapes whose
 // removal makes the clicked spot disappear are the ones that made it. Where a hole and the
 // body around it both qualify, a shape that cuts (taking it out adds material) is left out, so a
 // click inside a hole finds the part the hole is in. The results are kept, so only the first click after a render has to wait.
-let renderedCode = "", prov = null, provJob = 0;
+let renderedCode = "", prov = null, provJob = 0, lastDeps = null;
 const SHAPES = "cube|sphere|cylinder|polyhedron|circle|square|polygon|text|import|surface|linear_extrude|rotate_extrude";
 function maskSource(code) {   // same length; comments and strings blanked
   const out = code.split("");
