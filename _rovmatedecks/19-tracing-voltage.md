@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Tracing Voltage through the AngelFish ROV"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 19
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: tracing-voltage
 slide_count: 34
 section: troubleshooting
 standards_open: true
-permalink: /rov/decks/tracing-voltage/
+permalink: /rovmate/decks/tracing-voltage/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Tracing Voltage through the AngelFish ROV</strong>, from the <em>Troubleshooting</em> part of SeaMATE's AngelFish General Guide: 34 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSh6ZvZqiBwSFxakRX8xcAEMhnHJlqfrmDLYztcvP94ZT4adHUYwgkqycv0LsUaVdbqfLYQSk_DmmxJ/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Engineering Design Cycle using ROV-in-a-Bag"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 2
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: design-cycle
 slide_count: 11
 section: intro
 standards_open: true
-permalink: /rov/decks/design-cycle/
+permalink: /rovmate/decks/design-cycle/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Engineering Design Cycle using ROV-in-a-Bag</strong>, from the <em>Intro to ROVs</em> part of SeaMATE's AngelFish General Guide: 11 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vR2zC5RxtUg13vx2wP84HR24IzYwO7zUk5VVTOMHXTxFHyu6C4mcNzfu4f9KytDRPN17mQ0IZYfiBCS/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

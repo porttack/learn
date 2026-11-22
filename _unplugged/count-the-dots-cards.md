@@ -8,18 +8,16 @@ companion: true
 name_line: false
 ---
 
-Cards for the [Count the Dots lesson plan]({{ '/unplugged/count-the-dots-lesson-plan/' | relative_url }}).
-The [worksheet]({{ '/unplugged/count-the-dots/' | relative_url }}) works
-without them.
+<p class="screen-only-note">One student set per page 1, for the <a href="{{ '/unplugged/count-the-dots-lesson-plan/' | relative_url }}">Count the Dots lesson plan</a> (the <a href="{{ '/unplugged/count-the-dots/' | relative_url }}">worksheet</a> works without them). Print a page 1 for each student and let them cut their own: no card stock or teacher prep needed. Pages 2 to 6 are demonstration cards for you, one per page.</p>
 
-- **Page 1** is one student set. Copy it onto card stock and cut along the
-  dashed lines: one page per student.
-- **Pages 2 to 6** are big demonstration cards, one per page, for five
-  students to hold at the front of the room. Print these once.
+Cut out your five cards along the dashed lines. Lay them in a row from
+16 down to 1, left to right.
 
 <div class="dot-cards-page">
   <img src="{{ '/assets/img/unplugged/count-the-dots/cards-to-cut.svg' | relative_url }}" alt="Five dot cards to cut out, with 1, 2, 4, 8, and 16 dots. Cut along the dashed lines.">
 </div>
+
+<p class="screen-only-note">For the teacher: the pages below are big demonstration cards, one per page, for five students to hold at the front of the room. Print these once.</p>
 
 {% assign demo = "16,8,4,2,1" | split: "," %}
 {% for n in demo %}

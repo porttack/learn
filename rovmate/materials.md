@@ -1,10 +1,10 @@
 ---
 layout: minimal
 title: "What to order"
-permalink: /rov/materials/
+permalink: /rovmate/materials/
 ---
 
-<p class="rov-back"><a href="{{ '/rov/' | relative_url }}">&larr; ROV Scout Journey</a></p>
+<p class="rov-back"><a href="{{ '/rovmate/' | relative_url }}">&larr; ROV Scout Journey</a></p>
 
 # What to order
 

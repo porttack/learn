@@ -15,7 +15,7 @@ Now they build their own. The frame comes first because it is quick to see, and 
 - **Frame material** for every group: the PVC frame kit, or the recommended PVC for your own design from the hardware store, and about 30 cm of foam.
 - **Electronics:** a Simple Circuits Lab Kit for every group, and multimeters.
 
-{% include rov-items.html ids="tool-management,pvc" %}
+{% include rovmate-items.html ids="tool-management,pvc" %}
 
 ## The clock
 
@@ -23,25 +23,25 @@ About 3 hours of teaching, with room for the frame build to run long.
 
 ### Tools <span class="rov-min">30 min</span>
 
-{% include rov-items.html ids="using-tools" %}
+{% include rovmate-items.html ids="using-tools" %}
 
 Safe, correct use of each tool before anyone builds. Have students demonstrate, not just listen.
 
 ### The ROV frame <span class="rov-min">60 min</span>
 
-{% include rov-items.html ids="frame-info,frame-design,rovar" %}
+{% include rovmate-items.html ids="frame-info,frame-design,rovar" %}
 
 Cover how a frame affects stability, then let each team design and build its own. The ROVAR app shows the physics of how an ROV moves, which is worth five minutes before they decide where the motors go.
 
 ### Company formation <span class="rov-min">30 min</span>
 
-{% include rov-items.html ids="company-formation" %}
+{% include rovmate-items.html ids="company-formation" %}
 
 When the frames are built, each team names its company, names its ROV and writes a one line tagline (a slogan, like a real company has). Each team then comes to the front, shows its frame and presents the three names. This is also the first step toward the roles in session 9.
 
 ### Basic electronics <span class="rov-min">60 min</span>
 
-{% include rov-items.html ids="multimeter,switches,switches-sheet" %}
+{% include rovmate-items.html ids="multimeter,switches,switches-sheet" %}
 
 Start with the multimeter, because session 3 depends on students being able to measure continuity and voltage. Then the switch activity: why a switch has the wiring it has, which they will build for real in the control box.
 

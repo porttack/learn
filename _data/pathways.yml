@@ -158,12 +158,12 @@
     library of lesson cards covering water physics, electricity, control,
     software, and ocean science.
 
-- id: rov
-  banner: /assets/img/rov/banner.png
+- id: rovmate
+  banner: /assets/img/rovmate/banner.png
   banner_alt: "ROV Scout: a yellow frame ROV with two thrusters and a tether"
-  title: "ROV Scout Journey"
-  collection: rov
-  url: /rov/
+  title: "ROV Scout Journey (SeaMATE)"
+  collection: rovmate
+  url: /rovmate/
   item_label: "Session"
   suggest_edits: true
   blurb: >-
@@ -195,6 +195,17 @@
     in millimeters or inches, check which parts overhang for printing, and
     upload new files or see earlier versions. Nothing goes anywhere except the
     repository you choose.
+
+- id: vec
+  banner: /assets/img/vec/banner.png
+  banner_alt: "Vectorize: a pixelated red ring next to the same ring drawn as smooth outlines with anchor points"
+  title: "Vectorize"
+  url: /vec/
+  blurb: >-
+    Turn a PNG, JPG or GIF into an SVG drawing and watch the original and the
+    vector side by side. Tune the cutoff, simplification and number of colors,
+    see how many shapes and points you end up with, then download the SVG at a
+    size in millimeters for 3D work. The picture never leaves your browser.
 
 - id: jslogo
   banner: /assets/img/jslogo/banner.png

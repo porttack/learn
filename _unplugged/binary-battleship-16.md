@@ -83,7 +83,8 @@ Keep this page hidden from Player A.
 Want a different kind of challenge? [Make a fresh set of fleets]({{ '/unplugged/binary-battleship-generator/' | relative_url }})
 and pick the hex challenge level: it swaps every binary label for a
 single hex digit, 0 through F, standing for the same 16 rows and
-columns.
+columns. Need a rules reminder later? [How to Play]({{ '/unplugged/binary-battleship-how-to-play/' | relative_url }})
+is a one-page version worth keeping at your desk.
 
 <section class="answer-key" markdown="1">
 ## Check your answers

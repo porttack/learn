@@ -1,7 +1,7 @@
 ---
 layout: minimal
 title: "ROV Scout Journey"
-permalink: /rov/
+permalink: /rovmate/
 ---
 
 # ROV Scout Journey
@@ -10,8 +10,8 @@ Eleven sessions of about four hours for a first MATE ROV team. Students build an
 
 These pages are the teacher's plan: what to prepare, a clock for each session, which slide decks and documents to use, and what students should leave with. SeaMATE's materials are rich for the build (sessions 1 to 4) and thin after that, so sessions 5 to 11 begin as short outlines for you to fill in.
 
-{% assign sessions = site.rov | sort: "order" %}
-{% for phase in site.data.rov_phases %}
+{% assign sessions = site.rovmate | sort: "order" %}
+{% for phase in site.data.rovmate_phases %}
 <section class="rov-phase" style="--c: hsl({{ phase.hue }}, 55%, 42%); --cb: hsla({{ phase.hue }}, 55%, 50%, .09)">
   <h3>{{ phase.title }}</h3>
   <p>{{ phase.blurb }}</p>
@@ -25,8 +25,8 @@ These pages are the teacher's plan: what to prepare, a clock for each session, w
 
 ## For the teacher
 
-- [What to order]({{ '/rov/materials/' | relative_url }}): the kit, tools and pool equipment, with links to where SeaMATE sells them.
-- [The library]({{ '/rov/library/' | relative_url }}): every slide deck, document and PDF in SeaMATE's AngelFish General Guide, with the number of slides in each deck and the part of the guide it belongs to.
+- [What to order]({{ '/rovmate/materials/' | relative_url }}): the kit, tools and pool equipment, with links to where SeaMATE sells them.
+- [The library]({{ '/rovmate/library/' | relative_url }}): every slide deck, document and PDF in SeaMATE's AngelFish General Guide, with the number of slides in each deck and the part of the guide it belongs to.
 - [The MATE map]({{ '/standards/mate/' | relative_url }}): how the skills and competencies in these sessions connect to the standards and to what MATE says it builds.
 
 ## About the slides

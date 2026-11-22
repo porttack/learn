@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Multi-meter Basics"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 9
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: multimeter
 slide_count: 17
 section: electronics
 standards_open: true
-permalink: /rov/decks/multimeter/
+permalink: /rovmate/decks/multimeter/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Multi-meter Basics</strong>, from the <em>Basic electronics</em> part of SeaMATE's AngelFish General Guide: 17 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vQQmtfJgr958EwnIs4mHeInAdVA22NVUOaB35r6g2CjVZj4CBzTqzZXC9VqRRcdzcj1fs4ZxRsc_V79/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

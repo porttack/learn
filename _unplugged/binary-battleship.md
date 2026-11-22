@@ -1,5 +1,7 @@
 ---
 title: "Binary Battleship"
+slides: /unplugged/binary-battleship-slides/
+lesson_plan: /unplugged/binary-battleship-lesson-plan/
 source: original
 level: both
 kind: [single, supplementary]
@@ -80,7 +82,7 @@ Keep this page hidden from Player A.
    <span class="fill-line short"></span>
 </aside>
 
-Want a bigger battle? Try the [16 by 16 version]({{ '/unplugged/binary-battleship-16/' | relative_url }}), or [make a fresh set of fleets]({{ '/unplugged/binary-battleship-generator/' | relative_url }}) any time you want new ships to hunt.
+Want a bigger battle? Try the [16 by 16 version]({{ '/unplugged/binary-battleship-16/' | relative_url }}), or [make a fresh set of fleets]({{ '/unplugged/binary-battleship-generator/' | relative_url }}) any time you want new ships to hunt. Need a rules reminder later? [How to Play]({{ '/unplugged/binary-battleship-how-to-play/' | relative_url }}) is a one-page version worth keeping at your desk.
 
 <section class="answer-key" markdown="1">
 ## Check your answers

@@ -1,12 +1,12 @@
 {% comment %}
   The library items for one block of a session. ids: comma separated ids from
-  _data/rov_library.yml (built by tools/build_rov_library.py). A deck links to
+  _data/rovmate_library.yml (built by tools/build_rovmate_library.py). A deck links to
   its text outline on this site and to the original slides; a document or PDF
   links to the original, since those are not copied here.
 {% endcomment %}
 {% assign want = include.ids | split: "," %}
 <ul class="rov-items">
-{% for id in want %}{% assign it = site.data.rov_library.items | where: "id", id | first %}{% if it %}
+{% for id in want %}{% assign it = site.data.rovmate_library.items | where: "id", id | first %}{% if it %}
   <li class="rov-item rov-{{ it.kind }}">
     <span class="rov-kind">{% if it.kind == "deck" %}Slides{% elsif it.kind == "doc" %}Document{% else %}PDF{% endif %}</span>
     {% if it.kind == "deck" and it.page %}<a href="{{ it.page | relative_url }}">{{ it.title }}</a> <span class="rov-meta">{{ it.slides }} slides</span> <a class="rov-out" href="{{ it.source_url }}">original on Google</a>

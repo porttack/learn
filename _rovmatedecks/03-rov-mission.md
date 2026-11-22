@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "ROV Mission"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 3
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: rov-mission
 slide_count: 11
 section: intro
 standards_open: true
-permalink: /rov/decks/rov-mission/
+permalink: /rovmate/decks/rov-mission/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>ROV Mission</strong>, from the <em>Intro to ROVs</em> part of SeaMATE's AngelFish General Guide: 11 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSNhMScE2CMZAqTZRtqzALKMLt4zsT9pWxJGTx92la4MxgaioZQJQY_VV_nMHXWA3M7AcUV11WIC6lB/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

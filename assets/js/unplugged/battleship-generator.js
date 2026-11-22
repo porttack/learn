@@ -1,7 +1,6 @@
 import { mountGenerator } from "./generator-shell.js";
-import { generateSet } from "./battleship-gen.js";
 import { playerBoardsHtml } from "./battleship-render.js";
-import { LEVELS, placeValues } from "./battleship.js";
+import { LEVELS, placeValues, generateFleet } from "./battleship.js";
 
 const root = document.querySelector(".puzzle-generator");
 
@@ -34,18 +33,26 @@ mountGenerator({
       choices: Object.entries(LEVELS).map(([k, v]) => [k, v.label]),
     },
   ],
-  render(rng, opts) {
-    const set = generateSet(rng, opts.level);
+  // Double-sided by default: with Sets per student left alone, most
+  // students get a second independent board on the back, ready for a
+  // rematch with no reprint.
+  defaultPer: 2,
+  render(rng, opts, seed) {
+    // One independent fleet per page. Nothing pairs it with anyone else's
+    // board: hand any two different printed pages to a pair and they can
+    // play, so a class set is just "Copies" set to the number of students,
+    // not the number of pairs.
+    const fleet = generateFleet(rng, opts.level);
     const qroot = root.querySelector(".puzzle-questions");
-    qroot.innerHTML = ["A", "B"]
-      .map(
-        (p) => `<section class="battleship-player" data-player="${p}"><div class="name-line" aria-hidden="true"><span>Name <i></i></span><span>Date <i></i></span><span>Period <i></i></span><img class="name-line-logo" src="/assets/img/unplugged/apple-touch-icon.png" alt=""></div>
-          <h3>Player ${p}</h3>
-          ${playerBoardsHtml(set.level, set.players[p].ships, `gen-${p}`)}
-        </section>`,
-      )
-      .join("");
+    // idPrefix must be unique per board, not just per render() call: a class
+    // set keeps the last-drawn board around as a hidden .class-set-original
+    // (see _generator.scss), and a browser won't paint fill="url(#id)" when
+    // the winning element lives inside a display:none ancestor. A shared
+    // "gen" prefix made every visible board's hatch pattern resolve to that
+    // hidden original's <pattern>, so every "My ships" grid rendered blank.
+    qroot.innerHTML = `<div class="name-line" aria-hidden="true"><span>Name <i></i></span><span>Date <i></i></span><span>Period <i></i></span><img class="name-line-logo" src="/assets/img/unplugged/apple-touch-icon.png" alt=""></div>
+      ${playerBoardsHtml(fleet.level, fleet.ships, `gen-${seed}`)}`;
     const kroot = root.querySelector(".puzzle-key");
-    if (kroot) kroot.innerHTML = referenceCardHtml(set.level);
+    if (kroot) kroot.innerHTML = referenceCardHtml(fleet.level);
   },
 });

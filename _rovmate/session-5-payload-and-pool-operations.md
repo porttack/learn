@@ -16,7 +16,7 @@ SeaMATE's materials cover the payload well and leave the pool day to you.
 
 ### Payload <span class="rov-min">60 min</span>
 
-{% include rov-items.html ids="hydraulics,manipulators" %}
+{% include rovmate-items.html ids="hydraulics,manipulators" %}
 
 Hydraulic and non-moving manipulators, then each team builds a payload for the mission tasks.
 

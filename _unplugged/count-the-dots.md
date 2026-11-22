@@ -132,6 +132,7 @@ Write down which cards are face up.
   <colgroup><col style="width: 28%"><col style="width: 72%"></colgroup>
   <thead><tr><th>Make this many dots</th><th>Cards face up</th></tr></thead>
   <tbody>
+    <tr class="example-row"><td><strong>Example:</strong> 6</td><td>4 + 2</td></tr>
     <tr><td>5</td><td></td></tr>
     <tr><td>3</td><td></td></tr>
     <tr><td>12</td><td></td></tr>

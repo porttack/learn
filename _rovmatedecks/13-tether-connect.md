@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Connecting the Tether to the Control Box"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 13
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: tether-connect
 slide_count: 14
 section: tether
 standards_open: true
-permalink: /rov/decks/tether-connect/
+permalink: /rovmate/decks/tether-connect/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Connecting the Tether to the Control Box</strong>, from the <em>Tether</em> part of SeaMATE's AngelFish General Guide: 14 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vS2sUw2HMeHwlnqhwKSFCim9A8n6V39GNLfwgVzkoTBiWw1d6dabp4hDUFly26GtKHVnt1GB-LLWywn/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

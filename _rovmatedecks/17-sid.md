@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "AngelFish System Integration Diagram (SID)"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 17
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: sid
 slide_count: 11
 section: troubleshooting
 standards_open: true
-permalink: /rov/decks/sid/
+permalink: /rovmate/decks/sid/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>AngelFish System Integration Diagram (SID)</strong>, from the <em>Troubleshooting</em> part of SeaMATE's AngelFish General Guide: 11 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSdOTp_vwrL4_MWoJAcH-Ie3tAfcRIGo64UoMPmeB01K1r1oFjVR20UaeuqBqRxvtBp9BcmQkprV6j6/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

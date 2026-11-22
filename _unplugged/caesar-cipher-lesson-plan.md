@@ -53,7 +53,7 @@ decoding: decoding moves letters **back**.
 ### 3. Crack it (10 minutes)
 
 Show the **No Key at All?** slide and let students guess how to crack a
-message before they start the last part of the sheet.
+message before they start the second sheet ([decoding with no key]({{ '/unplugged/caesar-cipher-crack/' | relative_url }})).
 
 ### 4. Keep going (as students finish)
 

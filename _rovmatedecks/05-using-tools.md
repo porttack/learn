@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Using Tools"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 5
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: using-tools
 slide_count: 10
 section: tools
 standards_open: true
-permalink: /rov/decks/using-tools/
+permalink: /rovmate/decks/using-tools/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Using Tools</strong>, from the <em>Tools and frame</em> part of SeaMATE's AngelFish General Guide: 10 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vTz2gy1EM5KywYZAYCEVm7QutNrZU6HP49_3BI0sFHpMZAN_3QncOkCnGPsJsaAD_XWX3cvfUo7j5oO/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

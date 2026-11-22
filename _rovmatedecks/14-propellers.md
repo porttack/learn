@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Attaching Propellers to the Motors"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 14
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: propellers
 slide_count: 10
 section: propulsion
 standards_open: true
-permalink: /rov/decks/propellers/
+permalink: /rovmate/decks/propellers/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Attaching Propellers to the Motors</strong>, from the <em>Propulsion</em> part of SeaMATE's AngelFish General Guide: 10 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vT4Y5R5tdTKjkt-p8Nh4H92TbXgnJ9fwY_43HqT1g4gGURMVNj59lkxz6pV4XoALNTm_cE2GIU4UCr0/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

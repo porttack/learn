@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Frame Design and Stability"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 6
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: frame-design
 slide_count: 11
 section: tools
 standards_open: true
-permalink: /rov/decks/frame-design/
+permalink: /rovmate/decks/frame-design/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Frame Design and Stability</strong>, from the <em>Tools and frame</em> part of SeaMATE's AngelFish General Guide: 11 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSffc-Ry8QU5q7gabHA6e3FSUMEkl_09iVJbXNn2jz9ia_XnmPqsz7COa4TASiny7JltSryPfrFJzyp/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

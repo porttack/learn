@@ -17,7 +17,7 @@ _data/pathways.yml) gets no prev/next links at all.{% endcomment %}
 {% assign has_pager = false %}
 {% if current_index > 0 or next_index < pathway_pages.size %}{% assign has_pager = true %}{% endif %}
 
-<article class="lesson">
+<article class="lesson{% if page.print_attribution == false %} no-print-attribution{% endif %}">
   {% if pathway_meta.name_line and page.name_line != false %}{% include unplugged/name-line.html %}{% endif %}
   {% if pathway_meta %}
   <p class="pathway-back"><a href="{{ pathway_meta.url | relative_url }}">&larr; {{ pathway_meta.title }}</a></p>

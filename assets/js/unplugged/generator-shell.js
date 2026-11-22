@@ -19,15 +19,17 @@
 // render() once per copy and snapshots what it drew.
 import { makeRng, randomSeed } from "./rng.js";
 
-export function mountGenerator({ root, options = [], render }) {
+export function mountGenerator({ root, options = [], defaultPer = 1, render }) {
   const params = new URLSearchParams(location.search);
   let seed = Number(params.get("seed")) || randomSeed();
   const COPIES = [1, 5, 10, 20, 25, 30, 35];
   let copies = COPIES.includes(Number(params.get("copies"))) ? Number(params.get("copies")) : 1;
   // Sets per student: 2 or 3 different sets in one student's copy, each on a
-  // new page (front and back when printed two-sided).
+  // new page (front and back when printed two-sided). A generator can raise
+  // the default (e.g. Binary Battleship defaults to 2, since each board is
+  // its own independent game and a second one on the back costs nothing).
   const PER = [1, 2, 3];
-  let per = PER.includes(Number(params.get("per"))) ? Number(params.get("per")) : 1;
+  let per = PER.includes(Number(params.get("per"))) ? Number(params.get("per")) : defaultPer;
   const opts = {};
   for (const o of options) {
     const v = params.get(o.name);
@@ -126,8 +128,17 @@ export function mountGenerator({ root, options = [], render }) {
       set.appendChild(wrap);
     }
     // Hide the originals with !important CSS: a plain `hidden` loses to the
-    // rule that shows answer keys when ?key=1.
-    parts().forEach((p) => p.classList.add("class-set-original"));
+    // rule that shows answer keys when ?key=1. Also empty them out: the last
+    // drawOne() call left them holding the exact same markup that was just
+    // cloned into the final visible part, so without this an SVG id (or any
+    // other id) in that render would exist twice -- once here, hidden, and
+    // once in the visible clone. A hidden element still wins id resolution
+    // by document order, so a visible fill="url(#id)" pattern/gradient/etc.
+    // would silently fail to paint.
+    parts().forEach((p) => {
+      p.classList.add("class-set-original");
+      p.innerHTML = "";
+    });
     root.appendChild(set);
   };
 

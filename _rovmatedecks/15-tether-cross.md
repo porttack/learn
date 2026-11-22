@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Creating the Tether Management Cross"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 15
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: tether-cross
 slide_count: 6
 section: propulsion
 standards_open: true
-permalink: /rov/decks/tether-cross/
+permalink: /rovmate/decks/tether-cross/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Creating the Tether Management Cross</strong>, from the <em>Propulsion</em> part of SeaMATE's AngelFish General Guide: 6 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSw2PZYdD1py1GipfYY3wmdTOdtC5ymzrg8UhX7v4l1UIT132Q5dfR6zBiM2sf1TDOpbF2ro6yZrzpA/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

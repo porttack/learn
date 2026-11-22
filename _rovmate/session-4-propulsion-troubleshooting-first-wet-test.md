@@ -15,7 +15,7 @@ By the end of today the ROV is built and has been in the water. The troubleshoot
 - **The system integration diagram (SID):** the guide's slides show what one looks like for the AngelFish. Each group will need its own, and you will want to see it before anyone powers up.
 - **A safety inspection sheet** to use as a checklist before the pool.
 
-{% include rov-items.html ids="safety-sheet" %}
+{% include rovmate-items.html ids="safety-sheet" %}
 
 ## The clock
 
@@ -23,25 +23,25 @@ About 3 hours 20 minutes with the pool test.
 
 ### Propulsion <span class="rov-min">45 min</span>
 
-{% include rov-items.html ids="propellers,tether-cross,motors" %}
+{% include rovmate-items.html ids="propellers,tether-cross,motors" %}
 
 Attach the propellers, make the tether management cross and connect the motors to the tether.
 
 ### Troubleshooting <span class="rov-min">45 min</span>
 
-{% include rov-items.html ids="sid,troubleshooting,tracing-voltage" %}
+{% include rovmate-items.html ids="sid,troubleshooting,tracing-voltage" %}
 
 Start with the system integration diagram, then practice finding a fault on purpose: trace the voltage through the ROV with the multimeter instead of guessing.
 
 ### Buoyancy and ballast <span class="rov-min">30 min</span>
 
-{% include rov-items.html ids="buoyancy" %}
+{% include rovmate-items.html ids="buoyancy" %}
 
 Measure flotation, weigh the ROV and work out the buoyancy, so the foam goes on for a reason this time.
 
 ### Safety check <span class="rov-min">20 min</span>
 
-{% include rov-items.html ids="safety" %}
+{% include rovmate-items.html ids="safety" %}
 
 Each group goes through the inspection sheet with you before it goes near the water.
 

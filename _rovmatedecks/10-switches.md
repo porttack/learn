@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "How Switches Work"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 10
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: switches
 slide_count: 4
 section: electronics
 standards_open: true
-permalink: /rov/decks/switches/
+permalink: /rovmate/decks/switches/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>How Switches Work</strong>, from the <em>Basic electronics</em> part of SeaMATE's AngelFish General Guide: 4 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vS87-iq1PT2Sxg2gHDr5IxD3xLUDWCJ1Pg8SIK3_OgzrH1tBLwpxf69Dx0fFs8KwAvm65sh5IB8q-gi/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

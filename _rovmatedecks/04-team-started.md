@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "How to Get a Team Started"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 4
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: team-started
 slide_count: 12
 section: intro
 standards_open: true
-permalink: /rov/decks/team-started/
+permalink: /rovmate/decks/team-started/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>How to Get a Team Started</strong>, from the <em>Intro to ROVs</em> part of SeaMATE's AngelFish General Guide: 12 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSRLerTRTqIqNuLh1LyRupOuqgAKxFCaHuACFYmSPNw8HRB9vDzBJLCwLT-rIoRTt-GruDI7zj8ccSC/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

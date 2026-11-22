@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Connecting the Motors to the Tether"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 16
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: motors
 slide_count: 11
 section: propulsion
 standards_open: true
-permalink: /rov/decks/motors/
+permalink: /rovmate/decks/motors/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Connecting the Motors to the Tether</strong>, from the <em>Propulsion</em> part of SeaMATE's AngelFish General Guide: 11 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vTJMsGfYnWx4QH8q5Sg8o6aLhdxq6IPWusgLCA6ziR-BCOlPEpxhUcy_I1Q0me2z695SPmfjyQyBKzr/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

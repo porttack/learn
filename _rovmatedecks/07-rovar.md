@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "ROVAR: Physics of ROV Motion App"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 7
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: rovar
 slide_count: 7
 section: tools
 standards_open: true
-permalink: /rov/decks/rovar/
+permalink: /rovmate/decks/rovar/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>ROVAR: Physics of ROV Motion App</strong>, from the <em>Tools and frame</em> part of SeaMATE's AngelFish General Guide: 7 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vRZTaAN6ssFxIzA6iYspRQc2RMxjapXl-9FsTS6eY_MgpBW8jl49AB5qm76EpgJ02vk-uNZiztZNUan/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

@@ -15,7 +15,7 @@ This is the longest build of the course, and the one where care matters most. Th
 - **Parts** come in the AngelFish kit (the box, three double pole, double throw rocker switches, wire and ring terminals). Count them before class: the small terminals are the parts that go missing.
 - **Read** the control box document first. It has photos of every step.
 
-{% include rov-items.html ids="control-box,power-options" %}
+{% include rovmate-items.html ids="control-box,power-options" %}
 
 ## The clock
 
@@ -23,19 +23,19 @@ About 2 hours 50 minutes of teaching, plus room for the careful work.
 
 ### Power <span class="rov-min">20 min</span>
 
-{% include rov-items.html ids="solder-seal,power-wire" %}
+{% include rovmate-items.html ids="solder-seal,power-wire" %}
 
 How to solder and seal a connector, then each group makes the power wire for its ROV. Check every joint before it goes anywhere near a power supply.
 
 ### The control box <span class="rov-min">120 min</span>
 
-{% include rov-items.html ids="control-box" %}
+{% include rovmate-items.html ids="control-box" %}
 
 Mount the three switches (the guide notes the nuts and plate are put back in a different order than they came off), then wire them. Each switch gets an "X" of wires on the back so a motor can run both ways. Ask students to explain why before they wire it, using what they learned about switches in session 2.
 
 ### The tether <span class="rov-min">30 min</span>
 
-{% include rov-items.html ids="tether-info,tether-connect" %}
+{% include rovmate-items.html ids="tether-info,tether-connect" %}
 
 What the tether does and how it connects to the control box. Strain relief matters here, and it is also something MATE looks for in the competition.
 

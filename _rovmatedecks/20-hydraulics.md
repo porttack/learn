@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Hydraulic Manipulators"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 20
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: hydraulics
 slide_count: 13
 section: payload
 standards_open: true
-permalink: /rov/decks/hydraulics/
+permalink: /rovmate/decks/hydraulics/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Hydraulic Manipulators</strong>, from the <em>Payload (hydraulics)</em> part of SeaMATE's AngelFish General Guide: 13 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vSKpAFuYv5oMVTxGxI8MbVzFYR_-G3vYut6J_EE5UZh7EpChDDOc-4UHCol_w3Cq1QYQueTuEFkNawt/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

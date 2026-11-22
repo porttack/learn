@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Basic Electrical Troubleshooting - AngelFish"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 18
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: troubleshooting
 slide_count: 19
 section: troubleshooting
 standards_open: true
-permalink: /rov/decks/troubleshooting/
+permalink: /rovmate/decks/troubleshooting/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Basic Electrical Troubleshooting - AngelFish</strong>, from the <em>Troubleshooting</em> part of SeaMATE's AngelFish General Guide: 19 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vTqmRzMcibVbk7c2fuwQFP7KXkfP8fc69AoR6ZLEIQu3HubhruIKn_XGyrjcQNOVqNQcZ_7uDl5gsJ2/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

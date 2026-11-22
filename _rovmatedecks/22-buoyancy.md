@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "ROV Buoyancy"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 22
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: buoyancy
 slide_count: 20
 section: buoyancy
 standards_open: true
-permalink: /rov/decks/buoyancy/
+permalink: /rovmate/decks/buoyancy/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>ROV Buoyancy</strong>, from the <em>Buoyancy and ballast</em> part of SeaMATE's AngelFish General Guide: 20 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vT4lhGP8Euf1IuZu-spJrXZLpItdY2G_Tg93Rrn5PXLhHocZvjfpOekKVaBAUf0K3CzC6KVbnQ4yTFL/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

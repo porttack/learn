@@ -1,7 +1,7 @@
 ---
 layout: lesson
 title: "Creating your ROV’s power wire"
-pathway: rovdecks
+pathway: rovmatedecks
 label: "AngelFish slides, text outline"
 order: 12
 source: mate-angelfish
@@ -11,9 +11,9 @@ deck_id: power-wire
 slide_count: 9
 section: power
 standards_open: true
-permalink: /rov/decks/power-wire/
+permalink: /rovmate/decks/power-wire/
 ---
-<p class="rov-back"><a href="/rov/library/">&larr; ROV library</a></p>
+<p class="rov-back"><a href="/rovmate/library/">&larr; ROV library</a></p>
 
 The slide text of <strong>Creating your ROV’s power wire</strong>, from the <em>Power</em> part of SeaMATE's AngelFish General Guide: 9 slides. Pictures, diagrams and the instructor's narration are in the [original slides on Google](https://docs.google.com/presentation/d/e/2PACX-1vTaiR7vCWQm75GpbvBVTWCD07zWBAyMjzrIbJ2ZU5jcQbSgvGl4wNHJI6djzyW-TKSkbu0Wxaf5uSIo/pub?start=false&loop=false&delayms=3000); this page is the text, so it can be searched and printed. Slide text is MATE's, shared under CC BY-NC-SA 4.0.
 

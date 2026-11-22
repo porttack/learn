@@ -1,17 +1,17 @@
 ---
 layout: minimal
 title: "ROV library"
-permalink: /rov/library/
+permalink: /rovmate/library/
 ---
 
-<p class="rov-back"><a href="{{ '/rov/' | relative_url }}">&larr; ROV Scout Journey</a></p>
+<p class="rov-back"><a href="{{ '/rovmate/' | relative_url }}">&larr; ROV Scout Journey</a></p>
 
 # ROV library
 
 Everything in SeaMATE's AngelFish General Guide, in the guide's order. A slide deck links to a page here with its text, and to the original on Google; a document or PDF links to the original. The times are the guide's own for each part, not for each deck.
 
-{% for sec in site.data.rov_library.sections %}
-{% assign items = site.data.rov_library.items | where: "section", sec.id %}
+{% for sec in site.data.rovmate_library.sections %}
+{% assign items = site.data.rovmate_library.items | where: "section", sec.id %}
 {% if items.size > 0 %}
 ## {{ sec.title }}
 {% if sec.guide_time != "" %}<p class="legend-note">The guide allows {{ sec.guide_time }}.</p>{% endif %}

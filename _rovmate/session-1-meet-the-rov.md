@@ -16,7 +16,7 @@ Today students go from "what is an ROV?" to flying one in the pool. Everything a
 - **A simple mission in the water**, such as pool rings on the bottom.
 - **Read first:** the ROV-in-a-Bag document below, and skim the "How to Get a Team Started" slides, which are written for you, not the students.
 
-{% include rov-items.html ids="bag-howto,team-started" %}
+{% include rovmate-items.html ids="bag-howto,team-started" %}
 
 ## The clock
 
@@ -28,7 +28,7 @@ Show the finished idea, an ROV with a tether doing a job underwater, and say the
 
 ### ROV 101 and ROV-in-a-Bag <span class="rov-min">120 min</span>
 
-{% include rov-items.html ids="rov-101,design-cycle" %}
+{% include rovmate-items.html ids="rov-101,design-cycle" %}
 
 Use the ROV 101 slides to introduce what ROVs are for and what the parts are called, then hand out the bags. The suggested rhythm from the guide:
 
@@ -40,13 +40,13 @@ Things you will see: students put on far more foam than they need. Foam above th
 
 ### The mission <span class="rov-min">20 min</span>
 
-{% include rov-items.html ids="rov-mission" %}
+{% include rovmate-items.html ids="rov-mission" %}
 
 A short look at the kinds of jobs an ROV is built for. The slides show the Spanish Galleon mission and the simple pool ring task they just tried.
 
 ### Safety <span class="rov-min">20 min</span>
 
-{% include rov-items.html ids="safety" %}
+{% include rovmate-items.html ids="safety" %}
 
 Water and electricity share a room today, so the rules come before the next power-up, not after. Write the three rules your group will follow on the board and keep them there.
 
