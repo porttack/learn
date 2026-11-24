@@ -615,7 +615,14 @@ $("toPython").onclick = () => {
     } catch (e) { say(msgEl, "Could not reach GitHub. Are you online?", "err"); return false; }
     if (text.length > 1500000) { say(msgEl, "That file is too big to open here.", "err"); return false; }
     // Already opened from this file, and GitHub still has the same version? Go back to that copy (it may hold unsaved edits).
-    const same = baseSha && savedNames().find((n) => store(true, SRC + n) === blobUrl(g) && store(true, BASE + n) === baseSha);
+    // Only when that copy is still exactly GitHub's file: a copy with edits (or the wrong text in it) is left alone
+    // and the file opens fresh as its own drawing, so a bad saved copy can never stand in for the real file.
+    let same = null;
+    if (baseSha) for (const n of savedNames()) {
+      if (store(true, SRC + n) !== blobUrl(g) || store(true, BASE + n) !== baseSha) continue;
+      const saved = store(true, PREFIX + n);
+      if (saved !== null && await gitBlobSha(new TextEncoder().encode(saved)) === baseSha) { same = n; break; }
+    }
     if (same) { openDrawing(same); setRoute(g); statusEl.textContent = `Opened your copy of ${g.path} (GitHub has not changed)`; renderOpened(); return true; }
     saveNow();
     currentName = freeName(g.path.split("/").pop().replace(/\.scad$/i, "") || "from github");
@@ -1035,7 +1042,8 @@ $("toPython").onclick = () => {
           if (await openFromGitHub(blobUrl({ owner, repo, ...t }), msg)) return;
           first = first || msg.textContent;
         }
-        $("ghOpenUrl").value = blobUrl({ owner, repo, ...tries[tries.length - 1] }); $("ghOpenToken").value = "";
+        // Show the first guess (the one the error message is about), not the last fallback.
+        $("ghOpenUrl").value = blobUrl({ owner, repo, ...tries[0] }); $("ghOpenToken").value = "";
         needsToken(first + " If the repository is private, make a token for it (the link below shows how), paste it here and press Open.");
       } else {
         const tries = rest.length ? [{ ref: rest[0], dir: rest.slice(1).join("/") }, { ref: null, dir: rest.join("/") }] : [{ ref: null, dir: "" }];
