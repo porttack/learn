@@ -1,0 +1,62 @@
+part2_flows: true   # Part 2 starts on page 1 right after Part 1 instead of at the top of page 2
+part1:
+  - q: "What happens when Hiccup uses his invention during a dragon raid?"
+    options: ["He catches a Night Fury, a dragon no one has ever seen up close", "He scares all the dragons away", "He breaks the village gate", "He wins a trophy from the chief"]
+    answer: A
+  - q: "When Hiccup finds the hurt dragon tied up in the woods, what does he do?"
+    options: ["Runs to tell his father", "Cuts the ropes and lets it go", "Takes its tooth as proof", "Leaves it there"]
+    answer: B
+  - q: "How does Hiccup first win the dragon's trust?"
+    options: ["He holds out his hand, looks away and lets the dragon come to him", "He ties it down again", "He offers it a sword", "He shouts until it obeys"]
+    answer: A
+  - q: "In dragon training class, how does Hiccup do something the other kids cannot?"
+    options: ["He is bigger and stronger", "He uses what he learned from watching his dragon, and calms the dragon instead of fighting it", "He copies Astrid", "He steals a shield"]
+    answer: B
+  - q: "Why have the dragons been raiding Berk?"
+    options: ["They hate Vikings", "They are looking for treasure", "A giant dragon makes them bring food, or it eats them", "They are lost"]
+    answer: C
+part2_title: "Think and Reflect"
+part2:
+  - label: "Curiosity"
+    text: "Everyone in Berk is sure they know what dragons are like. Hiccup is the only one who looks closer. Name one thing he notices about Toothless that the other Vikings never noticed. How did being curious, and not afraid, help him see it?"
+    lines: 5
+  - label: "Self-Awareness"
+    text: "Hiccup is not like the other Vikings. He draws, he builds and he thinks things through. At first these are treated as weaknesses. Pick one of his strengths. When did it turn out to matter?"
+    lines: 4
+  - label: "Responsible Decision-Making"
+    text: "Hiccup could have done what everyone expected and killed the dragon. He chose to find out more. Why was that choice hard? What might have happened if he had not made it?"
+    lines: 4
+  - label: "Relationship Skills"
+    text: "Both Astrid and Hiccup's father, Stoick, have to change their minds about dragons. Pick one of them. What made them willing to look at things a new way? What does it take to really listen to someone who disagrees with you?"
+    lines: 4
+  - label: "Curiosity"
+    text: "Think of something people say is scary, weird or not for you. It could be a subject, an activity, a kind of animal or a kind of person. What is one question you could ask to find out more, before you decide what you think?"
+    lines: 4
+  - label: "Personal Connection"
+    text: "Which character in the movie do you think you are most like and why? Think about Hiccup, Astrid, Stoick, Gobber, Fishlegs, Toothless or another character."
+    lines: 4
+teacher: |
+  Answer key (Part 1): 1 A, 2 B, 3 A, 4 B, 5 C. Questions 1 to 3 are plot comprehension. Questions 4 and 5 ask students to see why Hiccup's way works and why the dragons attack. The film is mostly about what Hiccup learns by watching Toothless, so students who keep a short list of what he notices will do well on Part 2.
+
+  The worksheet's point is to help students value curiosity: choosing to look closely and ask questions over giving in to fear or doing what everyone expects. Each Part 2 question comes back to that idea in a different way.
+
+  CASEL focus by question:
+
+  - Curiosity (first): noticing what fear hides (Social Awareness)
+  - Self-Awareness: strengths that others do not value yet
+  - Responsible Decision-Making: choosing against the crowd, and weighing consequences
+  - Relationship Skills: listening to someone who disagrees, changing your mind
+  - Curiosity (second): a transfer question, asking before judging (Responsible Decision-Making)
+  - Personal Connection: self-reflection
+
+  Things to listen for in discussion: the dragons are afraid too (Toothless is as scared of Hiccup as Hiccup is of him); Hiccup learns by watching and drawing, not by being told; changing your mind is shown as strength, not weakness; Stoick is not a villain, he is a father who is afraid for his village and his son.
+
+  Content note: Rated PG. Dragon attacks, a large final battle and a character loses part of a leg (shown briefly and gently, and not graphic). Fine for sixth graders. Some of the opening raid is loud and busy.
+before: |
+  About 10 to 15 minutes. The film is about choosing to look closer when everyone around you says to be afraid, so the warm-ups are about questions. Nothing here gives away the story.
+
+  - **Quick vote, hands up (2 minutes):** Who has ever been nervous about something new, and then found out it was not so bad once they tried it? Take two or three volunteers for "what changed your mind?"
+  - **Fear or curiosity? (4 minutes, pairs):** Give each pair this: "You see a strange animal you have never seen before." One partner lists what fear would say to do. The other lists the questions curiosity would ask. Share and put both lists on the board. Come back to them at the end of the film.
+  - **Say it out loud (3 minutes):** Write "That's just how it is." on the board. Ask: when is it a good reason to do something, and when is it not? Who gets to say?
+  - **Set the scene (2 minutes):** Tell them the film is set in a Viking village where everyone has been taught since birth that dragons are dangerous. Ask: what would you do if you met one up close?
+  - **Content note (1 minute):** There are dragon attacks and a big battle. It is rated PG and fine for sixth graders.

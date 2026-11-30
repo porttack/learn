@@ -2335,7 +2335,7 @@ table.checkoff.light-message td {
     .ws-table th, .ws-table td { padding: 0.02in 0.08in; height: 0.22in; }
     .ws-back { break-before: page; }
     .ws-back h2 { margin-top: 0; }
-    &.ws-one-side .ws-options { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.3in; }
+    &.ws-flow .ws-options, &.ws-one-side .ws-options { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.3in; }
     &.ws-one-side { font-size: 10pt; line-height: 1.25; }
     &.ws-one-side .ws-line { height: 0.18in; }
     &.ws-one-side .ws-bonus { break-before: page; }

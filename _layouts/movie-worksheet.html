@@ -4,7 +4,7 @@ layout: minimal
 {% assign film = site.movies | where: "slug", page.movie | first %}
 {% assign wskey = page.worksheet | default: page.movie %}
 {% assign ws = site.data.movie_worksheets[wskey] %}
-<article class="movie-worksheet{% if ws.one_side %} ws-one-side{% endif %}">
+<article class="movie-worksheet{% if ws.one_side %} ws-one-side{% endif %}{% if ws.part2_flows %} ws-flow{% endif %}">
   <div class="worksheet-screen-only">
     <p class="pathway-back"><a href="{{ film.url | relative_url }}">&larr; {{ film.title }}</a></p>
     <p><button class="print-button" onclick="window.print()">Print this worksheet</button> {% if ws.one_side %}The required questions fit on one side; the "If you finish early" question is on the back.{% else %}Two printed sides. Print double sided, or print the back separately.{% endif %}</p>
@@ -29,7 +29,7 @@ layout: minimal
   {% endfor %}
   </ol>
 
-  <div class="ws-back{% if ws.one_side %} ws-same-side{% endif %}">
+  <div class="ws-back{% if ws.one_side or ws.part2_flows %} ws-same-side{% endif %}">
   <h2>Part 2: {{ ws.part2_title }}</h2>
   <ol class="ws-free" start="6">
   {% for q in ws.part2 %}
