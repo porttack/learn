@@ -6,7 +6,7 @@ studio: "Veritasium"
 year: 2025
 rating: "Not rated"
 blurb: "How the machines that print the world's most advanced computer chips work: tin droplets, lasers, and the smoothest mirrors ever made."
-grades: "8 to 11"
+grades: "7 to 11"
 cs: 4   # 1 to 5, how much the film connects to computer science (hardware, not programming)
 sel: 2   # 1 to 5, how much the film and worksheet touch CASEL (SEL) skills; author-judgment, see _standards/carriers/movies.json
 no_csm: true   # a YouTube video, not a film: no Common Sense Media or Rotten Tomatoes entry
