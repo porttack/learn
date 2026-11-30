@@ -1800,6 +1800,20 @@ $("file").onchange = async (e) => {
   if (!f) return;
   editor.set(await f.text());
   e.target.value = "";
+  // The drawing takes the file's name, without .scad (a number is added if another drawing has it).
+  const base = cleanName(f.name.replace(/\.scad$/i, ""));
+  if (base !== currentName) {
+    const n = savedNames().includes(base) ? freeName(base) : base;
+    const t = store(true, TIME + currentName);
+    removeDoc(currentName);
+    if (fileHandles.has(currentName)) { fileHandles.set(n, fileHandles.get(currentName)); fileHandles.delete(currentName); }
+    currentName = n;
+    nameEl.value = n;
+    saveNow(false);
+    if (t) store(false, TIME + n, t);
+    fillNames();
+  }
+  statusEl.textContent = `Opened "${f.name}"`;
   renderOpened();
 };
 // When the page is installed as an app, Finder can open a .scad file in it: Chrome hands the file
