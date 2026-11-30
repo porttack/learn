@@ -26,7 +26,7 @@ Answer keys for Part 1 of each worksheet. A blank answer means the key still nee
 
 {% if ws.teacher %}{{ ws.teacher | markdownify }}{% endif %}
 
-[Student worksheet]({{ '/movies/' | append: film.slug | append: '-worksheet/' | relative_url }})
+{% if film.worksheets %}{% for w in film.worksheets %}[{{ w.title }} (Parts 1 to {{ w.through }})]({{ w.url | relative_url }}){% unless forloop.last %} · {% endunless %}{% endfor %}{% else %}[Student worksheet]({{ '/movies/' | append: film.slug | append: '-worksheet/' | relative_url }}){% endif %}
 {% endfor %}
 
 ## Ron's Gone Wrong: discussion questions

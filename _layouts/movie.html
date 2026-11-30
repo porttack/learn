@@ -17,10 +17,29 @@ layout: minimal
     <li><strong>Rotten Tomatoes:</strong> {{ page.rt_critics }}% critics{% if page.rt_audience %}, {{ page.rt_audience }}% audience{% endif %}</li>
     {% endif %}
   </ul>
+  {% if page.video %}
+  {% include movie-watch.html film=page %}
+  <div class="movie-links">
+    <div class="movie-links-row"><span class="movie-links-label">Simple screening</span>
+      <div class="movie-links-buttons"><a class="print-button" href="{{ '/movies/' | append: page.slug | append: '-watch/' | relative_url }}">Simple screening page (just the video)</a></div>
+    </div>
+    <div class="movie-links-row"><span class="movie-links-label">Student worksheets</span>
+      <div class="movie-links-buttons">{% for w in page.worksheets %}{% include movie-worksheet-link.html film=page w=w %}{% endfor %}</div>
+    </div>
+  </div>
+  {% elsif page.watch_page %}
+  <p class="movie-actions"><a class="print-button" href="{{ '/movies/' | append: page.slug | append: '-watch/' | relative_url }}">&#9654; Watch the full video</a></p>
+  {% endif %}
   {% if page.trailer and page.trailer != "" %}
   <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.trailer }}" title="{{ page.title }} trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   {% endif %}
   {{ content }}
+  {% if ws.sub %}
+  <section class="movie-sub">
+    <h2>Teacher notes</h2>
+    {{ ws.sub | markdownify }}
+  </section>
+  {% endif %}
   {% if ws.before %}
   <section class="movie-before">
     <h2>Teacher ideas (before the movie)</h2>
@@ -36,16 +55,33 @@ layout: minimal
   {% include standards-alignment.html carrier="movies" locator=page.slug open=true wheel=true %}
   <section class="movie-key" id="teacher-notes">
     <h2>Answer key and teacher notes</h2>
+    {% if page.worksheets %}<h3>{{ page.worksheets.last.title }} (Parts 1 to {{ page.worksheets.last.through }})</h3>{% endif %}
     <ol>{% for q in ws.part1 %}<li>{% if q.answer != "" %}<strong>{{ q.answer }}</strong>{% else %}(to check){% endif %} {{ q.q }}</li>{% endfor %}</ol>
     {% if ws.teacher %}{{ ws.teacher | markdownify }}{% endif %}
   </section>
-  <p class="movie-actions">
-    <button class="print-button" type="button" onclick="window.print()">Print these notes</button>
-    <a class="print-button movie-key-link" href="?key=1#teacher-notes">Show answer key</a>
-    {% if page.slides %}<a class="print-button" href="{{ page.slides | relative_url }}">{{ page.slides_label | default: "Slides" }}</a>
-    {% endif %}    {% if page.watch_page %}<a class="print-button" href="{{ '/movies/' | append: page.slug | append: '-watch/' | relative_url }}">Watch the full video</a>
-    {% endif %}<a class="print-button" href="{{ '/movies/' | append: page.slug | append: '-worksheet/' | relative_url }}">Printable worksheet</a>
-  </p>
+  {% for w in page.worksheets %}{% if w.data != page.slug %}
+  {% assign wk = site.data.movie_worksheets[w.data] %}
+  <section class="movie-key" id="teacher-notes-{{ w.through }}">
+    <h2>Answer key: {{ w.title }} (Parts 1 to {{ w.through }})</h2>
+    <ol>{% for q in wk.part1 %}<li><strong>{{ q.answer }}</strong> {{ q.q }}</li>{% endfor %}</ol>
+    {% if wk.teacher %}{{ wk.teacher | markdownify }}{% endif %}
+  </section>
+  {% endif %}{% endfor %}
+  <div class="movie-links">
+    <div class="movie-links-row"><span class="movie-links-label">Print and answer key</span>
+      <div class="movie-links-buttons"><button class="print-button" type="button" onclick="window.print()">Print these notes</button>
+      <a class="print-button movie-key-link" href="?key=1#teacher-notes">Show answer key</a></div>
+    </div>
+    {% if page.watch_page or page.slides %}
+    <div class="movie-links-row"><span class="movie-links-label">{% if page.watch_page %}Watch{% else %}Slides{% endif %}</span>
+      <div class="movie-links-buttons">{% if page.watch_page %}<a class="print-button" href="{{ '/movies/' | append: page.slug | append: '-watch/' | relative_url }}">{% if page.video %}Simple screening page (just the video){% else %}Watch the full video{% endif %}</a>{% endif %}
+      {% if page.slides %}<a class="print-button" href="{{ page.slides | relative_url }}">{{ page.slides_label | default: "Slides" }}</a>{% endif %}</div>
+    </div>
+    {% endif %}
+    <div class="movie-links-row"><span class="movie-links-label">Student worksheet{% if page.worksheets.size > 1 %}s{% endif %}</span>
+      <div class="movie-links-buttons">{% if page.worksheets %}{% for w in page.worksheets %}{% include movie-worksheet-link.html film=page w=w %}{% endfor %}{% else %}<a class="print-button" href="{{ '/movies/' | append: page.slug | append: '-worksheet/' | relative_url }}">Printable worksheet</a>{% endif %}</div>
+    </div>
+  </div>
 </article>
 <script src="{{ '/assets/js/standards-alignment.js' | relative_url }}"></script>
 <script>

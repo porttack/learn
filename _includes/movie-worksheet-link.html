@@ -1,0 +1,5 @@
+{%- comment -%} A printable-worksheet button that says which parts it covers and how long that is. Needs film and w. {%- endcomment -%}
+{%- assign film = include.film -%}{%- assign w = include.w -%}
+{%- if w.through >= film.parts.size -%}{%- assign len = film.runtime | append: " min" -%}
+{%- else -%}{%- assign end = film.parts[w.through].start -%}{%- assign len = end | divided_by: 60.0 | round | prepend: "about " | append: " min" -%}{%- endif -%}
+<a class="print-button" href="{{ w.url | relative_url }}">{{ w.title }}: Parts 1 to {{ w.through }}, {{ len }}</a>

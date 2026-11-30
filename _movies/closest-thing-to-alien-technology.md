@@ -12,6 +12,22 @@ sel: 2   # 1 to 5, how much the film and worksheet touch CASEL (SEL) skills; aut
 no_csm: true   # a YouTube video, not a film: no Common Sense Media or Rotten Tomatoes entry
 watch_page: true   # the full video is embedded on /movies/closest-thing-to-alien-technology-watch/ (no trailer here)
 runtime: 55
+video: MiUHjLxm3V0   # YouTube id; the player, parts and presets are drawn by _includes/movie-watch.html
+parts:   # start in seconds, from the video's own chapter list
+  - {start: 0, title: "The machine that saved Moore's Law"}
+  - {start: 192, title: "How are microchips made?"}
+  - {start: 551, title: "What is extreme ultraviolet lithography?"}
+  - {start: 904, title: "Nuclear fusion to the rescue"}
+  - {start: 1319, title: "How ASML conquered the chip world"}
+  - {start: 2135, title: "Who are ASML's biggest customers?"}
+  - {start: 2260, title: "The most important tech company in the world"}
+  - {start: 2485, title: "Inside ASML"}
+presets:   # "through" is the last part played; the video stops where the next part starts
+  - {label: "Parts 1 to 5", through: 5}
+  - {label: "Whole video, Parts 1 to 8", through: 8}
+worksheets:   # data is a key in _data/movie_worksheets; through is the last part the sheet covers
+  - {title: "Class period worksheet", through: 5, data: closest-thing-to-alien-technology-class, url: /movies/closest-thing-to-alien-technology-class-worksheet/}
+  - {title: "Full video worksheet", through: 8, data: closest-thing-to-alien-technology, url: /movies/closest-thing-to-alien-technology-worksheet/}
 ---
 
 ## What happens

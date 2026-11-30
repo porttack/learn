@@ -2,23 +2,26 @@
 layout: minimal
 ---
 {% assign film = site.movies | where: "slug", page.movie | first %}
-{% assign ws = site.data.movie_worksheets[page.movie] %}
-<article class="movie-worksheet">
+{% assign wskey = page.worksheet | default: page.movie %}
+{% assign ws = site.data.movie_worksheets[wskey] %}
+<article class="movie-worksheet{% if ws.one_side %} ws-one-side{% endif %}">
   <div class="worksheet-screen-only">
     <p class="pathway-back"><a href="{{ film.url | relative_url }}">&larr; {{ film.title }}</a></p>
-    <p><button class="print-button" onclick="window.print()">Print this worksheet</button> Two printed sides. Print double sided, or print the back separately.</p>
+    <p><button class="print-button" onclick="window.print()">Print this worksheet</button> {% if ws.one_side %}The required questions fit on one side; the "If you finish early" question is on the back.{% else %}Two printed sides. Print double sided, or print the back separately.{% endif %}</p>
   </div>
 
   <p class="ws-name">Name: <span class="fill-line"></span> Period: <span class="fill-line short"></span> Date: <span class="fill-line short"></span></p>
   <h1 class="ws-title">Movie: {{ film.title }}</h1>
   <p class="ws-meta"><em>Directed by {{ film.director }} | {{ film.studio }} ({{ film.year }}) | Rated {{ film.rating }} | {{ film.runtime }} minutes</em></p>
-  <p class="ws-sides">There are two sides to this worksheet. Do both sides!</p>
+  {% if ws.label %}<p class="ws-version"><strong>{{ ws.label }}</strong></p>{% endif %}
+  {% unless ws.one_side %}<p class="ws-sides">There are two sides to this worksheet. Do both sides!</p>{% endunless %}
 
+  {% if ws.words %}<div class="ws-words"><strong>Words to know:</strong> {% for w in ws.words %}<em>{{ w.word }}</em>, {{ w.meaning }}{% unless forloop.last %}; {% endunless %}{% endfor %}.</div>{% endif %}
   <h2>Part 1: Watch and Learn (answer while watching)</h2>
   <p><strong>Circle the best answer.</strong></p>
   <ol class="ws-mc">
   {% for q in ws.part1 %}
-    <li><p class="ws-q">{{ q.q }}</p>
+    <li><p class="ws-q">{{ q.q }}{% if q.part %} <span class="ws-part">({{ q.part }})</span>{% endif %}</p>
       <ul class="ws-options">
       {% for o in q.options %}<li><span class="ws-letter">{{ "ABCD" | slice: forloop.index0 }})</span> {{ o }}</li>{% endfor %}
       </ul>
@@ -26,12 +29,12 @@ layout: minimal
   {% endfor %}
   </ol>
 
-  <div class="ws-back">
+  <div class="ws-back{% if ws.one_side %} ws-same-side{% endif %}">
   <h2>Part 2: {{ ws.part2_title }}</h2>
   <ol class="ws-free" start="6">
   {% for q in ws.part2 %}
     <li>
-      <p class="ws-q">{% if q.label %}<strong>{{ q.label }}:</strong> {% endif %}{{ q.text }}</p>
+      <p class="ws-q">{% if q.label %}<strong>{{ q.label }}:</strong> {% endif %}{{ q.text }}{% if q.part %} <span class="ws-part">({{ q.part }})</span>{% endif %}</p>
       {% if q.choices %}
         {% if q.circle %}<p class="ws-circle">Circle one: {{ q.circle }}</p>{% endif %}
         <ul class="ws-choices">{% for c in q.choices %}<li>{{ c }}</li>{% endfor %}</ul>
@@ -53,6 +56,6 @@ layout: minimal
     </li>
   {% endfor %}
   </ol>
-  {% if ws.bonus %}<p class="ws-bonus"><strong>Bonus (if you finish early):</strong> {{ ws.bonus }}</p>{% endif %}
+  {% if ws.bonus %}<p class="ws-bonus"><strong>If you finish early:</strong> {{ ws.bonus }}</p>{% if ws.bonus_lines %}{% for i in (1..ws.bonus_lines) %}<p class="fill-line ws-line"></p>{% endfor %}{% endif %}{% endif %}
   </div>
 </article>

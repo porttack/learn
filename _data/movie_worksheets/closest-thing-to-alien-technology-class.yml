@@ -1,0 +1,58 @@
+label: "Class period worksheet (Parts 1 to 5)"
+part1:
+  - q: "What is Moore's Law?"
+    part: "listen in Part 1"
+    options: ["Computers get twice as fast every year", "Chips cost half as much every year", "The number of transistors on a chip doubles about every two years", "Every chip must be made of silicon"]
+    answer: C
+  - q: "How are computer chips made?"
+    part: "listen in Part 2"
+    options: ["They are built up in layers, using light to print patterns", "They are carved out of one solid block of silicon", "They are pressed into shape in a mold", "They are cut from large circuit boards"]
+    answer: A
+  - q: "What happens when extreme ultraviolet (EUV) light tries to pass through glass?"
+    part: "listen in Part 3"
+    options: ["It comes out blurry", "It turns into normal visible light", "It bounces straight back", "Almost all of it is absorbed"]
+    answer: D
+  - q: "How does the machine make EUV light?"
+    part: "listen in Parts 1 and 5"
+    options: ["A very hot light bulb", "A laser hits tiny drops of tin thousands of times a second", "Electricity running through silicon", "Sunlight gathered by mirrors"]
+    answer: B
+  - q: "Which two companies built the machine's light system and mirrors together?"
+    part: "listen in Part 5"
+    options: ["Intel and Apple", "Google and Microsoft", "ASML (Dutch) and Zeiss (German)", "Samsung and Sony"]
+    answer: C
+words:
+  - {word: "transistor", meaning: "a tiny on/off switch; chips have billions"}
+  - {word: "wafer", meaning: "a thin round slice of silicon that chips are made on"}
+  - {word: "wavelength", meaning: "the size of a light wave; shorter waves can draw finer lines"}
+  - {word: "vacuum", meaning: "a space with the air pumped out"}
+part2_title: "Think Like a Computer Scientist"
+part2:
+  - label: "Transistors"
+    text: "The video calls transistors \"the ones and zeros of our computer.\" In your own words, what does a transistor do? Why do chip makers want more of them on a chip?"
+    part: "listen in Part 1"
+    lines: 4
+  - label: "Light and Mirrors"
+    text: "Since lenses would not work, what did the engineers use to aim the EUV light, and what had to be special about them?"
+    part: "listen in Part 3"
+    lines: 4
+  - label: "Problem Solving"
+    text: "Pick ONE problem the engineers faced (the mirrors or the tin leftovers). Describe the problem and explain step by step how they solved it. Starter: The problem was... First they tried... Then..."
+    part: "listen in Parts 3 and 5"
+    lines: 5
+  - label: "Teamwork Across Countries"
+    text: "Building the machine took companies and governments in several countries. Why could one company not build this machine alone?"
+    part: "listen in Parts 4 and 5"
+    lines: 4
+teacher: |
+  Use this worksheet with Parts 1 to 5 of the video (0:00 to 35:35, about 36 minutes) in a single 44 to 58 minute period. The [full video worksheet](/movies/closest-thing-to-alien-technology-worksheet/) goes with the high school 2-hour block or the whole video. Every question can be answered by the end of Part 5. Students answer while watching and finish in the last 2 to 3 minutes.
+
+  Where each answer is, checked against the video's transcript on 2026-11-29 (auto-captioned, so times can be a few seconds off): Q1 Part 1 (0:35 to 0:49, "the number you could fit on a chip doubled every two years"). Q2 Part 2 (3:12 to 9:11; "coat, expose, etch and deposit" at 4:50). Q3 Part 3 (9:35 to 9:53: most materials and air absorb the light, so no lenses and the setup is in a vacuum). Students may remember "the waves are too small to focus." The video does not say that: it says most materials, and even air, absorb EUV light, so lenses would soak up the light and the machine needs a vacuum and mirrors instead (9:35 to 9:53). Q4 Part 1 (1:29 to 2:09: a tin droplet hit by a laser, 50,000 droplets every second) and again in Part 5 (27:25 to 33:10). Q5 Part 5 (22:39 to 22:43: Zeiss takes care of the mirrors and ASML the light source).
+
+  Short answers:
+
+  - Q6, Transistors (Part 1, 0:13 to 0:35): a transistor is a tiny on/off switch, the "one or zero" of the computer. The word "switch" is not in the video; it says transistors are "the ones and zeros of our computer" (0:15 to 0:19) and that the chip works by whizzing electrons from transistor to transistor, so teach the switch idea first (see the pre-teach words in the full worksheet notes). Why more: smaller transistors mean signals travel less far, so the chip is faster, and more of them in the same space make a more powerful chip (0:24 to 0:35). Accept either half of that.
+  - Q7, Light and Mirrors (Part 3, 10:01 to 10:10 and 14:14 to 14:51): they used special mirrors (in a vacuum), and the mirrors had to be incredibly smooth, only bumps about 2.3 silicon atoms thick (the video: "atomically smooth"), or the light would scatter. This is different from Q3, which asks what the light does in glass; Q7 asks what replaced lenses.
+  - Q8, Problem Solving (Part 3 or Part 5): name the problem, an idea that was tried, and the fix; accept either choice if the steps are in order. *Mirrors* (Part 3, 14:14 to 14:51): a normal mirror is too bumpy and scatters EUV light, so the mirrors are made so smooth the average bump is about 2.3 silicon atoms thick. *Tin leftovers* (Part 5, 30:26 to 31:00): bits of tin land on the collector mirror and ruin it, so the chamber is filled with low-pressure hydrogen gas that slows the tin and turns what lands into a gas that is carried away. The droplet shape (Part 6) is left out because it is after the cut.
+  - Q9, Teamwork Across Countries (Part 4 to Part 5, 21:52 to 22:43): no single right answer. Look for ideas about the many parts (light source, mirrors, lasers), skills, cost, and that American companies walked away. Nothing here needs Part 6 or later.
+
+  Format and content note: a 55-minute educational YouTube video, not a film. Not rated; no violence, swearing or mature themes. Best for grades 7 to 11; not recommended for 6th. The video includes a short sponsor message from its creator in Part 1 (2:56 to 3:12).

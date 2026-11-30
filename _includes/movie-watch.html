@@ -1,0 +1,48 @@
+{%- comment -%}
+  Video player with numbered parts and "play through Part N" presets.
+  Needs: film (a _movies page with video, parts, presets in its front matter).
+  Used on the movie page and on the simple watch page.
+{%- endcomment -%}
+{%- assign film = include.film -%}
+{%- assign total = film.runtime | times: 60 -%}
+<div class="movie-watch">
+<div class="video-embed"><iframe id="watch-frame" src="https://www.youtube-nocookie.com/embed/{{ film.video }}?rel=0" title="{{ film.title }}, full video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+{% if film.presets %}
+<p class="watch-presets-label"><strong>Play through a part</strong> (stops there)</p>
+<ul class="watch-presets">
+{%- for p in film.presets %}
+  {%- if p.through >= film.parts.size -%}
+    {%- assign end = 0 -%}{%- assign mins = film.runtime -%}
+  {%- else -%}
+    {%- assign end = film.parts[p.through].start -%}
+    {%- assign mins = end | divided_by: 60.0 | round -%}
+  {%- endif %}
+  <li><a href="#" data-start="0" data-end="{{ end }}">{{ p.label }} ({% if end > 0 and end < total %}about {% endif %}{{ mins }} min)</a></li>
+{%- endfor %}
+</ul>
+{% endif %}
+
+<p class="watch-presets-label"><strong>Jump to a part</strong></p>
+<ul class="watch-chapters">
+{%- for part in film.parts %}
+  {%- assign m = part.start | divided_by: 60 -%}
+  {%- assign s = part.start | modulo: 60 | prepend: "0" | slice: -2, 2 %}
+  <li><a href="#" data-start="{{ part.start }}"><strong>Part {{ forloop.index }}:</strong> {{ m }}:{{ s }} {{ part.title }}</a></li>
+{%- endfor %}
+</ul>
+</div>
+<script>
+(function () {
+  var frame = document.getElementById("watch-frame");
+  var base = "https://www.youtube-nocookie.com/embed/{{ film.video }}?rel=0&autoplay=1&start=";
+  document.querySelectorAll(".movie-watch [data-start]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var end = a.getAttribute("data-end");
+      frame.src = base + a.getAttribute("data-start") + (end && end !== "0" ? "&end=" + end : "");
+      frame.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+})();
+</script>

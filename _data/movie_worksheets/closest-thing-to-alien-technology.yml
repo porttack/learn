@@ -1,32 +1,47 @@
 part1:
   - q: "What is Moore's Law?"
+    part: "listen in Part 1"
     options: ["Computers get twice as fast every year", "Chips cost half as much every year", "The number of transistors on a chip doubles about every two years", "Every chip must be made of silicon"]
     answer: C
   - q: "How are computer chips made?"
+    part: "listen in Part 2"
     options: ["They are built up in layers, using light to print patterns", "They are carved out of one solid block of silicon", "They are pressed into shape in a mold", "They are cut from large circuit boards"]
     answer: A
-  - q: "Why can the machine not use ordinary lenses with extreme ultraviolet (EUV) light?"
-    options: ["Lenses would melt from the heat", "Lenses are too heavy for the machine", "Lenses cost too much to make", "Glass and almost everything else absorbs EUV light"]
+  - q: "What happens when extreme ultraviolet (EUV) light tries to pass through glass?"
+    part: "listen in Part 3"
+    options: ["It comes out blurry", "It turns into normal visible light", "It bounces straight back", "Almost all of it is absorbed"]
     answer: D
   - q: "How does the machine make EUV light?"
+    part: "listen in Parts 1 and 5"
     options: ["A very hot light bulb", "A laser hits tiny drops of tin thousands of times a second", "Electricity running through silicon", "Sunlight gathered by mirrors"]
     answer: B
   - q: "Which two companies built the machine's light system and mirrors together?"
+    part: "listen in Part 5"
     options: ["Intel and Apple", "Google and Microsoft", "ASML (Dutch) and Zeiss (German)", "Samsung and Sony"]
     answer: C
+label: "Full video worksheet (Parts 1 to 8)"
+words:
+  - {word: "transistor", meaning: "a tiny on/off switch; chips have billions"}
+  - {word: "wafer", meaning: "a thin round slice of silicon that chips are made on"}
+  - {word: "wavelength", meaning: "the size of a light wave; shorter waves can draw finer lines"}
+  - {word: "vacuum", meaning: "a space with the air pumped out"}
 part2_title: "Think Like a Computer Scientist"
 part2:
-  - label: "Moore's Law"
-    text: "Chip makers kept making transistors smaller so more could fit on a chip. Why does it matter to you that chips keep getting smaller? Name one thing a phone or computer can do now that would not be possible with older chips."
-    lines: 5
+  - label: "Transistors"
+    text: "The video calls transistors \"the ones and zeros of our computer.\" In your own words, what is a transistor and what does it do? Why do chip makers want to fit more of them on a chip?"
+    part: "listen in Part 1"
+    lines: 4
   - label: "Light and Mirrors"
-    text: "The engineers could not use regular glass lenses with EUV light. What was the problem, and what did they use instead? Challenge: why does light with a shorter wavelength let you print smaller details?"
+    text: "Since lenses would not work, what did the engineers use to aim the EUV light, and what had to be special about them? Challenge: why does light with a shorter wavelength let you print smaller details?"
+    part: "listen in Part 3"
     lines: 5
   - label: "Problem Solving"
     text: "Pick ONE problem the engineers faced (the dust, the tin leftovers, the shape of the droplet, the mirrors). Describe the problem and explain step by step how they solved it. Starter: The problem was... First they tried... Then..."
-    lines: 5
+    part: "listen in Parts 3, 5 and 6"
+    lines: 4
   - label: "Teamwork Across Countries"
     text: "Building the machine took companies and governments in several countries. Why could one company not build this machine alone?"
+    part: "listen in Parts 4 and 5"
     lines: 3
   - label: "Teamwork Across Countries"
     text: "What could go wrong if the whole world depends on one company for these machines?"
@@ -35,26 +50,26 @@ part2:
     text: "Which job in the video would you most like to try (laser engineer, optics scientist, chip designer, project manager, or another) and why?"
     lines: 3
 teacher: |
-  Answer key (Part 1): 1 C, 2 A, 3 D, 4 B, 5 C. Questions 1 to 4 follow the video's explanation as described in its chapter list and published summaries (Moore's Law, the layer-by-layer chip process, EUV light and mirrors, tin droplets and a laser at about 50,000 a second). Question 5 (answer C) is marked "(to check)": confirm against the video which companies are named as partners (a Dutch company and a German optics maker appear in published summaries). Preview the video before showing it.
+  Answer key (Part 1): 1 C, 2 A, 3 D, 4 B, 5 C. Questions 1 to 4 follow the video's explanation as described in its chapter list and published summaries (Moore's Law, the layer-by-layer chip process, EUV light and mirrors, tin droplets and a laser at about 50,000 a second). Checked against the video's transcript on 2026-11-29: Q1 is in Part 1 (0:35 to 0:49), Q2 in Part 2 (3:12 to 9:11; "coat, expose, etch and deposit" at 4:50), Q3 in Part 3 (9:35 to 9:53, air and lenses absorb the light) (students may remember "the waves are too small to focus"; the video says instead that most materials, and even air, absorb EUV light), Q4 in Part 1 (1:29 to 2:09) and again in Part 5 (27:25 to 33:10), Q5 in Part 5 (22:39 to 22:43: Zeiss takes the mirrors, ASML the light source). The transcript is auto-captioned, so times can be a few seconds off. Preview the video before showing it.
 
-  Questions 1 to 3 follow the video in order; 4 and 5 are from the later sections.
+  Which worksheet to use: the [class period worksheet](/movies/closest-thing-to-alien-technology-class-worksheet/) (Parts 1 to 5, about 36 minutes) goes with showing Parts 1 to 5 in a single 44 to 58 minute period. This full video worksheet (Parts 1 to 8, 55 minutes) goes with the high school 2-hour block or showing the whole video.
 
   Teaching points by question:
 
-  - Moore's Law: faster, smaller, cheaper devices. Good answers name a real example (phone cameras, AI, games).
-  - Light and Mirrors: glass and almost everything else absorbs EUV light, so the machine runs in a vacuum and uses ultra-smooth mirrors instead of lenses. Challenge: shorter wavelength light can draw finer lines, as a thinner pen draws finer details, so smaller transistors need shorter waves.
-  - Problem Solving: this is the engineering process: name the problem, test ideas, fix. Accept any problem if the steps are in order.
-  - Teamwork Across Countries (two questions): no right answer. The first looks for skill, cost and the many specialized parts; the second looks for risk (supply chain, one point of failure).
+  - Q6, Transistors (Part 1, 0:13 to 0:35): a transistor is a tiny on/off switch, the "one or zero" of the computer. The word "switch" is not in the video; it says transistors are "the ones and zeros of our computer" (0:15 to 0:19) and that the chip works by whizzing electrons from transistor to transistor, so teach the switch idea first (see the pre-teach words below). Why more: smaller transistors mean signals travel less far, so the chip is faster, and more of them in the same space make a more powerful chip (0:24 to 0:35). Accept either half of that.
+  - Q7, Light and Mirrors (Part 3, 10:01 to 10:10 and 14:14 to 14:51): special mirrors in a vacuum, and they had to be incredibly smooth (bumps only about 2.3 silicon atoms thick) or the light would scatter. This is different from Q3, which asks what EUV light does in glass; Q7 asks what replaced lenses. Challenge: shorter wavelength light can draw finer lines, as a thinner pen draws finer details, so smaller transistors need shorter waves.
+  - Q8, Problem Solving: this is the engineering process: name the problem, test ideas, fix. Accept any problem if the steps are in order. Sample answers (a good answer has the problem, an idea that was tried, and the fix): *Mirrors:* the problem was that a normal mirror is too bumpy and scatters EUV light; they made mirrors so smooth the average bump is about 2.3 atoms thick (Part 3, 14:14 to 14:51; Zeiss builds them, Part 5, 24:03). *Tin leftovers:* the problem was that bits of tin land on the collector mirror and ruin it; they fill the chamber with low-pressure hydrogen gas that slows the tin and turns what lands into a gas that is carried away (Part 5, 30:26 to 31:00). *Droplet shape:* the problem was that one laser shot makes too much debris or too little light; they hit the droplet twice, the first shot flattens it into a pancake and the second vaporizes it (Part 6, 37:07 to 37:40). Where each choice is in the video (transcript, 2026-11-29): see the parts above. The dust: (to check) the video never says "dust." The nearest things are the "super strict clean room" in Part 8 (41:46) and keeping the mirror clean in Part 5. Consider telling students to treat "dust" as the tin leftovers.
+  - Q9 and Q10, Teamwork Across Countries (two questions): no right answer. The first looks for skill, cost and the many specialized parts; the second looks for risk (supply chain, one point of failure).
 
   CASEL focus: "Teamwork Across Countries" is Relationship Skills (teamwork) and Responsible Decision-Making (institutional impacts).
 
   Format and content note: This is a 55-minute educational YouTube video, not a film. It is not rated. It has no violence, swearing or mature themes. Best for grades 7 to 11. It is suited to 7th grade with the chapter plan and vocabulary in "Showing it in middle school" below; not recommended for 6th. The video includes a short sponsor message from its creator; check where it falls and skip it if you like. YouTube may also show its own ads in the player; the full video is on [its own watch page](/movies/closest-thing-to-alien-technology-watch/), and a chapter list there lets you jump to a section.
 
-  Showing it in middle school: The full video (55 minutes) does not fit a standard middle school period. Show selected chapters, about 25 to 30 minutes, using the numbered parts on the [watch page](/movies/closest-thing-to-alien-technology-watch/). Parts 1 to 3 run from 0:00 to 15:04 (Part 1 Moore's Law, Part 2 how chips are made at 3:12, Part 3 extreme ultraviolet light at 9:11), about 15 minutes. The tin droplet and laser explanation appears to be in Part 4, "Nuclear fusion to the rescue," 15:04 to 21:59 (to check: preview to confirm where the tin droplets start and stop). Together that is about 22 minutes, 0:00 to 21:59; add a few minutes of the next chapter if you want room for discussion. Stop before Part 5, "How ASML conquered the chip world" (21:59) unless you have time.
+  Showing it in middle school: The full video (55 minutes) does not fit a standard middle school period. Show Parts 1 to 5 (0:00 to 35:35, about 36 minutes) and use the class period worksheet. On the movie page and the watch page, "Parts 1 to 5" starts the video from the beginning and stops there. If you are short on time, Parts 1 to 3 (0:00 to 15:04, about 15 minutes) cover Moore's Law, chips in layers and why lenses fail; the tin droplets and laser are previewed in Part 1 (1:29 to 2:09), with the full explanation in Part 5 (27:25 to 33:10). Part 4 is the history of how the research started at a US lab, and it is the easiest part to skip. Part 6 and later (from 35:35) are not needed for the class worksheet.
 
-  - **Pause points (turn to a partner and explain it, 1 to 2 minutes):** after the layers section (about 9:11, end of "How are microchips made?") ask "How is a chip built, in your own words?" Then after the light and mirrors section (about 15:04, to check) ask "Why can't they use a lens?"
+  - **Pause points (turn to a partner and explain it, 1 to 2 minutes):** after Part 2 (9:11) ask "How is a chip built, in your own words?" Then after Part 3 (15:04) ask "Why can't they use a lens?"
   - **Pre-teach four words:** *transistor*: a tiny on/off switch; chips have billions. *Wafer*: a thin round slice of silicon that chips are made on. *Wavelength*: the size of a light wave; shorter waves can draw finer lines. *Vacuum*: a space with the air pumped out.
-  - **Which questions match which chapters:** Q1 (Moore's Law) and Q6 are in Part 1. Q2 (layers) is in Part 2. Q3 and Q7 (why not lenses, mirrors) are in Part 3. Q4 (tin and laser) and Q8 (problem solving) are in Part 4 (to check). Q5 (ASML and Zeiss) and Q9 and Q10 (teamwork, one company) come from the later chapters, so with the shortened cut skip Q5 and Q9 to 10, or have students answer them from what you tell them (Q5 may fall outside the shortened cut). Question numbers: Part 2 starts at Q6.
+  - **Which questions match which parts:** Q1 (Moore's Law) and Q6 (transistors): Part 1. Q2 (layers): Part 2. Q3 (EUV light in glass) and Q7 (mirrors): Part 3. Q4 (tin and laser): Part 1 and Part 5. Q5 (ASML and Zeiss) and Q9 and Q10 (teamwork, one company): Part 5 on, with a little in Part 4 (American companies walk away, 21:52 to 21:59). Q8 (problem solving): see the Problem Solving note above. The video's sponsor message is in Part 1 (2:56 to 3:12) and again at the end (from about 53:17).
 before: |
   About 10 to 15 minutes. The video is about how the chips inside every device are made. These warm-ups get students thinking about how small things get and who makes them, without giving away the answers.
 
@@ -64,3 +79,14 @@ before: |
   - **Build a chip? (3 minutes, pairs):** If you had to make a very tiny pattern on a surface, what tool would you use? Light? A stencil? A stamp? Each pair shares one idea. The video uses light and a mask like a stencil.
   - **Who makes the chips? (2 minutes):** Ask: where do you think the chips in your phone are made, and by whom? Take guesses. Revisit it at the end.
   - **Wheel of Names (2 minutes):** paste in the class list and spin. "Name one thing you use every day that you could not make yourself."
+sub: |
+  This is a 55-minute YouTube video about how the world's most advanced computer chips are made. You do not need to know anything about it. Show **Parts 1 to 5** (about 36 minutes) and have students fill in the two-sided **class period worksheet**. It has no violence or swearing. Nothing needs to be graded; leave the sheets for the teacher.
+
+  **Before class:** print the [class period worksheet](/movies/closest-thing-to-alien-technology-class-worksheet/) (two sides, printed double sided) for each student. Open this page on the projector with the sound on.
+
+  1. **Hand out the worksheet (3 minutes).** Read the "Words to know" box aloud. Tell students: "Answer while you watch. The note by each question, like *listen in Part 3*, tells you when to listen for it."
+  2. **Play the video (36 minutes).** Under **Play through a part**, click **Parts 1 to 5 (about 36 min)**. It starts at the beginning and stops by itself. Click the full-screen button in the player. A short sponsor message from the video's creator plays near the start (about 3 minutes in); that is part of the video.
+  3. **Two quick pauses (optional, 2 minutes each; skip them if your period is 44 minutes).** When the video reaches **9:10**, pause it and say: "Turn to a partner and explain how a chip is built." When it reaches **15:00**, pause and say: "Turn to a partner and explain why they can't use a lens." Then press play.
+  4. **Finish (last 3 to 5 minutes).** The video stops at 35:35, sometimes in the middle of a sentence. That is expected. Students finish the four written answers on the back. Collect the sheets.
+
+  The answers are in the answer key near the bottom of this page (add `?key=1` to the address, or click **Show answer key**). Do not project it.

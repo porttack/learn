@@ -2291,6 +2291,20 @@ table.checkoff.light-message td {
 // ---- Student movies (_movies/, movies/, _data/movie_worksheets/) ---------
 .movie-meta { color: $grey-color-dark; }
 .movie-actions { margin: 1.5em 0; }
+.movie-links { margin: 1.5em 0; border-top: 1px solid $grey-color-light; }
+.movie-links-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; padding: 0.7em 0; border-bottom: 1px solid $grey-color-light; }
+.movie-sub { border: 2px solid $grey-color-dark; border-radius: 6px; padding: 0.2em 1.2em 0.6em; margin: 1.5em 0; }
+.movie-sub h2 { margin-top: 0.6em; }
+.movie-worksheet .ws-part { font-style: italic; color: #555; font-size: 0.9em; white-space: nowrap; }
+.movie-worksheet .ws-words { border: 1px solid #999; padding: 0.3em 0.6em; margin: 0.4em 0; font-size: 0.95em; }
+.movie-links-buttons { flex: 1 1 18em; display: flex; flex-wrap: wrap; gap: 0.5em; }
+.movie-links-label { flex: 0 0 11em; font-weight: 600; color: $grey-color-dark; }
+@media (max-width: 600px) { .movie-links-label { flex-basis: 100%; } }
+@media print { .movie-links { display: none; } }
+.movie-screening-links .print-button { margin: 0 0.4em 0.5em 0; display: inline-block; }
+.watch-presets-label { margin: 1em 0 0.3em; }
+.watch-presets, .watch-chapters { list-style: none; margin: 0 0 0.5em; padding: 0; }
+.watch-presets li, .watch-chapters li { margin: 0.2em 0; }
 
 .movie-worksheet {
   .ws-mc, .ws-free { padding-left: 1.6em; }
@@ -2321,6 +2335,15 @@ table.checkoff.light-message td {
     .ws-table th, .ws-table td { padding: 0.02in 0.08in; height: 0.22in; }
     .ws-back { break-before: page; }
     .ws-back h2 { margin-top: 0; }
+    &.ws-one-side .ws-options { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.3in; }
+    &.ws-one-side { font-size: 10pt; line-height: 1.25; }
+    &.ws-one-side .ws-line { height: 0.18in; }
+    &.ws-one-side .ws-bonus { break-before: page; }
+    &.ws-one-side .ws-words { font-size: 9pt; padding: 0.15em 0.5em; margin: 0.2em 0; }
+    &.ws-one-side h2 { margin: 0.08in 0 0.03in; }
+    &.ws-one-side .ws-mc > li, &.ws-one-side .ws-free > li { margin-bottom: 0.05in; }
+    .ws-back.ws-same-side { break-before: auto; }
+    .ws-back.ws-same-side h2 { margin-top: 0.12in; }
   }
   .wrapper:has(.movie-worksheet) { max-width: none; padding: 0; margin: 0; }
 }
