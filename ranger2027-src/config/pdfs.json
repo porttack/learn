@@ -1,7 +1,7 @@
 {
-  "_note": "Official MATE URLs. Citations link to <url>#page=<pdf_page>. TODO values render as plain text.",
-  "m2027": "TODO",
-  "m2026": "TODO",
-  "f2027": "TODO",
-  "b2027": "TODO"
+  "_note": "Official MATE URLs. Citations link to <url>#page=<pdf_page>. A value of TODO renders as plain text. All four were checked identical (same SHA-256 and page count) to the PDFs in ../attic on 2026-12-01.",
+  "m2027": "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20RANGER%20Manual%20Final_w_CoverPage.pdf",
+  "m2026": "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2026/Manuals/2026%20RANGER%20Manual_updated_12_17_Cover.pdf",
+  "f2027": "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/2027%20MATE%20Documentation/2027%20MATE%20Floats%20Preview%20Mission_RANGER_PIONEER_FINAL.pdf",
+  "b2027": "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/2027%20MATE%20Documentation/2027_MATE_ROV_Competition_Briefing_FINAL.pdf"
 }

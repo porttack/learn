@@ -14,6 +14,8 @@ for f in EXT.glob("*.pages.json"):
     for p in json.loads(f.read_text()):
         w = words(p["text"])
         for i in range(len(w) - N + 1): grams.add(" ".join(w[i:i + N]))
+# the only outside addresses allowed are the official PDFs listed in config/pdfs.json (they are links, never requested by the page)
+PDFS = [v for v in json.loads((ROOT / "config" / "pdfs.json").read_text()).values() if isinstance(v, str) and v.startswith("https://")]
 errors = []
 files = [p for p in OUT.rglob("*") if p.is_file()]
 if not files: errors.append(f"no build output in {OUT}")
@@ -33,7 +35,7 @@ for p in files:
     if p.suffix == ".js":
         for m in re.finditer(r"https?://[^\s\"'`)<>\\]+", t):
             u = m.group(0)
-            if not any(u.startswith(a) for a in ("https://github.com/porttack/learn/issues/new", "https://creativecommons.org/licenses/by-nc-nd/4.0", "https://materovcompetition.org", "http://www.w3.org", "https://reactrouter.com", "https://react.dev", "https://reactjs.org", "https://github.com/facebook/react")):
+            if not any(u.startswith(a) for a in (*PDFS, "https://github.com/porttack/learn/issues/new", "https://creativecommons.org/licenses/by-nc-nd/4.0", "https://materovcompetition.org", "http://www.w3.org", "https://reactrouter.com", "https://react.dev", "https://reactjs.org", "https://github.com/facebook/react")):
                 errors.append(f"{p.name}: unexpected URL {u[:80]}")
         NET = r"\beval\(|new Function\(|(?<![.\w])fetch\(|XMLHttpRequest|sendBeacon|WebSocket"  # a bare fetch( is the browser API; .fetch( is MiniSearch's tree
         def real_hits(text):
