@@ -1,0 +1,23 @@
+{
+  "name": "ranger2027-navigator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static MATE RANGER manual navigator. No AI and no network calls at runtime.",
+  "scripts": {
+    "data": "node tools/build_data.mjs",
+    "dev": "npm run data && vite --port 4013",
+    "build": "npm run data && vite build && python3 -I tools/check_bundle.py",
+    "check": "python3 -I tools/check_content.py"
+  },
+  "dependencies": {
+    "minisearch": "7.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.11"
+  }
+}

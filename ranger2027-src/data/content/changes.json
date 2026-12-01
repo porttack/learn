@@ -1,0 +1,3355 @@
+[
+ {
+  "id": "chg-CCC-001",
+  "kind": "rule",
+  "rule": "CCC-001",
+  "status": "unchanged",
+  "title": "Surface AC power",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-001"
+   }
+  ]
+ },
+ {
+  "id": "chg-CCC-002",
+  "kind": "rule",
+  "rule": "CCC-002",
+  "status": "unchanged",
+  "title": "Pump power for thrust",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-002"
+   }
+  ]
+ },
+ {
+  "id": "chg-CCC-003",
+  "kind": "rule",
+  "rule": "CCC-003",
+  "status": "changed",
+  "title": "Manual pumps",
+  "summary": "Supplying a fluid system from a pre-pressurized cylinder is no longer listed. Only electric or manual pumps remain.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-003",
+    "find": "pre-pressurized cylinder"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-003"
+   }
+  ],
+  "old": "Manual pumps or a pre-pressurized cylinder",
+  "new": "Manual pumps only (besides electric pumps)"
+ },
+ {
+  "id": "chg-CCC-004R",
+  "kind": "rule",
+  "rule": "CCC-004R",
+  "status": "unchanged",
+  "title": "Cameras required",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   }
+  ]
+ },
+ {
+  "id": "chg-CCC-005R",
+  "kind": "rule",
+  "rule": "CCC-005R",
+  "status": "unchanged",
+  "title": "Screen limits",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-005R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-005R"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-CCC-006R",
+  "kind": "rule",
+  "rule": "CCC-006R",
+  "status": "unchanged",
+  "title": "Display power",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-006R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-006R"
+   }
+  ]
+ },
+ {
+  "id": "chg-CCC-007R",
+  "kind": "rule",
+  "rule": "CCC-007R",
+  "status": "unchanged",
+  "title": "C3 power",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-007R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-007R"
+   }
+  ]
+ },
+ {
+  "id": "chg-CCC-008R",
+  "kind": "rule",
+  "rule": "CCC-008R",
+  "status": "unchanged",
+  "title": "Stable monitors",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "imaging",
+   "room-inventory"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 84,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-008R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-008R"
+   }
+  ]
+ },
+ {
+  "id": "chg-DOC-001",
+  "kind": "rule",
+  "rule": "DOC-001",
+  "status": "unchanged",
+  "title": "Electrical SID",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-DOC-002",
+  "kind": "rule",
+  "rule": "DOC-002",
+  "status": "unchanged",
+  "title": "Fluid power SID",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-002"
+   }
+  ]
+ },
+ {
+  "id": "chg-DOC-003",
+  "kind": "rule",
+  "rule": "DOC-003",
+  "status": "changed",
+  "title": "SID for non-ROV devices and independent sensors",
+  "summary": "The turbidity sensor and a company-built docking bay with a camera may now be independent sensors, so each needs its own SID. The FLA and fuse size go on every SID.",
+  "tags": [
+   "documentation",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-003",
+    "find": "powered release container"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-003",
+    "find": "turbidity sensor for Task 1.1"
+   }
+  ],
+  "old": "SID for non-ROV devices (the float and a powered release container)",
+  "new": "SID for the float and for independent sensors, including the turbidity sensor and docking bay"
+ },
+ {
+  "id": "chg-DOC-004",
+  "kind": "rule",
+  "rule": "DOC-004",
+  "status": "changed",
+  "title": "Float design document",
+  "summary": "The float document gains a photo of the meter reading in buoyancy mode, a description of the pressure relief method, and descriptions of the temperature and light sensors with units. The 2026 table of current measurements is replaced by the two-mode FLA determination.",
+  "tags": [
+   "float-em",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004"
+   },
+   {
+    "doc": "m2026",
+    "printed_page": 63,
+    "section": "2.2.1 Safety documentation requirements",
+    "find": "A table of the measurements"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004",
+    "find": "temperature sensor and light sensor"
+   }
+  ],
+  "old": "Table of full load current measurements; no sensor or relief descriptions",
+  "new": "FLA for waiting and buoyancy modes with a meter photo, relief mechanism and sensor descriptions"
+ },
+ {
+  "id": "chg-DOC-005",
+  "kind": "rule",
+  "rule": "DOC-005",
+  "status": "changed",
+  "title": "Company safety review",
+  "summary": "The company safety review adds the open-lid mechanism (MECH-010) with a photo, and a photo of the FLA meter reading. The housing depth is now 6 m instead of 5 m, and MECH-007 joins the sharp edges item. The penalty for using fuse calculations is replaced by a penalty for no meter photo.",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 63,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-005"
+   },
+   {
+    "doc": "m2026",
+    "printed_page": 64,
+    "section": "2.2.1 Safety documentation requirements",
+    "find": "pressure at 5 meters"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 63,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-005",
+    "find": "pressure at 6 meters"
+   }
+  ],
+  "old": "Housings withstand 5 m; no FLA meter photo",
+  "new": "Housings withstand 6 m; FLA meter photo and open-lid mechanism photo required"
+ },
+ {
+  "id": "chg-DOC-006",
+  "kind": "rule",
+  "rule": "DOC-006",
+  "status": "unchanged",
+  "title": "Searchable PDFs",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-006"
+   }
+  ]
+ },
+ {
+  "id": "chg-DOC-007",
+  "kind": "rule",
+  "rule": "DOC-007",
+  "status": "unchanged",
+  "title": "File size limits",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-007"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-DOC-008",
+  "kind": "rule",
+  "rule": "DOC-008",
+  "status": "changed",
+  "title": "Marketing display file",
+  "summary": "A note was added that the printed poster is 48 by 36 inches while the digital file should use A1 or standard poster size.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "find": "48 in x 36 in"
+   }
+  ],
+  "old": "Digital A1 or 24 by 36 in",
+  "new": "Same, with a note that the printed poster is 48 by 36 in"
+ },
+ {
+  "id": "chg-DOC-009",
+  "kind": "rule",
+  "rule": "DOC-009",
+  "status": "changed",
+  "title": "One corporate responsibility file",
+  "summary": "Corporate responsibility is now one PDF of up to 8 MB with open links, instead of many files of up to 2 MB each.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-009",
+    "find": "should not exceed 2 MB"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-009",
+    "find": "may be up to 8 MB in size"
+   }
+  ],
+  "old": "Multiple files, 2 MB each, numbered",
+  "new": "One PDF, up to 8 MB"
+ },
+ {
+  "id": "chg-DOC-010",
+  "kind": "rule",
+  "rule": "DOC-010",
+  "status": "changed",
+  "title": "Document names",
+  "summary": "Team ID numbers now stay the same from year to year. A team name change may only change the suffix.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-010"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-010",
+    "find": "Team ID numbers do not change"
+   }
+  ],
+  "old": "New company ID assigned each registration",
+  "new": "Team ID number stays the same every year"
+ },
+ {
+  "id": "chg-DOC-011",
+  "kind": "rule",
+  "rule": "DOC-011",
+  "status": "changed",
+  "title": "Documentation due date",
+  "summary": "The World Championship documentation deadline moves from May 21, 2026 to May 20, 2027.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-011",
+    "find": "May 21, 2026"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-011",
+    "find": "May 20, 2027"
+   }
+  ],
+  "old": "May 21, 2026",
+  "new": "May 20, 2027"
+ },
+ {
+  "id": "chg-DOC-012",
+  "kind": "rule",
+  "rule": "DOC-012",
+  "status": "unchanged",
+  "title": "Documentation penalties",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-012"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-012"
+   }
+  ]
+ },
+ {
+  "id": "chg-DOC-013",
+  "kind": "rule",
+  "rule": "DOC-013",
+  "status": "unchanged",
+  "title": "Video submission instructions",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 106,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-013"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-013"
+   }
+  ]
+ },
+ {
+  "id": "chg-DOC-014",
+  "kind": "rule",
+  "rule": "DOC-014",
+  "status": "unchanged",
+  "title": "Video due date",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 106,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-014"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-014"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-DOC-015",
+  "kind": "rule",
+  "rule": "DOC-015",
+  "status": "unchanged",
+  "title": "Video requirements",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 106,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-015"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-015"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-001R",
+  "kind": "rule",
+  "rule": "ELEC-001R",
+  "status": "unchanged",
+  "title": "Single power connection",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-001R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-001R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-002R",
+  "kind": "rule",
+  "rule": "ELEC-002R",
+  "status": "unchanged",
+  "title": "Supply voltage",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-002R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-002R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-003R",
+  "kind": "rule",
+  "rule": "ELEC-003R",
+  "status": "unchanged",
+  "title": "Voltage to the ROV",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-003R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-003R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-004R",
+  "kind": "rule",
+  "rule": "ELEC-004R",
+  "status": "unchanged",
+  "title": "Allowed voltages",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-004R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-004R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-005R",
+  "kind": "rule",
+  "rule": "ELEC-005R",
+  "status": "unchanged",
+  "title": "No boosting",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-005R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-005R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-006R",
+  "kind": "rule",
+  "rule": "ELEC-006R",
+  "status": "unchanged",
+  "title": "No sonar boosters",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-006R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-006R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-007R",
+  "kind": "rule",
+  "rule": "ELEC-007R",
+  "status": "unchanged",
+  "title": "Voltage spikes",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-007R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-007R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-008R",
+  "kind": "rule",
+  "rule": "ELEC-008R",
+  "status": "changed",
+  "title": "Current limit and fuse size",
+  "summary": "The FLA method is the same as 2026, but 2027 adds a photo of the meter reading and softens the penalty: a SID without FLA loses points instead of failing inspection. The MATE supply now has circuit protection, and a trip is treated as a fault in your ROV. The rule against multiplying by 150 percent is no longer mentioned.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "will not pass the safety inspection"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "assumed that there is an electrical fault"
+   }
+  ],
+  "old": "SIDs without FLA do not pass; supply has an internal 30 A fuse",
+  "new": "SIDs without FLA lose points; photo of the meter reading; a supply trip is treated as an ROV fault"
+ },
+ {
+  "id": "chg-ELEC-009R",
+  "kind": "rule",
+  "rule": "ELEC-009R",
+  "status": "unchanged",
+  "title": "Fuse placement and spares",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 77,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-009R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-009R"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-010R",
+  "kind": "rule",
+  "rule": "ELEC-010R",
+  "status": "changed",
+  "title": "Anderson Powerpole",
+  "summary": "The sentence saying hand crimp tools lack the force for safe connections was removed. The proper mechanical crimper requirement stays.",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 77,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-010R",
+    "find": "Hand crimp tools"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-010R",
+    "find": "proper mechanical crimper"
+   }
+  ],
+  "old": "States hand crimp tools are not strong enough",
+  "new": "Still requires a proper mechanical crimper; the hand tool sentence is gone"
+ },
+ {
+  "id": "chg-ELEC-011R",
+  "kind": "rule",
+  "rule": "ELEC-011R",
+  "status": "changed",
+  "title": "Power supply location",
+  "summary": "The advice changes from a power lead for a supply up to 3 m away to a lead of at least 2 m with the Anderson connector on its end, for a supply up to 2 m away.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-011R",
+    "find": "up to 3 meters from your control system"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-011R",
+    "find": "up to 2 meters away"
+   }
+  ],
+  "old": "Supply up to 3 m from the control system",
+  "new": "Supply up to 2 m from the control system; use a 2 m lead"
+ },
+ {
+  "id": "chg-ELEC-012R",
+  "kind": "rule",
+  "rule": "ELEC-012R",
+  "status": "unchanged",
+  "title": "Tether main power",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-012R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-012R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-013R",
+  "kind": "rule",
+  "rule": "ELEC-013R",
+  "status": "unchanged",
+  "title": "Low current signals",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-013R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-013R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-014R",
+  "kind": "rule",
+  "rule": "ELEC-014R",
+  "status": "unchanged",
+  "title": "Serial and network signals",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-014R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-014R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-015R",
+  "kind": "rule",
+  "rule": "ELEC-015R",
+  "status": "unchanged",
+  "title": "Analog video",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "connectors-tether",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-015R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-015R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-016R",
+  "kind": "rule",
+  "rule": "ELEC-016R",
+  "status": "changed",
+  "title": "Fiber and HDMI splitter",
+  "summary": "Companies at the World Championship should add an HDMI splitter at the station so officials can livestream the ROV camera view. MATE supplies an HDMI connection box and a 2 m cable.",
+  "tags": [
+   "imaging",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-016R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-016R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "find": "HDMI splitter"
+   }
+  ],
+  "old": "No livestream splitter",
+  "new": "HDMI splitter at the control station"
+ },
+ {
+  "id": "chg-ELEC-017R",
+  "kind": "rule",
+  "rule": "ELEC-017R",
+  "status": "unchanged",
+  "title": "Seal all connections",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-017R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-017R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-018R",
+  "kind": "rule",
+  "rule": "ELEC-018R",
+  "status": "unchanged",
+  "title": "No disposable motors",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-018R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-018R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-019R",
+  "kind": "rule",
+  "rule": "ELEC-019R",
+  "status": "unchanged",
+  "title": "No onboard power",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 79,
+    "section": "3.4 Onboard Electrical Power",
+    "rule": "ELEC-019R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.4 Onboard Electrical Power",
+    "rule": "ELEC-019R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-020R",
+  "kind": "rule",
+  "rule": "ELEC-020R",
+  "status": "unchanged",
+  "title": "Shutdown in 5 seconds",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 79,
+    "section": "3.5 Power Shutdown",
+    "rule": "ELEC-020R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.5 Power Shutdown",
+    "rule": "ELEC-020R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-021R",
+  "kind": "rule",
+  "rule": "ELEC-021R",
+  "status": "unchanged",
+  "title": "Control system freedom",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 82,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-021R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-021R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-022R",
+  "kind": "rule",
+  "rule": "ELEC-022R",
+  "status": "unchanged",
+  "title": "Neat control station",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 82,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-022R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-022R"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-023R",
+  "kind": "rule",
+  "rule": "ELEC-023R",
+  "status": "unchanged",
+  "title": "Separate AC from DC",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 82,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-023R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-023R"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-024R",
+  "kind": "rule",
+  "rule": "ELEC-024R",
+  "status": "unchanged",
+  "title": "Strain relief at the ROV and topside",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-025R",
+  "kind": "rule",
+  "rule": "ELEC-025R",
+  "status": "unchanged",
+  "title": "Connector ratings",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "connectors-tether",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-025R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-025R"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-IS-001",
+  "kind": "rule",
+  "rule": "ELEC-IS-001",
+  "status": "unchanged",
+  "title": "Independent sensor power",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-001"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-IS-002",
+  "kind": "rule",
+  "rule": "ELEC-IS-002",
+  "status": "changed",
+  "title": "Independent sensor power sources",
+  "summary": "MATE now provides a 12 V supply with Anderson Powerpoles at every RANGER station for independent sensors.",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-002",
+    "find": "MATE 12-volt power supply"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-002",
+    "find": "available at all RANGER stations"
+   }
+  ],
+  "old": "MATE 12 V supply allowed",
+  "new": "MATE 12 V supply available at all RANGER stations"
+ },
+ {
+  "id": "chg-ELEC-IS-003",
+  "kind": "rule",
+  "rule": "ELEC-IS-003",
+  "status": "changed",
+  "title": "Sensor only",
+  "summary": "The docking station is an exception to the no camera rule, so a company-built docking bay can contain a camera.",
+  "tags": [
+   "rov-sensors",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-003"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-003",
+    "find": "exception to the no camera rule"
+   }
+  ],
+  "old": "Independent sensors may contain only the sensor",
+  "new": "Docking station may include a camera"
+ },
+ {
+  "id": "chg-ELEC-IS-004",
+  "kind": "rule",
+  "rule": "ELEC-IS-004",
+  "status": "changed",
+  "title": "Independent sensor fuse",
+  "summary": "The independent sensor fuse no longer has to be fast blow. It is a 3 A or smaller fuse on the positive side.",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-004",
+    "find": "fast blow fuse"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-004",
+    "find": "3 amp (or less) fuse"
+   }
+  ],
+  "old": "3 A or smaller fast blow fuse",
+  "new": "3 A or smaller fuse"
+ },
+ {
+  "id": "chg-ELEC-IS-005",
+  "kind": "rule",
+  "rule": "ELEC-IS-005",
+  "status": "unchanged",
+  "title": "Independent sensor SID",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-005"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-NRD-001",
+  "kind": "rule",
+  "rule": "ELEC-NRD-001",
+  "status": "unchanged",
+  "title": "Float power limits",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-001"
+   }
+  ]
+ },
+ {
+  "id": "chg-ELEC-NRD-002",
+  "kind": "rule",
+  "rule": "ELEC-NRD-002",
+  "status": "unchanged",
+  "title": "Float thrusters and cameras",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-002"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-NRD-003",
+  "kind": "rule",
+  "rule": "ELEC-NRD-003",
+  "status": "unchanged",
+  "title": "Float battery types",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-003"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-003"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-NRD-004",
+  "kind": "rule",
+  "rule": "ELEC-NRD-004",
+  "status": "changed",
+  "title": "Float fusing",
+  "summary": "The series limit changes from eight alkaline cells to eight 1.2 V NiMH cells, with the reason given: alkaline and NiMH cells look alike. The multi-pack negative terminal fusing rule is kept.",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-004"
+   },
+   {
+    "doc": "m2026",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "1.5V alkaline"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-004",
+    "find": "eight 1.2 V NiMH"
+   }
+  ],
+  "old": "No more than eight 1.5 V alkaline cells in series",
+  "new": "No more than eight 1.2 V NiMH cells in series"
+ },
+ {
+  "id": "chg-ELEC-NRD-005",
+  "kind": "rule",
+  "rule": "ELEC-NRD-005",
+  "status": "unchanged",
+  "title": "Float FLA",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-005"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-ELEC-NRD-006",
+  "kind": "rule",
+  "rule": "ELEC-NRD-006",
+  "status": "changed",
+  "title": "Float pressure relief",
+  "summary": "Pressure relief valves are now allowed (15 PSI or less, specs sent by May 1, 2027 or 2 weeks before a regional). A hole closed with a rubber stopper is no longer a primary method and only counts as a backup. In 2026, valves were not accepted.",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-006"
+   },
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "cannot be tested at the competition"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "maximum of 15 PSI"
+   }
+  ],
+  "old": "Relief hole with rubber stopper allowed; valves not acceptable",
+  "new": "Pop-off end cap or a 15 PSI relief valve; stopper only as a backup"
+ },
+ {
+  "id": "chg-ELEC-NRD-007",
+  "kind": "rule",
+  "rule": "ELEC-NRD-007",
+  "status": "unchanged",
+  "title": "Float SID",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "float-em",
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 75,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-007"
+   }
+  ]
+ },
+ {
+  "id": "chg-FLUID-001",
+  "kind": "rule",
+  "rule": "FLUID-001",
+  "status": "unchanged",
+  "title": "Hydraulic fluid",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 79,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-001"
+   }
+  ]
+ },
+ {
+  "id": "chg-FLUID-002",
+  "kind": "rule",
+  "rule": "FLUID-002",
+  "status": "unchanged",
+  "title": "Hydraulic pressure limit",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 79,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-002"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-FLUID-003",
+  "kind": "rule",
+  "rule": "FLUID-003",
+  "status": "unchanged",
+  "title": "Hydraulic part ratings",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 79,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-003"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-003"
+   }
+  ]
+ },
+ {
+  "id": "chg-FLUID-004",
+  "kind": "rule",
+  "rule": "FLUID-004",
+  "status": "unchanged",
+  "title": "Hydraulic pump inspection",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 79,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-004"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-004"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-FLUID-005",
+  "kind": "rule",
+  "rule": "FLUID-005",
+  "status": "unchanged",
+  "title": "Pneumatic fluid",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-005"
+   }
+  ]
+ },
+ {
+  "id": "chg-FLUID-006",
+  "kind": "rule",
+  "rule": "FLUID-006",
+  "status": "unchanged",
+  "title": "Pneumatic pressure limit",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-006"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-FLUID-007",
+  "kind": "rule",
+  "rule": "FLUID-007",
+  "status": "unchanged",
+  "title": "Pneumatic part ratings",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-007"
+   }
+  ]
+ },
+ {
+  "id": "chg-FLUID-008",
+  "kind": "rule",
+  "rule": "FLUID-008",
+  "status": "changed",
+  "title": "Company compressors at regionals",
+  "summary": "Company compressors are for regionals only. At the World Championship MATE supplies compressed air at each station and companies may not use their own, so bring an air hose of at least 2 m.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-008",
+    "find": "providing its own air compressor"
+   }
+  ],
+  "old": "Compressor part of inspection at all events",
+  "new": "Own compressors at regionals only; MATE air at the World Championship"
+ },
+ {
+  "id": "chg-FLUID-009",
+  "kind": "rule",
+  "rule": "FLUID-009",
+  "status": "unchanged",
+  "title": "No SCUBA tanks",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 80,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-009"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-009"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-FLUID-010",
+  "kind": "rule",
+  "rule": "FLUID-010",
+  "status": "changed",
+  "title": "Housings at surface pressure",
+  "summary": "The rule widens from electronics housings to every enclosure on the ROV, which must stay at ambient pressure unless it is an approved accumulator.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-010",
+    "find": "not pressurize their electronics housing"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-010",
+    "find": "any enclosure on the ROV"
+   }
+  ],
+  "old": "Do not pressurize the electronics housing",
+  "new": "Do not pressurize any enclosure beyond ambient (except an approved accumulator)"
+ },
+ {
+  "id": "chg-FLUID-011",
+  "kind": "rule",
+  "rule": "FLUID-011",
+  "status": "unchanged",
+  "title": "Unpressurized containers",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 81,
+    "section": "3.6.5 Unpressurized Cylinders",
+    "rule": "FLUID-011"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.5 Unpressurized Cylinders",
+    "rule": "FLUID-011"
+   }
+  ]
+ },
+ {
+  "id": "chg-FLUID-012",
+  "kind": "rule",
+  "rule": "FLUID-012",
+  "status": "changed",
+  "title": "Accumulators",
+  "summary": "A custom accumulator must now survive 2.5 times the maximum operating pressure without rupture. 2026 said only the specified pressures.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 81,
+    "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+    "rule": "FLUID-012",
+    "find": "withstanding the specified pressures"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+    "rule": "FLUID-012",
+    "find": "2.5 times the maximum operating"
+   }
+  ],
+  "old": "Withstand the specified pressures",
+  "new": "Withstand 2.5 times maximum operating pressure"
+ },
+ {
+  "id": "chg-FLUID-013",
+  "kind": "rule",
+  "rule": "FLUID-013",
+  "status": "unchanged",
+  "title": "Fluid power quiz",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 81,
+    "section": "3.6.8 Fluid Power Quiz",
+    "rule": "FLUID-013"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.8 Fluid Power Quiz",
+    "rule": "FLUID-013"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-LASR-001",
+  "kind": "rule",
+  "rule": "LASR-001",
+  "status": "removed",
+  "title": "LASR-001 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 85,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-001"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-002",
+  "kind": "rule",
+  "rule": "LASR-002",
+  "status": "removed",
+  "title": "LASR-002 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 85,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-002"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-003",
+  "kind": "rule",
+  "rule": "LASR-003",
+  "status": "removed",
+  "title": "LASR-003 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-003"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-004",
+  "kind": "rule",
+  "rule": "LASR-004",
+  "status": "removed",
+  "title": "LASR-004 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-004"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-005",
+  "kind": "rule",
+  "rule": "LASR-005",
+  "status": "removed",
+  "title": "LASR-005 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-005"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-006",
+  "kind": "rule",
+  "rule": "LASR-006",
+  "status": "removed",
+  "title": "LASR-006 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-006"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-007",
+  "kind": "rule",
+  "rule": "LASR-007",
+  "status": "removed",
+  "title": "LASR-007 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-007"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-008",
+  "kind": "rule",
+  "rule": "LASR-008",
+  "status": "removed",
+  "title": "LASR-008 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-008"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-009",
+  "kind": "rule",
+  "rule": "LASR-009",
+  "status": "removed",
+  "title": "LASR-009 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-009"
+   }
+  ]
+ },
+ {
+  "id": "chg-LASR-010",
+  "kind": "rule",
+  "rule": "LASR-010",
+  "status": "removed",
+  "title": "LASR-010 (laser rule)",
+  "summary": "All ten laser rules (LASR-001 to LASR-010) are gone because lasers are not permitted in 2027.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "rule": "LASR-010"
+   }
+  ]
+ },
+ {
+  "id": "chg-MECH-001",
+  "kind": "rule",
+  "rule": "MECH-001",
+  "status": "changed",
+  "title": "Housing depth rating",
+  "summary": "Housings must work to 6 m, one meter deeper than before. The note about deeper regional venues is gone.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 69,
+    "section": "3.2.1 Materials",
+    "rule": "MECH-001",
+    "find": "depths of 5 meters"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.1 Materials",
+    "rule": "MECH-001",
+    "find": "depths of 6 meters"
+   }
+  ],
+  "old": "5 m housing depth",
+  "new": "6 m housing depth"
+ },
+ {
+  "id": "chg-MECH-002",
+  "kind": "rule",
+  "rule": "MECH-002",
+  "status": "changed",
+  "title": "Size and weight limits",
+  "summary": "The weight limit drops from 25 kg to 22 kg, and a new 90 cm limit applies to any one dimension. Smaller as well as lighter ROVs now score extra. The 2026 advice not to rely on carts is gone.",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 69,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002",
+    "find": "maximum weight, in air, of 25 kg"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002",
+    "find": "maximum weight, in air, of 22 kg"
+   }
+  ],
+  "old": "25 kg maximum, no size limit rule",
+  "new": "22 kg maximum and 90 cm in any one dimension"
+ },
+ {
+  "id": "chg-MECH-003R",
+  "kind": "rule",
+  "rule": "MECH-003R",
+  "status": "changed",
+  "title": "Tether length",
+  "summary": "The tether math changes: the maximum pool depth is 3.1 m instead of 4 m, props are within 8 m of the pool side, and the station is within 3 m. The three distances to add are now spelled out.",
+  "tags": [
+   "connectors-tether",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 69,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R",
+    "find": "maximum pool depth of 4 meters"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R",
+    "find": "maximum pool depth of 3.1 meters"
+   }
+  ],
+  "old": "Pool depth 4 m (13.2 ft)",
+  "new": "Pool depth 3.1 m (10 ft), station within 3 m, props within 8 m"
+ },
+ {
+  "id": "chg-MECH-004",
+  "kind": "rule",
+  "rule": "MECH-004",
+  "status": "changed",
+  "title": "Launch and recovery",
+  "summary": "Hand powered lifts and levers are now banned for launch and recovery. The ROV, float and independent sensors must all go in and out of the pool by hand.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-004",
+    "find": "may be used to launch and recover"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-004",
+    "find": "may NOT be used to launch"
+   }
+  ],
+  "old": "Hand-powered lifts and levers allowed (with LARS rules)",
+  "new": "Hand-powered lifts and levers not allowed"
+ },
+ {
+  "id": "chg-MECH-005",
+  "kind": "rule",
+  "rule": "MECH-005",
+  "status": "changed",
+  "title": "Protect the pool",
+  "summary": "This ID now means not damaging the pool. In 2026 it held the rules for a launch and recovery system (LARS): documenting it, inspecting it, and no ladders or tripods. Those rules are gone with the LARS.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 70,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-005",
+    "find": "launch and recovery system (LARS)"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-005",
+    "find": "must not damage any part of the pool"
+   }
+  ],
+  "old": "Rules for a hand-powered launch and recovery system",
+  "new": "Vehicle and equipment must not damage the pool or deck"
+ },
+ {
+  "id": "chg-MECH-006",
+  "kind": "rule",
+  "rule": "MECH-006",
+  "status": "unchanged",
+  "title": "Thruster guards",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 70,
+    "section": "3.2.5 Propellers",
+    "rule": "MECH-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.5 Propellers",
+    "rule": "MECH-006"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-MECH-007",
+  "kind": "rule",
+  "rule": "MECH-007",
+  "status": "unchanged",
+  "title": "No sharps",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 70,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-007"
+   }
+  ]
+ },
+ {
+  "id": "chg-MECH-008",
+  "kind": "rule",
+  "rule": "MECH-008",
+  "status": "unchanged",
+  "title": "Gear guards",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 70,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-008"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-MECH-009",
+  "kind": "rule",
+  "rule": "MECH-009",
+  "status": "added",
+  "title": "Control box wire relief",
+  "summary": "New rule: wires through the topside control box need both strain relief and abrasion relief.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-009"
+   }
+  ]
+ },
+ {
+  "id": "chg-MECH-010",
+  "kind": "rule",
+  "rule": "MECH-010",
+  "status": "added",
+  "title": "Lid must stay open",
+  "summary": "New rule: if wires cross an open control box lid or drawer, a solid mechanism such as a spring must keep it from closing.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-010"
+   }
+  ]
+ },
+ {
+  "id": "chg-OPER-001",
+  "kind": "rule",
+  "rule": "OPER-001",
+  "status": "unchanged",
+  "title": "One ROV, no free-floating cameras",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "frame",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 67,
+    "section": "3.1.1 Multiple Vehicles",
+    "rule": "OPER-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.1 Multiple Vehicles",
+    "rule": "OPER-001"
+   }
+  ]
+ },
+ {
+  "id": "chg-OPER-002",
+  "kind": "rule",
+  "rule": "OPER-002",
+  "status": "changed",
+  "title": "Water conditions",
+  "summary": "The ice tank and its EGADS water mix are gone. The water is simply fresh and chlorinated, from -2 to 30 degrees C, and conductive.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-002",
+    "find": "ice tank"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-002",
+    "find": "fresh, chlorinated water"
+   }
+  ],
+  "old": "World Championship in an ice tank with an EGADS water mix at 0 to 0.5 degrees C",
+  "new": "Fresh chlorinated pool water from -2 to 30 degrees C"
+ },
+ {
+  "id": "chg-OPER-003",
+  "kind": "rule",
+  "rule": "OPER-003",
+  "status": "changed",
+  "title": "Pool lighting",
+  "summary": "Surface ice and waves no longer cause low light. The pool is not covered or darkened, though a task may still require low light operation.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-003",
+    "find": "Surface ice or waves"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-003",
+    "find": "will not be covered"
+   }
+  ],
+  "old": "Surface ice or waves may cause low light",
+  "new": "Pool is not covered or darkened; tasks may still need low light"
+ },
+ {
+  "id": "chg-OPER-004",
+  "kind": "rule",
+  "rule": "OPER-004",
+  "status": "changed",
+  "title": "Filter currents",
+  "summary": "There is no flume tank current in 2027. Only pool filter outlets may cause unexpected currents.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-004",
+    "find": "flume tank with a current"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-004",
+    "find": "filtration system outlets"
+   }
+  ],
+  "old": "Flume tank with a current at the World Championship",
+  "new": "Pool filter outlets may cause unexpected currents"
+ },
+ {
+  "id": "chg-OPER-005",
+  "kind": "rule",
+  "rule": "OPER-005",
+  "status": "unchanged",
+  "title": "Pool bottom",
+  "summary": "Only wording, an example link, a year or a flag label changed.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-005"
+   }
+  ],
+  "note": "wording or year only"
+ },
+ {
+  "id": "chg-OPER-006",
+  "kind": "rule",
+  "rule": "OPER-006",
+  "status": "changed",
+  "title": "Water level",
+  "summary": "The water is level with the deck, so there is no lifting over a 30 cm rail or launching from a raised platform.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-006",
+    "find": "30 cm below"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-006",
+    "find": "level of the pool deck"
+   }
+  ],
+  "old": "Water up to 30 cm below the deck; lift over a 30 cm rail",
+  "new": "Water level with the deck"
+ },
+ {
+  "id": "chg-OPER-007",
+  "kind": "rule",
+  "rule": "OPER-007",
+  "status": "changed",
+  "title": "Crew size",
+  "summary": "Two extra students now run the float at its own station. Up to eight may be on the deck, with at most six at the ROV station and two at the float station.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.3 Service Requirements",
+    "rule": "OPER-007",
+    "find": "more than six can be on"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.3 Service Requirements",
+    "rule": "OPER-007",
+    "find": "no more than eight can be on"
+   }
+  ],
+  "old": "Crew of 3 to 6, no more than 6 on the deck",
+  "new": "Crew of 3 to 6 plus 2 for the float, up to 8 on the deck"
+ },
+ {
+  "id": "chg-OPER-008",
+  "kind": "rule",
+  "rule": "OPER-008",
+  "status": "unchanged",
+  "title": "Calibration",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-008"
+   }
+  ]
+ },
+ {
+  "id": "chg-OPER-009",
+  "kind": "rule",
+  "rule": "OPER-009",
+  "status": "unchanged",
+  "title": "Maintenance",
+  "summary": "Identical text in both manuals.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 69,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-009"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-009"
+   }
+  ]
+ },
+ {
+  "id": "chg-venue",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Venue and structure",
+  "summary": "The 2026 World Championship used three venues in Newfoundland (an ice tank, a wave tank and a flume tank), and the tasks were split among them. In 2027 all tasks are at one venue, a pool, and the float runs separately in the diving well.",
+  "old": "Three venues, tasks split between ice, wave and flume tanks",
+  "new": "One pool venue; float in a designated area of the diving well",
+  "tags": [
+   "scoring",
+   "frame"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 6,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "ice tank"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "same venue"
+   }
+  ]
+ },
+ {
+  "id": "chg-attempts",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Number of attempts",
+  "summary": "2026 gave one attempt at each product demonstration task. 2027 gives two attempts at the whole demonstration, and the higher score counts.",
+  "old": "One attempt at each task",
+  "new": "Two attempts at one demonstration; higher score counts",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 6,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "only ONE attempt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "two attempts at the"
+   }
+  ]
+ },
+ {
+  "id": "chg-task-count",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Number of tasks",
+  "summary": "2026 had four tasks plus a collaborative sonar bonus mission. 2027 has three tasks and no bonus mission.",
+  "old": "Four tasks plus a collaborative bonus mission",
+  "new": "Three tasks: Zone Defense, Zero-G Training Camp, MATE Floats!",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "four distinct tasks"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "three distinct tasks"
+   }
+  ]
+ },
+ {
+  "id": "chg-bonus-mission",
+  "kind": "structure",
+  "status": "removed",
+  "title": "Collaborative sonar bonus mission",
+  "summary": "The 2026 bonus mission with a Cerulean imaging sonar that every company mounted on its ROV is not part of 2027.",
+  "old": "Collaborative bonus mission with an Omniscan sonar, details sent after documentation",
+  "new": "None",
+  "tags": [
+   "scoring",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 54,
+    "section": "Preview of the Collaborative Bonus Mission at the World Championship",
+    "find": "collaborative bonus mission"
+   }
+  ]
+ },
+ {
+  "id": "chg-themes-t1",
+  "kind": "task-theme",
+  "status": "changed",
+  "title": "Task 1 theme",
+  "summary": "Task 1 changes from cold water corals to protecting the Pacific: seagrass restoration, a mid-water species program, and a deep sea relay with a pressure and tilt sensor. The mid-water species program is the new autonomy task.",
+  "old": "Seabed 2030: coral garden in cold water (baskets stars, 3D image, flying a transect in a current)",
+  "new": "Zone Defense: seagrass, mid-water species identification, primary node, generator and sensor",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 21,
+    "section": "RFP",
+    "find": "coral garden"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Seagrass Field Championship"
+   }
+  ]
+ },
+ {
+  "id": "chg-themes-t2",
+  "kind": "task-theme",
+  "status": "changed",
+  "title": "Task 2 theme",
+  "summary": "2026 Task 2 was SmartAtlantic (green crab counting, iceberg keel, oil platform data). 2027 Task 2 uses water as a stand-in for space: a solar panel swap, a dropped tool, hurricane tracking, cargo docking, an antenna, and a loss of communications test.",
+  "old": "SmartAtlantic Alliance: crab image recognition, iceberg keel, other data tasks",
+  "new": "Zero-G Training Camp: solar panel, tool catch, hurricane track, docking, SGANT, loss of communications",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 21,
+    "section": "RFP",
+    "find": "SmartAtlantic Alliance"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Solar Panel Pit Stop"
+   }
+  ]
+ },
+ {
+  "id": "chg-themes-t3",
+  "kind": "task-theme",
+  "status": "removed",
+  "title": "2026 Task 3 oil platform",
+  "summary": "2026 Task 3 was a wind-powered offshore oil platform (bubble curtain, micropile, power connector). Nothing like it is in 2027, where Task 3 is the float.",
+  "old": "Wind-Powered Offshore Oil Platform: bubble curtain, micropile, power connector, cable",
+  "new": "Not in 2027",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 21,
+    "section": "RFP",
+    "find": "bubble curtain"
+   }
+  ]
+ },
+ {
+  "id": "chg-task-points",
+  "kind": "scoring",
+  "status": "changed",
+  "title": "Task point totals",
+  "summary": "2026 task totals were 85, 135, 60 and 70. 2027 totals are 125, 155 and 70. Both years total 350 points for the product demonstration.",
+  "old": "85 + 135 + 60 + 70 = 350",
+  "new": "125 + 155 + 70 = 350",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 7,
+    "section": "Scoring Overview",
+    "find": "TOTAL POINTS = 745"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Total points = 125"
+   }
+  ]
+ },
+ {
+  "id": "chg-total",
+  "kind": "scoring",
+  "status": "changed",
+  "title": "Total possible points",
+  "summary": "The total grows from 745 to 805. The 60 point increase is the new size and weight score (60 instead of 10) plus a larger marketing display score (60 instead of 50).",
+  "old": "745 points",
+  "new": "805 points",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 7,
+    "section": "Scoring Overview",
+    "find": "TOTAL POINTS = 745"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "TOTAL POINTS = 805"
+   }
+  ]
+ },
+ {
+  "id": "chg-size-weight",
+  "kind": "scoring",
+  "status": "changed",
+  "title": "Size and weight scoring",
+  "summary": "2026 scored weight only, for 10 points, with tiers at 15 and 20 kg and a 25 kg limit. 2027 scores size and weight for 30 points each, with the best tier at under 6 kg and under 100 cm total, a 22 kg limit and a 90 cm single dimension limit.",
+  "old": "Weight only: under 15 kg +10, 15.01 to 20 +5, 20.01 to 25 +0; max 25 kg",
+  "new": "Size and weight: under 100 cm +30 and under 6 kg +30; max 22 kg and 90 cm",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 24,
+    "section": "Weight Restrictions",
+    "find": "< 15 kg +10 points"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions",
+    "find": "< 6 kg +30 points"
+   }
+  ]
+ },
+ {
+  "id": "chg-measure-timing",
+  "kind": "scoring",
+  "status": "changed",
+  "title": "When size and weight are measured",
+  "summary": "In 2026 weight was measured during the onsite safety inspection. In 2027 size and weight are measured in the on-deck circle before each product demonstration, 20 to 30 minutes early, and the result goes on that run's score sheet.",
+  "old": "Weight during the onsite safety inspection",
+  "new": "Size and weight before each run in the on-deck circle",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 23,
+    "section": "Weight Restrictions",
+    "find": "during their onsite safety inspection"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 22,
+    "section": "Size and Weight Restrictions",
+    "find": "on-deck circle prior to each"
+   }
+  ]
+ },
+ {
+  "id": "chg-marketing-points",
+  "kind": "scoring",
+  "status": "changed",
+  "title": "Marketing display points",
+  "summary": "The marketing display is worth 60 points on the 2027 scoring overview, up from 50. The display section of the manual still says 50 per judge, which looks like carried over text.",
+  "old": "50 points",
+  "new": "60 points on the overview (50 per judge in the display section)",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 7,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "60 points (max)"
+   }
+  ]
+ },
+ {
+  "id": "chg-float-mission",
+  "kind": "task-theme",
+  "status": "changed",
+  "title": "Float mission",
+  "summary": "The 2026 float went under ice, held 2.5 m (plus or minus 40 cm), sent data after recovery and graphed depth over time. The 2027 float holds 2.0 m (plus or minus 33 cm) for 30 seconds, dives to 4.0 m, takes temperature and light readings every 0.5 m on the way up, sends data from the surface, and graphs temperature and light against depth.",
+  "old": "Two profiles under ice; hold 2.5 m; data after recovery; graph depth over time",
+  "new": "Two profiles; hold 2.0 m for 30 s; readings every 0.5 m; wireless data at the surface; two graphs",
+  "tags": [
+   "float-em",
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 21,
+    "section": "RFP",
+    "find": "2.5 meters and 40 cm"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 46,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "2.0 meters for 30"
+   }
+  ]
+ },
+ {
+  "id": "chg-float-size",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Float height limit",
+  "summary": "The float height limit drops from under 1 m to under 60 cm. The 18 cm width limit and the no tether rule are unchanged.",
+  "old": "Under 1 m tall, under 18 cm wide",
+  "new": "Under 60 cm tall, under 18 cm wide",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 52,
+    "section": "TASK 4: MATE Floats Under the Ice",
+    "find": "less than 1 meter in overall height"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "less than 60 cm in overall height"
+   }
+  ]
+ },
+ {
+  "id": "chg-inspection",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Safety inspection process",
+  "summary": "2026 split inspection into safety and workmanship parts. In 2027 they are one inspection, safety is pass or fail with three tries, and workmanship is a single 50 point inspection. You must pass safety before opening ceremonies instead of by the end of day one, and a missed first inspection costs all 50 workmanship points.",
+  "old": "Two part inspection; must pass by end of day one",
+  "new": "One combined inspection; safety pass/fail; pass before opening ceremonies; no-show loses 50 points",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 66,
+    "section": "2.4 Safety Inspection Protocol",
+    "find": "by the end of the first day"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "prior to opening ceremonies"
+   }
+  ]
+ },
+ {
+  "id": "chg-checkin-dates",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Check-in and first inspection dates",
+  "summary": "The first onsite safety inspection is on June 22 or 23, 2027, instead of June 23 or 24, 2026.",
+  "old": "June 23 or 24, 2026",
+  "new": "June 22 or 23, 2027",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "Tuesday, June 23rd"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "Tuesday, June 22nd"
+   }
+  ]
+ },
+ {
+  "id": "chg-pfd",
+  "kind": "structure",
+  "status": "changed",
+  "title": "Personal flotation devices",
+  "summary": "Life jackets were required at the 2026 World Championship for members at poolside, and provided. They are not required in 2027 and none will be provided. Regionals may still require them.",
+  "old": "PFDs required and provided",
+  "new": "PFDs not required, none provided",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 93,
+    "section": "3.3 Design & Safety Considerations",
+    "find": "flotation devices (PFDs) will be"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 92,
+    "section": "3.3 Design & Safety Considerations",
+    "find": "will not be required at the World"
+   }
+  ]
+ },
+ {
+  "id": "chg-lasers",
+  "kind": "structure",
+  "status": "removed",
+  "title": "Lasers",
+  "summary": "The 2026 manual allowed lasers under ten LASR rules (specs, on/off switch on the surface, MATE power only, a beam stop and so on). In 2027 lasers are not permitted at all.",
+  "old": "Lasers allowed with LASR-001 to LASR-010",
+  "new": "Lasers not permitted",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "find": "LASR-003"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "find": "Lasers are not permitted"
+   }
+  ]
+ },
+ {
+  "id": "chg-ai-note",
+  "kind": "process",
+  "status": "changed",
+  "title": "AI note",
+  "summary": "Both years say not to use AI to write the technical documentation or engineering presentation, and to describe any AI use during the build. The 2026 wording said you should not. The 2027 wording says you must not and adds that AI should deepen understanding, not replace it.",
+  "old": "You should not use AI to write or prepare the documentation or presentation",
+  "new": "You must not use AI to write or prepare the documentation or presentation",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 94,
+    "section": "Part 4: Engineering & Communication",
+    "find": "should not use AI to write"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "Part 4: Engineering & Communication",
+    "find": "must not use AI to write"
+   }
+  ]
+ },
+ {
+  "id": "chg-docs-same",
+  "kind": "process",
+  "status": "unchanged",
+  "title": "Documentation rules that carried over",
+  "summary": "The 25 page technical document limit, the two 30 second videos in the presentation, original technical content, the JSEA requirement, and the digital marketing display copy were already in 2026. Only dates changed.",
+  "old": "Same",
+  "new": "Same",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2026",
+    "printed_page": 97,
+    "section": "4.3 Engineering Presentation",
+    "find": "maximum of two videos"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 97,
+    "section": "4.3 Engineering Presentation",
+    "find": "maximum of two videos"
+   }
+  ]
+ }
+]

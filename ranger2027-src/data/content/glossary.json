@@ -1,0 +1,881 @@
+[
+ {
+  "id": "gl-sid",
+  "term": "SID",
+  "definition": "System interconnection diagram: a one page CAD block diagram of the electrical (or fluid) system, drawn with ANSI, NEMA or IEC symbols, with a fuse symbol and the in-water FLA and fuse size. It shows above water and below water parts and no pin level detail.",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001",
+    "find": "SID Electrical"
+   }
+  ],
+  "also": [
+   "system interconnection diagram",
+   "wiring diagram"
+  ]
+ },
+ {
+  "id": "gl-fla",
+  "term": "FLA",
+  "definition": "Full load amps: the highest current your ROV (or float) draws, measured with an ammeter while the motors run in water. It decides your fuse size and goes on every SID.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R",
+    "find": "Full Load Amperage"
+   }
+  ],
+  "also": [
+   "full load amps"
+  ]
+ },
+ {
+  "id": "gl-jsea",
+  "term": "JSEA",
+  "definition": "Jobsite safety and environment analysis: a step by step list of deck and dive tasks, the hazards at each step and the safeguards, with names of who is responsible. Required for World Championship companies.",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "describes job tasks"
+   }
+  ],
+  "also": [
+   "job safety analysis"
+  ]
+ },
+ {
+  "id": "gl-ntu",
+  "term": "NTU",
+  "definition": "Nephelometric turbidity unit, the unit for how cloudy water is. Task 1.1 asks for the sample's NTU value and its level (ZERO, LOW, MEDIUM or HIGH).",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "Nephelometric Turbidity Units"
+   }
+  ]
+ },
+ {
+  "id": "gl-turbidity",
+  "term": "Turbidity",
+  "definition": "How cloudy water is because of tiny suspended particles. The task sample is water with salt and milk in a 2 inch pipe.",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "mixed with salt"
+   }
+  ]
+ },
+ {
+  "id": "gl-ato-fuse",
+  "term": "ATO fuse",
+  "definition": "A blade fuse used on the ROV, color coded by amps. Required (or a MINI blade fuse) for the ROV, and rated 32 V DC.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R",
+    "find": "ATO type blade fuses"
+   }
+  ],
+  "also": [
+   "blade fuse"
+  ]
+ },
+ {
+  "id": "gl-mini-fuse",
+  "term": "MINI fuse",
+  "definition": "A smaller blade fuse that follows the same color code as an ATO fuse. Allowed in place of an ATO fuse.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R",
+    "find": "MINI blade fuses"
+   }
+  ]
+ },
+ {
+  "id": "gl-anderson-powerpole",
+  "term": "Anderson Powerpole",
+  "definition": "The red and black two piece connector that plugs your ROV into the MATE power supply. The halves must be attached to each other and crimped with a real crimper.",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-010R",
+    "find": "red/black Anderson Powerpole"
+   }
+  ]
+ },
+ {
+  "id": "gl-non-rov-device",
+  "term": "Non-ROV device",
+  "definition": "A powered device that is not the ROV. In 2027 the only one is the vertical profiling float, which needs its own design document and SID.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "No other devices qualify"
+   }
+  ]
+ },
+ {
+  "id": "gl-independent-sensor",
+  "term": "Independent sensor",
+  "definition": "A sensor powered from the surface and separate from the ROV, for a task that needs one. In 2027 it can be the turbidity sensor or a company-built docking bay with a camera. Limited to 12 V and 3 A and needs its own SID.",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-001",
+    "find": "12 volts, 3 amps"
+   }
+  ]
+ },
+ {
+  "id": "gl-buoyancy-engine",
+  "term": "Buoyancy engine",
+  "definition": "A float mechanism that moves fluid between inside and outside to change density. Motors that move air or liquid count. Thrusters that push the float do not.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 47,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "A buoyancy engine moves fluid"
+   }
+  ]
+ },
+ {
+  "id": "gl-vertical-profile",
+  "term": "Vertical profile",
+  "definition": "One dive of the float: down through the water, to at least 4.0 m, then back up to break the surface. The float takes readings on the way up.",
+  "tags": [
+   "float-em",
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "breaking the surface once again"
+   }
+  ]
+ },
+ {
+  "id": "gl-data-packet",
+  "term": "Data packet",
+  "definition": "One message from the float: company number, time, pressure or depth, water temperature, and light, with units.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "defined data packet"
+   }
+  ]
+ },
+ {
+  "id": "gl-tether",
+  "term": "Tether",
+  "definition": "The cable between the ROV and the surface station. It has power, signals and video. Its length comes from the distance to the pool edge, pool depth and farthest prop.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R",
+    "find": "Tether length should be calculated"
+   }
+  ]
+ },
+ {
+  "id": "gl-strain-relief",
+  "term": "Strain relief",
+  "definition": "A connector or grip that takes the pull off wires where a cable enters the ROV or control box. Tape, glue and zip ties do not count.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R",
+    "find": "Tape, glue, zip ties"
+   }
+  ]
+ },
+ {
+  "id": "gl-abrasion-relief",
+  "term": "Abrasion relief",
+  "definition": "Protection that keeps wires from rubbing against edges where they pass through a wall of the control box.",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-009",
+    "find": "abrasion relief"
+   }
+  ]
+ },
+ {
+  "id": "gl-ip-20",
+  "term": "IP-20",
+  "definition": "A protection level that blocks fingers from touching moving parts. For propellers and gears it means a guard with openings smaller than 12.5 mm.",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.5 Propellers",
+    "rule": "MECH-006",
+    "find": "IP-20 standards"
+   }
+  ]
+ },
+ {
+  "id": "gl-ip-30",
+  "term": "IP-30",
+  "definition": "A protection level for the control box: connections covered so openings are under 2.5 mm, enough to block tools and thick wires.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-022R",
+    "find": "IP-30 standards"
+   }
+  ]
+ },
+ {
+  "id": "gl-pwm",
+  "term": "PWM",
+  "definition": "Pulse width modulation, a way to set motor power by switching it on and off quickly. The manual's example for limiting ROV current is to cap the PWM sent to the thrusters.",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "maximum PWM applied"
+   }
+  ]
+ },
+ {
+  "id": "gl-c3",
+  "term": "C3",
+  "definition": "Command, control and communications: the topside station where the pilots, screens and control gear are.",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8 Command, Control, & Communications (C3)",
+    "rule": "CCC-001",
+    "find": "Surface power"
+   }
+  ],
+  "also": [
+   "command control and communications"
+  ]
+ },
+ {
+  "id": "gl-gfi-outlet",
+  "term": "GFI outlet",
+  "definition": "The ground fault protected 115 V AC outlet at 15 A that MATE provides for pumps, screens and control boxes. It can never power the vehicle.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-001",
+    "find": "GFI-protected outlet"
+   }
+  ]
+ },
+ {
+  "id": "gl-hydraulic",
+  "term": "Hydraulic",
+  "definition": "Fluid power using water. Maximum 10.33 bar (150 psig), with parts rated for twice the supply pressure.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-001",
+    "find": "Water only"
+   }
+  ]
+ },
+ {
+  "id": "gl-pneumatic",
+  "term": "Pneumatic",
+  "definition": "Fluid power using compressed air or an inert gas. Maximum 2.75 bar (40 psig) at the World Championship supply, with parts rated for 2.5 times the supply pressure.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-005",
+    "find": "Compressed air or inert gas"
+   }
+  ]
+ },
+ {
+  "id": "gl-fluid-power",
+  "term": "Fluid power",
+  "definition": "Any system that uses a battery or electricity to create pressure. Hand syringes are not fluid power, but a manual pump that pressurizes a closed system is.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.6 Fluid Power",
+    "find": "Fluid power is defined"
+   }
+  ]
+ },
+ {
+  "id": "gl-pressure-accumulator",
+  "term": "Pressure accumulator",
+  "definition": "A device that stores pressure on the ROV. Allowed up to 1.25 L total, within the air and hydraulic pressure limits.",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+    "rule": "FLUID-012",
+    "find": "1.25L"
+   }
+  ]
+ },
+ {
+  "id": "gl-nimh-and-agm",
+  "term": "NiMH and AGM",
+  "definition": "The only battery types allowed in the float. Alkaline, high discharge LiPo and 12 V outdoor rechargeables are not.",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-003",
+    "find": "NiMH (Nickel Metal Hydride)"
+   }
+  ]
+ },
+ {
+  "id": "gl-marine-snow",
+  "term": "Marine snow",
+  "definition": "Small white particles drifting in the water, which the species program must not mark as organisms.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "marine snow"
+   }
+  ]
+ },
+ {
+  "id": "gl-transect",
+  "term": "Transect",
+  "definition": "A line you follow to survey an area. In Task 1.1 it is an 8 m rope with ten numbered signs through the seagrass bed.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "transect line"
+   }
+  ]
+ },
+ {
+  "id": "gl-bounding-box",
+  "term": "Bounding box",
+  "definition": "A rectangle your program draws around an organism of interest in the transect video.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "bounding box"
+   }
+  ]
+ },
+ {
+  "id": "gl-primary-node",
+  "term": "Primary node",
+  "definition": "The milk crate that you install on the bottom and connect to the generator and the pressure and tilt sensor in Task 1.3.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "primary node will be constructed"
+   }
+  ]
+ },
+ {
+  "id": "gl-apriltag",
+  "term": "AprilTag",
+  "definition": "A printed square pattern on the cargo payload's 2 inch pipe that a vision program can use to find and line up with the docking bay.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "April Tag"
+   }
+  ]
+ },
+ {
+  "id": "gl-sgant",
+  "term": "SGANT",
+  "definition": "Space to Ground ANTenna, the antenna you install on the space station prop in Task 2.5.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "Space to Ground"
+   }
+  ]
+ },
+ {
+  "id": "gl-saffir-simpson-scale",
+  "term": "Saffir-Simpson scale",
+  "definition": "The hurricane category scale based on wind speed. Task 2.3 requires a key based on it on your hurricane track.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 39,
+    "section": "Task 2.3 Video Review",
+    "find": "Saffir-Simpson"
+   }
+  ]
+ },
+ {
+  "id": "gl-arcminute",
+  "term": "Arcminute",
+  "definition": "One sixtieth of a degree. Task 2.3 requires the hurricane eye's latitude and longitude to be within 5 arcminutes.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.3 Video Review",
+    "find": "5 arcminutes"
+   }
+  ]
+ },
+ {
+  "id": "gl-workmanship",
+  "term": "Workmanship",
+  "definition": "How neatly and safely the ROV is built and wired. It is inspected once and is worth 50 points, with 5 to 10 lost per issue, but does not stop you competing.",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "workmanship inspection is worth 50"
+   }
+  ]
+ },
+ {
+  "id": "gl-blue-passed-card",
+  "term": "Blue PASSED card",
+  "definition": "The card that proves the ROV passed safety inspection. Show it to the pool judge before the vehicle goes in the water.",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3.1 Safety Inspection Protocol",
+    "find": "Blue PASSED Card"
+   }
+  ]
+ },
+ {
+  "id": "gl-demo-team",
+  "term": "Demo team",
+  "definition": "The students who run the ROV during a product demonstration: up to six at the ROV station and two more at the float station at the World Championship.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 88,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "demo team"
+   }
+  ]
+ },
+ {
+  "id": "gl-on-deck-circle",
+  "term": "On-deck circle",
+  "definition": "The area where size and weight are measured before each run at the World Championship. Arrive 20 to 30 minutes early.",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 22,
+    "section": "Size and Weight Restrictions",
+    "find": "on-deck circle"
+   }
+  ]
+ },
+ {
+  "id": "gl-debris",
+  "term": "Debris",
+  "definition": "Pieces of your ROV, weights, floats or other items you made. Leaving debris in the pool at the end is penalized.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "Debris is defined"
+   }
+  ]
+ },
+ {
+  "id": "gl-product-demonstration",
+  "term": "Product demonstration",
+  "definition": "The timed run where the ROV and float do the three tasks: 5 minutes setup, 15 minutes to work, 5 minutes breakdown.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Time",
+    "find": "5 minutes to set up"
+   }
+  ]
+ },
+ {
+  "id": "gl-company-safety-review",
+  "term": "Company safety review",
+  "definition": "A document with photos showing how your ROV meets each safety rule, including a ruler photo of the fuse distance and an ammeter photo of the FLA.",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 63,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-005",
+    "find": "Company safety review"
+   }
+  ]
+ },
+ {
+  "id": "gl-build-versus-buy",
+  "term": "Build versus buy",
+  "definition": "The choice to make a part yourselves or buy it, and to use new or reused parts. Neither is penalized, but you must explain your reasoning.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 95,
+    "section": "4.2 Technical Documentation",
+    "find": "build vs. buy"
+   }
+  ]
+ },
+ {
+  "id": "gl-marketing-display",
+  "term": "Marketing display",
+  "definition": "A poster display for a non-technical audience that sells your company and ROV. The text and pictures fit in 36 by 48 inches.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 98,
+    "section": "4.4 Marketing Display",
+    "find": "promotional piece"
+   }
+  ]
+ },
+ {
+  "id": "gl-corporate-responsibility",
+  "term": "Corporate responsibility",
+  "definition": "Optional outreach document, up to 20 points, covering education, community, environment and knowledge sharing.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.5 Corporate Responsibility",
+    "find": "up to 20 points"
+   }
+  ]
+ },
+ {
+  "id": "gl-spec-sheet",
+  "term": "Spec sheet",
+  "definition": "The one page company snapshot with team facts and ROV specs. Worth 20 points.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "4.1 Company Spec Sheet",
+    "find": "snapshot"
+   }
+  ],
+  "also": [
+   "company spec sheet"
+  ]
+ },
+ {
+  "id": "gl-esg",
+  "term": "ESG",
+  "definition": "Environmental, social and governance factors. MATE asks companies to consider them in decisions, and one suggested company role is an ESG analyst.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 3,
+    "section": "Think of Yourselves as Entrepreneurs",
+    "find": "ESG research"
+   }
+  ]
+ },
+ {
+  "id": "gl-regional-coordinator",
+  "term": "Regional coordinator",
+  "definition": "The person who runs your regional event. Many rules say regionals may differ, so ask them about tasks, documents, pool depth and equipment.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "regional coordinator"
+   }
+  ]
+ },
+ {
+  "id": "gl-pilot-s-view",
+  "term": "Pilot's view",
+  "definition": "Pilots may only see the ROV through its cameras. The station is set up so they cannot watch the pool directly, and looking costs points.",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R",
+    "find": "penalized for looking"
+   }
+  ]
+ }
+]

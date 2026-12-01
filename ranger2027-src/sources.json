@@ -1,0 +1,41 @@
+{
+  "attic_dir": "../attic",
+  "docs": [
+    {
+      "id": "m2027",
+      "year": 2027,
+      "kind": "manual",
+      "title": "2027 RANGER Competition Manual",
+      "short": "2027 Manual",
+      "file": "2027 RANGER Manual Final_w_CoverPage.pdf",
+      "footer": "2027 RANGER CLASS"
+    },
+    {
+      "id": "m2026",
+      "year": 2026,
+      "kind": "manual",
+      "title": "2026 RANGER Competition Manual",
+      "short": "2026 Manual",
+      "file": "2026 RANGER Manual_updated_12_17_Cover.pdf",
+      "footer": "2026 RANGER CLASS"
+    },
+    {
+      "id": "f2027",
+      "year": 2027,
+      "kind": "floats",
+      "title": "2027 MATE Floats Preview Mission (RANGER/PIONEER)",
+      "short": "2027 Floats Preview",
+      "file": "2027 MATE Floats Preview Mission_RANGER_PIONEER_FINAL (4).pdf",
+      "footer": "2027 MATE ROV Competition"
+    },
+    {
+      "id": "b2027",
+      "year": 2027,
+      "kind": "briefing",
+      "title": "2027 MATE ROV Competition Briefing",
+      "short": "2027 Briefing",
+      "file": "2027_MATE_ROV_Competition_Briefing_FINAL (1).pdf",
+      "footer": "2027 MATE ROV Competition"
+    }
+  ]
+}

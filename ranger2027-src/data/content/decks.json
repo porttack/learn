@@ -1,0 +1,3914 @@
+[
+ {
+  "id": "tasks",
+  "title": "The 2027 tasks",
+  "description": "Three tasks, every step, the points, and what counts as success.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "slides": [
+   {
+    "id": "tasks-1",
+    "kind": "title",
+    "title": "The 2027 tasks",
+    "notes": "Use the arrow keys. Right and left move through the main slides. Down opens the detail slides under a task. Press N for notes and F for full screen. Every slide names the page of the manual to read.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     }
+    ],
+    "sub": "Three tasks, 350 points, 15 minutes"
+   },
+   {
+    "id": "tasks-2",
+    "kind": "bullets",
+    "title": "How a run works",
+    "notes": "At the World Championship the float is run by two extra students at its own station. Regionals can change the attempts, timing and which tasks are included, so check your regional's website.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 5,
+      "section": "Part 1: Product Demonstration, Overview",
+      "find": "two attempts at the"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Time",
+      "find": "5 minutes to set up"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 7,
+      "section": "Time Bonus",
+      "find": "physically touch your vehicle"
+     }
+    ],
+    "bullets": [
+     "One demonstration, three tasks, two attempts: the best one counts",
+     "5 minutes to set up, 15 to work, 5 to break down",
+     "A time bonus only if everything is done and you touch the ROV",
+     "The float runs separately, in the diving well"
+    ]
+   },
+   {
+    "id": "tasks-3",
+    "kind": "bullets",
+    "title": "Task 1: Zone Defense",
+    "notes": "Task 1 can be done in any order. The manual lists the total as 125 points, but the steps add up to 120. The three task totals add to the stated 350, so one step may be listed 5 points low. Ask MATE or check the rulings.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Total points = 125"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 26,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "healthy seagrass bed"
+     }
+    ],
+    "sub": "Protecting the Pacific",
+    "bullets": [
+     "Seagrass: collect, survey, plant, compare, turbidity, crab traps",
+     "Mid-water species program",
+     "Deep sea relay: node, generator, sensor",
+     "Listed total 125 points"
+    ],
+    "down": [
+     {
+      "id": "tasks-d1",
+      "kind": "bullets",
+      "title": "Task 1.1 Seagrass field",
+      "notes": "Draft the All-Stars: collect seagrass: The healthy seagrass sample (a painted PVC tee with pipe cleaners) from its 30 cm green square is taken out of the pool and onto the deck.\nRun the Sideline: survey along the transect: Drive along the 8 m rope and show the judge all ten numbers (0 to 9) on a camera. Seeing 4 to 9 numbers earns 5.\nPlant the Starting Line Up: plant seedlings: Two seedlings completely inside each of two black 30 cm squares, and they stay there for the whole run. 5 per square.\nInstant Replay Review: compare grid images: Tell the judge the net change in green squares between last year's 10 by 10 grid and the laminated grid on the bottom.\nCheck the Playing Conditions: remove the cover: The turbidity cover (a 3 inch end cap with a rope) is under the ROV's control and off the 2 inch pipe.\nCheck the Playing Conditions: determine turbidity: Report the sample's turbidity in NTU and its level, matching the real level. Measure in place or on the surface.\nInto the Net: deploy the new crab trap: The trap is upright, completely inside the 40 cm yellow square, no longer touching the ROV, and stays there. Prop: under 15 N in water, #386 U-bolt on top.\nInto the Net: return the old crab trap: The old trap is taken out of the water and placed on the pool deck.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 26,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "healthy seagrass bed"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 27,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "62 green squares"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 28,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "Nephelometric Turbidity Units"
+       }
+      ],
+      "bullets": [
+       "5 points: collect seagrass",
+       "10 (10 for all ten numbers, 5 for 4 to 9) points: survey along the transect",
+       "10 (5 per square, 10 total) points: plant seedlings",
+       "5 points: compare grid images",
+       "5 points: remove the cover",
+       "5 points: determine turbidity",
+       "5 points: deploy the new crab trap",
+       "5 points: return the old crab trap"
+      ]
+     },
+     {
+      "id": "tasks-d2",
+      "kind": "bullets",
+      "title": "Task 1.2 Mid-water species",
+      "notes": "Mid-water Play by Play: develop the program: Submit an explanation of your species program before the event and bring a printed copy to the station.\nYou Make the Call: identify species: Mark every species of interest in the 45 second video and make a table with first and last time seen. Autonomous program 20, manual spreadsheet 10.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 29,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "explanation of program"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 30,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "annotated table"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 25,
+        "section": "TASK 1: Zone Defense: Protecting the Pacific",
+        "find": "Autonomously – 20 points"
+       }
+      ],
+      "bullets": [
+       "5 points: develop the program",
+       "20 (20 autonomous, 10 manual) points: identify species"
+      ]
+     },
+     {
+      "id": "tasks-d3",
+      "kind": "bullets",
+      "title": "Task 1.3 Deep sea relay",
+      "notes": "Anchor the Starting Block: install the primary node: The milk crate node is completely inside the orange 35 cm square, not touching the ROV, not resting on the pipe, and stays there. Prop: under 20 N in water.\nPower Play: remove the generator cover: The cover is off the generator port and no longer touching the ROV.\nPower Play: install the power connector: The node's 2 inch connector is inside the generator's 3 inch port, no longer touching the ROV, and stays in.\nSensor, Set, Match: install the pressure and tilt sensor: All three legs are completely inside the red 50 cm square and stay there. Prop: under 30 N in water.\nSensor, Set, Match: connect to the node: The sensor's connector is no longer touching the ROV and its two half inch pipes are inside the node's two 1 and a half inch pipes.\nSensor, Set, Match: level the sensor: On the bottom, turn the leg tees until the bubble is completely inside the 2 degree circle, and show the judge.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 31,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "35 cm x 35 cm"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 32,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "2-inch connector no longer in contact"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 33,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "2o circle"
+       }
+      ],
+      "bullets": [
+       "10 points: install the primary node",
+       "5 points: remove the generator cover",
+       "5 points: install the power connector",
+       "5 points: install the pressure and tilt sensor",
+       "5 points: connect to the node",
+       "15 points: level the sensor"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tasks-4",
+    "kind": "bullets",
+    "title": "Task 2: Zero-G Training Camp",
+    "notes": "Task 2 parts can be done in any order, but the steps inside the solar panel swap (2.1) must be done in order. You can pause 2.1 and come back.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+      "find": "Total points = 155"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 35,
+      "section": "Task 2.1 Solar Panel Pit Stop",
+      "find": "approximately 3.5 cm apart"
+     }
+    ],
+    "sub": "From sea to space, 155 points",
+    "bullets": [
+     "Solar panel swap: 45",
+     "Dropped tool: 25",
+     "Hurricane track: 20",
+     "Cargo docking: 20",
+     "Antenna: 15",
+     "Loss of communications: 30"
+    ],
+    "down": [
+     {
+      "id": "tasks-d4",
+      "kind": "bullets",
+      "title": "Task 2.1 Solar panel pit stop",
+      "notes": "Debris on the Track: identify the damaged area: Show the judge the black tape (3 cm by 0.5 cm) on a video screen.\nRaise the Red Flag: disengage the breaker: Rotate the handle 90 degrees so the blue LED goes off, and show the judge.\nRaise the Red Flag: disconnect main power: Pull the 2 inch plug from the 3 inch socket so the green LED goes off, and show the judge.\nEnter the Pits: remove the damaged panel: The damaged panel is on the pool deck. It has a #386 U-bolt to carry. Prop: under 10 N in water.\nEnter the Pits: install the new panel: The new panel is between the two parallel half inch pipes, about 3.5 cm apart, with its 2 inch pipe touching both, and no longer touching the ROV.\nWave the Green Flag: reconnect main power: Plug the 2 inch plug into the socket so the green LED comes on, and show the judge.\nWave the Green Flag: re-engage the breaker: Rotate the handle back 90 degrees so the blue LED comes on. Both LEDs must stay on for the rest of the run.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 34,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "3 cm x 0.5 cm"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 35,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "rotate a handle 90"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 36,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "reconnect main power"
+       }
+      ],
+      "bullets": [
+       "5 points: identify the damaged area",
+       "5 points: disengage the breaker",
+       "5 points: disconnect main power",
+       "5 points: remove the damaged panel",
+       "15 points: install the new panel",
+       "5 points: reconnect main power",
+       "5 points: re-engage the breaker"
+      ]
+     },
+     {
+      "id": "tasks-d5",
+      "kind": "bullets",
+      "title": "Task 2.2 Dropped tool recovery",
+      "notes": "Locate: move to the blue square: The ROV is on the bottom with at least one part inside the 1 m blue square, and the judge sees it.\nSecure: recover the tool: After the judge confirms, a teammate throws the tool in and the ROV catches it. Before it touches bottom or a prop is 15, after is 5.\nProtect and Advance: return the tool: The tool is on the pool deck.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 36,
+        "section": "Task 2.2 Orbital Fumble Recovery",
+        "find": "1 meter x 1 meter square"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 37,
+        "section": "Task 2.2 Orbital Fumble Recovery",
+        "find": "before any part of the tool"
+       }
+      ],
+      "bullets": [
+       "5 points: move to the blue square",
+       "15 (15 before the tool hits bottom, 5 after) points: recover the tool",
+       "5 points: return the tool"
+      ]
+     },
+     {
+      "id": "tasks-d6",
+      "kind": "bullets",
+      "title": "Task 2.3 Hurricane tracking",
+      "notes": "Video Assistant Referee: find the hurricane eye: Report the eye's latitude and longitude in degrees, minutes and seconds, within 5 arcminutes, on your only try.\nUse the Telestrator: plot eight data points: Show the judge all eight points on mapping software on a display.\nUse the Telestrator: detailed track: An image where each point shows its wind speed and a Saffir-Simpson key is included. It may be combined with the plot.\nExpert Analysis: AI predicted path graphic: Use the data to write a prompt that makes a graphic of the predicted path with at least four estimated points past the last data point, and show the judge.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 37,
+        "section": "Task 2.3 Video Review",
+        "find": "5 arcminutes"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 38,
+        "section": "Task 2.3 Video Review",
+        "find": "Google Earth, ArcGIS Earth"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 39,
+        "section": "Task 2.3 Video Review",
+        "find": "Saffir-Simpson"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 40,
+        "section": "Task 2.3 Video Review",
+        "find": "may combine the plotting"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 41,
+        "section": "Task 2.3 Video Review",
+        "find": "four estimated points"
+       }
+      ],
+      "bullets": [
+       "5 points: find the hurricane eye",
+       "5 points: plot eight data points",
+       "5 points: detailed track",
+       "5 points: AI predicted path graphic"
+      ]
+     },
+     {
+      "id": "tasks-d7",
+      "kind": "bullets",
+      "title": "Task 2.4 Cargo docking",
+      "notes": "1st Down Completion: dock the cargo payload: Carry the payload by its U-bolt and insert its 2 inch pipe in the docking bay port. Autonomous from the surface with no pilot input is 20, manual is 10. Prop: under 10 N in water.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 42,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "hands-off"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 34,
+        "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+        "find": "Maneuver Cargo Payload"
+       }
+      ],
+      "bullets": [
+       "20 (20 autonomous, 10 manual) points: dock the cargo payload"
+      ]
+     },
+     {
+      "id": "tasks-d8",
+      "kind": "bullets",
+      "title": "Task 2.5 Antenna (SGANT)",
+      "notes": "Call in the Play: install the SGANT: Both sections of the SGANT base go through the slot and sit below it, no longer touching the ROV, and stay in. Prop: under 10 N in water.\nCall in the Play: connect the power and communications link: The link's half inch pipe is inside the 1 and a quarter inch port, no longer touching the ROV, and stays in.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 43,
+        "section": "Task 2.5 Call in the Play",
+        "find": "Install the new SGANT"
+       }
+      ],
+      "bullets": [
+       "10 points: install the SGANT",
+       "5 points: connect the power and communications link"
+      ]
+     },
+     {
+      "id": "tasks-d9",
+      "kind": "bullets",
+      "title": "Task 2.6 Loss of communications",
+      "notes": "The Crew is Working: describe the loss of communication protocol: Submit the protocol document early (by May 20) and show it at the mission station.\nTrying our Best to Restore Systems: surface after communications are cut: From the blue square on the bottom, cut communications (not power) and be hands-free until the ROV breaks the surface. Fully autonomous 20, a timed program started first 10, buoyancy alone 5.\nBack on the Air: signal to the mission station: After surfacing, give the signal named in your documentation. It may not start before the ROV surfaces.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 44,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "should include the"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 45,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Buoyancy: Companies"
+       }
+      ],
+      "bullets": [
+       "5 points: describe the loss of communication protocol",
+       "20 (20 autonomous, 10 initiate program, 5 buoyancy) points: surface after communications are cut",
+       "5 points: signal to the mission station"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tasks-5",
+    "kind": "bullets",
+    "title": "Task 3: The float",
+    "notes": "Two extra students run the float station. If you have no float or it never sends data, you can graph MATE's data for 5 points each, but you lose the points for sending packets, taking readings and graphing your own data.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Total points = 70"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 49,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "breaking the surface once again"
+     }
+    ],
+    "sub": "MATE Floats!, 70 points",
+    "bullets": [
+     "Build a vertical profiling float",
+     "Two profiles: down to 4.0 m and back up",
+     "Hold 2.0 m for 30 seconds",
+     "Temperature and light every 0.5 m on the way up",
+     "Send the data and graph it"
+    ],
+    "down": [
+     {
+      "id": "tasks-d10",
+      "kind": "bullets",
+      "title": "Task 3 The float",
+      "notes": "Game Plan: design and build a float: Submit a non-ROV device document that meets DOC-004 and bring the float to the station. The manual's wording may require a buoyancy engine for these points.\nMic'd Up: the float talks to the station before diving: At least one defined data packet appears on the station display after deployment and before the first profile.\nExecute: complete a vertical profile (per profile, up to two): Start on the surface, go down to 4.0 m or more, come back up and break the surface. Buoyancy engine 10, other mechanism 5, for each of two profiles.\nExecute: send the profile data (per profile): Show at least 10 data packets from the profile on a screen.\nExecute: hold 2.0 m for 30 seconds (per profile): Seven sequential packets, 5 seconds apart, with the top of the float between 1.67 and 2.33 m.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 47,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "Companies will receive 5 points for"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 62,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-004"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 48,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "Successfully transmitting the information"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 49,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "breaking the surface once again"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 50,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "entirely new 30 second period"
+       }
+      ],
+      "bullets": [
+       "5 points: design and build a float",
+       "5 points: the float talks to the station before diving",
+       "10 (10 with a buoyancy engine, 5 with another mechanism, per profile) points: complete a vertical profile (per profile, up to two)",
+       "5 (5 per profile) points: send the profile data (per profile)",
+       "5 (5 per profile) points: hold 2.0 m for 30 seconds (per profile)"
+      ]
+     },
+     {
+      "id": "tasks-d11",
+      "kind": "bullets",
+      "title": "Task 3 The float (more)",
+      "notes": "Execute: temperature and light at each depth (per profile): Nine packets, one at each of 4.0 down to 0.0 m in 0.5 m steps within 20 cm, each with temperature within 2.0 C and a light reading.\nPenalty: float touches the bottom: Lose 5 points once per vertical profile, however many times it touches.\nReview the Play: graph temperature against depth: Made on a computer with temperature across the bottom and depth up the side, from one profile's data, and finished inside the 15 minute run.\nReview the Play: graph light against depth: Made on a computer with light across the bottom and depth up the side, from float data that covers every required depth.\nFallback: graph MATE's data instead: If there is no float or it fails to communicate, ask for MATE data and graph both for 5 points each. You forfeit the points for sending packets, taking readings and graphing your own data.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 50,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "within 2.0"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 49,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "Companies can only get one penalty"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 53,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "depth on the Y axis"
+       }
+      ],
+      "bullets": [
+       "5 (5 per profile) points: temperature and light at each depth (per profile)",
+       "-5 (-5 per profile) points: float touches the bottom",
+       "5 points: graph temperature against depth",
+       "5 points: graph light against depth",
+       "10 (5 for each graph) points: graph MATE's data instead"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tasks-6",
+    "kind": "bullets",
+    "title": "Autonomy pays",
+    "notes": "Three tasks reward software. Species identification and docking are worth double when your program does the work with no one at the controls. Loss of communications pays 20 for fully autonomous surfacing, 10 for a program started before communications are cut, and 5 for floating up on buoyancy alone.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 30,
+      "section": "Task 1.2 Mid-water play by play",
+      "find": "annotated table"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Autonomously – 20 points"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 42,
+      "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+      "find": "hands-off"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+      "find": "Maneuver Cargo Payload"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 44,
+      "section": "Task 2.6 Technical Difficulties",
+      "find": "Fully Autonomous"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 45,
+      "section": "Task 2.6 Technical Difficulties",
+      "find": "Buoyancy: Companies"
+     }
+    ],
+    "bullets": [
+     "Species program: 20 autonomous, 10 manual",
+     "Cargo docking: 20 autonomous, 10 manual",
+     "Surfacing after losing communications: 20, 10 or 5",
+     "Plan the software early"
+    ]
+   },
+   {
+    "id": "tasks-7",
+    "kind": "bullets",
+    "title": "Points outside the tasks",
+    "notes": "Size and weight are measured before each run at the World Championship. The JSEA is also required to run at all. Diver assists cost 5 points each. After a warning, tether pulling and talking directions to the pilot cost 5 points each time.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "100.1 to 130 cm"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 57,
+      "section": "2.1 Jobsite Safety and Environment Analysis",
+      "find": "5 points on their product demonstration"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 90,
+      "section": "Part 3: Competition Rules, 3.2 Procedural",
+      "find": "each diver assist will incur"
+     }
+    ],
+    "bullets": [
+     "Size and weight: up to 60 (30 + 30)",
+     "Organizational effectiveness: up to 10",
+     "JSEA shown at the station: 5",
+     "Penalties: diver assist, tether pulling, outside help"
+    ]
+   },
+   {
+    "id": "tasks-8",
+    "kind": "bullets",
+    "title": "Read the manual page",
+    "notes": "These slides are a guide. The manual is the authority. Look up the exact wording, pictures and dimensions on the page cited at the bottom of each slide.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Total points = 125"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+      "find": "Total points = 155"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Total points = 70"
+     }
+    ],
+    "bullets": [
+     {
+      "text": "Tasks and points table",
+      "to": "/tasks"
+     },
+     {
+      "text": "Search every rule and question",
+      "to": "/"
+     },
+     {
+      "text": "What changed from 2026",
+      "to": "/changes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "subsystems",
+  "title": "The subsystems",
+  "description": "The ROV by subsystem, then the float: key numbers and every rule.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "slides": [
+   {
+    "id": "subsystems-1",
+    "kind": "title",
+    "title": "The subsystems",
+    "notes": "Each subsystem has a main slide with the numbers that matter. Press the down arrow for every rule that touches it. The same eight pair projects map onto these slides.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R",
+      "find": "14.8 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001",
+      "find": "12 VDC maximum"
+     }
+    ],
+    "sub": "ROV: frame, power, connectors, imaging, sensors. Float: hull and data."
+   },
+   {
+    "id": "subsystems-2",
+    "kind": "section",
+    "title": "The ROV",
+    "notes": "Frame, power and wiring, connectors and tether, imaging, and sensors.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R",
+      "find": "14.8 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001",
+      "find": "12 VDC maximum"
+     }
+    ],
+    "sub": "Five subsystems"
+   },
+   {
+    "id": "subsystems-3",
+    "kind": "bullets",
+    "title": "Frame and buoyancy",
+    "notes": "Everything attached is measured, including tools and any basket. A tether mounted rigidly to the frame counts toward size, a flexible mesh grip does not. Thruster guards must extend at least 2 mm past the propeller. No hand powered lifts or levers.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.2 Size and Weight",
+      "rule": "MECH-002"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "100.1 to 130 cm"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.1 Materials",
+      "rule": "MECH-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.5 Propellers",
+      "rule": "MECH-006"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.4 Vehicle Deployment and Recovery",
+      "rule": "MECH-004"
+     }
+    ],
+    "sub": "Projects 1",
+    "bullets": [
+     "90 cm on any side, 22 kg at most",
+     "Under 100 cm total: +30. Under 6 kg: +30",
+     "Housings rated to 6 m",
+     "Guards: openings under 12.5 mm",
+     "Launch by hand only"
+    ],
+    "down": [
+     {
+      "id": "subsystems-d12",
+      "kind": "bullets",
+      "title": "Every rule (1 of 5)",
+      "notes": "OPER-001 One ROV, no free-floating cameras: Build one ROV. Cameras must be hard mounted to its frame. Wires do not count as the mounting.\nOPER-002 Water conditions: The ROV must work in fresh chlorinated water from -2 to 30 degrees C. Treat the water as electrically conductive.\nOPER-004 Filter currents: Pool filter outlets may create unexpected currents, depending on the venue.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.1 Multiple Vehicles",
+        "rule": "OPER-001"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-004"
+       }
+      ],
+      "bullets": [
+       "OPER-001: One ROV, no free-floating cameras",
+       "OPER-002: Water conditions",
+       "OPER-004: Filter currents"
+      ]
+     },
+     {
+      "id": "subsystems-d13",
+      "kind": "bullets",
+      "title": "Every rule (2 of 5)",
+      "notes": "OPER-005 Pool bottom: The World Championship pool has a flat, smooth bottom.\nOPER-006 Water level: At the World Championship the water is level with the deck. Regional pools can differ.\nMECH-001 Housing depth rating: At the World Championship, every electronics housing on the ROV must work to 6 meters.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-005"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-006"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.1 Materials",
+        "rule": "MECH-001"
+       }
+      ],
+      "bullets": [
+       "OPER-005: Pool bottom",
+       "OPER-006: Water level",
+       "MECH-001: Housing depth rating"
+      ]
+     },
+     {
+      "id": "subsystems-d14",
+      "kind": "bullets",
+      "title": "Every rule (3 of 5)",
+      "notes": "MECH-002 Size and weight limits: No more than 22 kg in air and 90 cm in any one dimension. You must carry the ROV yourselves and be able to hand launch it. Smaller and lighter ROVs score extra.\nMECH-003R Tether length: Plan for a pool up to 3.1 m deep, props up to 8 m from the side, and a station up to 3 m from the edge. Add the three distances for tether length.\nMECH-004 Launch and recovery: Launch and recover by hand with no winches or cranes. New for 2027, hand powered lifts and levers are also out, and the float and independent sensors go in by hand too.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.2 Size and Weight",
+        "rule": "MECH-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.3 Tether Length",
+        "rule": "MECH-003R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 69,
+        "section": "3.2.4 Vehicle Deployment and Recovery",
+        "rule": "MECH-004"
+       }
+      ],
+      "bullets": [
+       "MECH-002: Size and weight limits",
+       "MECH-003R: Tether length",
+       "MECH-004: Launch and recovery"
+      ]
+     },
+     {
+      "id": "subsystems-d15",
+      "kind": "bullets",
+      "title": "Every rule (4 of 5)",
+      "notes": "MECH-006 Thruster guards: Every propeller needs a guard that fully surrounds it, extends at least 2 mm past each side, and has openings under 12.5 mm so a finger cannot touch it.\nMECH-007 No sharps: No sharp edges or points, including cut zip tie ends. No glass on the deck, so no glass faced monitors. A needed sharp tool must be marked with caution colors and reported.\nMECH-008 Gear guards: Gears must be shrouded so a finger cannot reach the pinch points.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 69,
+        "section": "3.2.5 Propellers",
+        "rule": "MECH-006"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 69,
+        "section": "3.2.6 Sharp Edges and Pinch Points",
+        "rule": "MECH-007"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 69,
+        "section": "3.2.6 Sharp Edges and Pinch Points",
+        "rule": "MECH-008"
+       }
+      ],
+      "bullets": [
+       "MECH-006: Thruster guards",
+       "MECH-007: No sharps",
+       "MECH-008: Gear guards"
+      ]
+     },
+     {
+      "id": "subsystems-d16",
+      "kind": "bullets",
+      "title": "Every rule (5 of 5)",
+      "notes": "FLUID-010 Housings at surface pressure: Electronics housings and enclosures may not be pressurized above ambient unless they are an approved accumulator. In 2026 the rule named only electronics housings.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 81,
+        "section": "3.6.3 Pressurized Cylinders",
+        "rule": "FLUID-010"
+       }
+      ],
+      "bullets": [
+       "FLUID-010: Housings at surface pressure"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "subsystems-4",
+    "kind": "bullets",
+    "title": "Power and the SID",
+    "notes": "Measure FLA with the ROV in water at full down and full forward, and photograph the meter. Do not add up individual currents. Put the fuse before any E-stop or control box. The SID is a block diagram with a standard fuse symbol.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 60,
+      "section": "2.2.1 Safety documentation requirements",
+      "rule": "DOC-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 79,
+      "section": "3.5 Power Shutdown",
+      "rule": "ELEC-020R"
+     }
+    ],
+    "sub": "Project 2",
+    "bullets": [
+     "12 V nominal, up to 14.8 V. Never boost",
+     "25 A maximum, ATO or MINI blade fuse",
+     "Fuse within 30 cm of the Anderson plug",
+     "Fuse size comes from measured in-water FLA",
+     "SID: one page, CAD, FLA and fuse shown",
+     "Stops in under 5 seconds if power is lost"
+    ],
+    "down": [
+     {
+      "id": "subsystems-d17",
+      "kind": "bullets",
+      "title": "Every rule (1 of 10)",
+      "notes": "DOC-001 Electrical SID: One page CAD diagram of the whole electrical system, above and below water, with ANSI, NEMA or IEC symbols and a fuse symbol. It shows the in-water FLA and fuse size instead of fuse calculations, as in 2026. Block level only, no board pins.\nDOC-002 Fluid power SID: If you use fluid power, draw a one page CAD diagram with standard symbols showing regulators, valves and parts on the surface and on the ROV. It can share the electrical SID page.\nDOC-003 SID for non-ROV devices and independent sensors: Any electrically powered float or independent sensor needs a SID to the DOC-001 standard, with its in-water FLA and fuse size. New for 2027 the turbidity sensor and a company docking bay may be independent sensors.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 60,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-001"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 61,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 61,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-003"
+       }
+      ],
+      "bullets": [
+       "DOC-001: Electrical SID",
+       "DOC-002: Fluid power SID",
+       "DOC-003: SID for non-ROV devices and independent sensors"
+      ]
+     },
+     {
+      "id": "subsystems-d18",
+      "kind": "bullets",
+      "title": "Every rule (2 of 10)",
+      "notes": "ELEC-001R Single power connection: All power for the ROV, including cameras and tools, comes through one connection from the MATE supply, through the MATE fuse and your single in-line fuse.\nELEC-002R Supply voltage: Design for 12 V nominal power that can reach 14.8 V. At the World Championship it comes from isolated supplies.\nELEC-003R Voltage to the ROV: You may send any voltage at or below 12 V to the ROV and may convert before it arrives.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-001R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-002R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-003R"
+       }
+      ],
+      "bullets": [
+       "ELEC-001R: Single power connection",
+       "ELEC-002R: Supply voltage",
+       "ELEC-003R: Voltage to the ROV"
+      ]
+     },
+     {
+      "id": "subsystems-d19",
+      "kind": "bullets",
+      "title": "Every rule (3 of 10)",
+      "notes": "ELEC-004R Allowed voltages: Any voltage up to 12 V may be used.\nELEC-005R No boosting: Voltage may not be raised above 12 V anywhere in the system.\nELEC-006R No sonar boosters: Sonar or other gear that makes more than 12 V internally is not allowed.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-004R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-005R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-006R"
+       }
+      ],
+      "bullets": [
+       "ELEC-004R: Allowed voltages",
+       "ELEC-005R: No boosting",
+       "ELEC-006R: No sonar boosters"
+      ]
+     },
+     {
+      "id": "subsystems-d20",
+      "kind": "bullets",
+      "title": "Every rule (4 of 10)",
+      "notes": "ELEC-007R Voltage spikes: Brief spikes from switching motors and coils are allowed. Design to handle them.\nELEC-008R Current limit and fuse size: 25 A at 12 V maximum with an ATO or MINI blade fuse. Measure FLA in water and pick the fuse from a table (the same method as 2026). FLA goes on every SID and in the safety review, now with a meter photo. A power supply trip is treated as a fault in your ROV.\nELEC-009R Fuse placement and spares: One replacement fuse is allowed during a run, and the second blown fuse ends it. The fuse must be within 30 cm of the Anderson connection with nothing between them, and before any E-stop or control box.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 71,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-007R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 75,
+        "section": "3.3.3 Current",
+        "rule": "ELEC-008R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 76,
+        "section": "3.3.3 Current",
+        "rule": "ELEC-009R"
+       }
+      ],
+      "bullets": [
+       "ELEC-007R: Voltage spikes",
+       "ELEC-008R: Current limit and fuse size",
+       "ELEC-009R: Fuse placement and spares"
+      ]
+     },
+     {
+      "id": "subsystems-d21",
+      "kind": "bullets",
+      "title": "Every rule (5 of 10)",
+      "notes": "ELEC-010R Anderson Powerpole: Use red and black Anderson Powerpoles crimped with a proper mechanical crimper. The two halves must be attached together. MATE gives no connectors.\nELEC-011R Power supply location: The supply can be up to 1 m from the table, so use a power lead of about 2 m.\nELEC-019R No onboard power: The main ROV may not carry its own electrical power. Battery housings must open under internal pressure.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 76,
+        "section": "3.3.4 Power Connections",
+        "rule": "ELEC-010R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.4 Power Connections",
+        "rule": "ELEC-011R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 79,
+        "section": "3.4 Onboard Electrical Power",
+        "rule": "ELEC-019R"
+       }
+      ],
+      "bullets": [
+       "ELEC-010R: Anderson Powerpole",
+       "ELEC-011R: Power supply location",
+       "ELEC-019R: No onboard power"
+      ]
+     },
+     {
+      "id": "subsystems-d22",
+      "kind": "bullets",
+      "title": "Every rule (6 of 10)",
+      "notes": "ELEC-020R Shutdown in 5 seconds: If the ROV loses its surface supply, everything must stop within 5 seconds, including fluid power.\nELEC-021R Control system freedom: Any control system is allowed if it follows the other rules.\nELEC-022R Neat control station: Control stations must be neat with nothing loose, and connections in the box are covered to the IP-30 level while it is in use.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 79,
+        "section": "3.5 Power Shutdown",
+        "rule": "ELEC-020R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 83,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-021R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 83,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-022R"
+       }
+      ],
+      "bullets": [
+       "ELEC-020R: Shutdown in 5 seconds",
+       "ELEC-021R: Control system freedom",
+       "ELEC-022R: Neat control station"
+      ]
+     },
+     {
+      "id": "subsystems-d23",
+      "kind": "bullets",
+      "title": "Every rule (7 of 10)",
+      "notes": "ELEC-023R Separate AC from DC: Keep 120 V AC wiring physically apart from DC, clearly identified, fully insulated, and in standard colors with a sign saying which standard. No rat's nests.\nELEC-025R Connector ratings: Connectors must be rated for DC if used on DC and at or above the voltage and current they carry.\nELEC-IS-001 Independent sensor power: Independent sensors are powered from the surface only, at most 12 V and 3 A.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 83,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-023R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-025R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-001"
+       }
+      ],
+      "bullets": [
+       "ELEC-023R: Separate AC from DC",
+       "ELEC-025R: Connector ratings",
+       "ELEC-IS-001: Independent sensor power"
+      ]
+     },
+     {
+      "id": "subsystems-d24",
+      "kind": "bullets",
+      "title": "Every rule (8 of 10)",
+      "notes": "ELEC-IS-002 Independent sensor power sources: Power them by USB, a surface battery pack up to 12 V, or the MATE 12 V supply at every station.\nELEC-IS-004 Independent sensor fuse: A 3 A or smaller fuse on the positive side, unless USB alone powers it.\nELEC-IS-005 Independent sensor SID: A powered independent sensor needs a SID.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 75,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-004"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 75,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-005"
+       }
+      ],
+      "bullets": [
+       "ELEC-IS-002: Independent sensor power sources",
+       "ELEC-IS-004: Independent sensor fuse",
+       "ELEC-IS-005: Independent sensor SID"
+      ]
+     },
+     {
+      "id": "subsystems-d25",
+      "kind": "bullets",
+      "title": "Every rule (9 of 10)",
+      "notes": "CCC-001 Surface AC power: MATE gives one GFI protected 115 V, 15 A outlet for pumps, screens and control boxes, never for the vehicle.\nCCC-002 Pump power for thrust: If fluid power moves the ROV, the pump runs from the MATE DC supply.\nCCC-003 Manual pumps: Hand pumps are allowed but still follow fluid rules, including a fluid power SID.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.1 Power Provided",
+        "rule": "CCC-001"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.1 Power Provided",
+        "rule": "CCC-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.1 Power Provided",
+        "rule": "CCC-003"
+       }
+      ],
+      "bullets": [
+       "CCC-001: Surface AC power",
+       "CCC-002: Pump power for thrust",
+       "CCC-003: Manual pumps"
+      ]
+     },
+     {
+      "id": "subsystems-d26",
+      "kind": "bullets",
+      "title": "Every rule (10 of 10)",
+      "notes": "CCC-004R Cameras required: Pilots must use cameras and lose points for looking at the pool. Every camera is powered from the MATE supply, and USB cameras need a powered extender, never straight into a laptop.\nCCC-006R Display power: Screens may run from the MATE AC outlet.\nCCC-007R C3 power: C3 gear must run on that one outlet or its own battery and can never power the ROV.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.2 Cameras",
+        "rule": "CCC-004R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 85,
+        "section": "3.8.3 Displays",
+        "rule": "CCC-006R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 85,
+        "section": "3.8.3 Displays",
+        "rule": "CCC-007R"
+       }
+      ],
+      "bullets": [
+       "CCC-004R: Cameras required",
+       "CCC-006R: Display power",
+       "CCC-007R: C3 power"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "subsystems-5",
+    "kind": "bullets",
+    "title": "Connectors and tether",
+    "notes": "The three distances are the station to the pool edge, the pool depth, and the farthest prop from the side. Tape, glue and zip ties are not acceptable strain relief. Brushless motors must be waterproof with proof.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.3 Tether Length",
+      "rule": "MECH-003R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 83,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-024R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-009"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 78,
+      "section": "3.3.6 Exposed Connections and Disposable Motors",
+      "rule": "ELEC-017R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 84,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-025R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-010"
+     }
+    ],
+    "sub": "Project 3",
+    "bullets": [
+     "Tether: 3 m + 3.1 m + 8 m = 14.1 m, plus slack",
+     "Strain relief at both ends",
+     "Abrasion relief where wires enter the box",
+     "Seal every wet connection: tape alone fails",
+     "DC-rated connectors only for DC",
+     "A lid support if wires cross the lid"
+    ],
+    "down": [
+     {
+      "id": "subsystems-d27",
+      "kind": "bullets",
+      "title": "Every rule (1 of 5)",
+      "notes": "MECH-003R Tether length: Plan for a pool up to 3.1 m deep, props up to 8 m from the side, and a station up to 3 m from the edge. Add the three distances for tether length.\nMECH-009 Control box wire relief: New for 2027: wires through the topside control box need strain relief and abrasion relief.\nMECH-010 Lid must stay open: New for 2027: if wires cross an open lid or drawer, a solid mechanism such as a spring must keep it from closing. A wedge or prop is not enough.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.3 Tether Length",
+        "rule": "MECH-003R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.2.7 Wire Connections to the Control Box",
+        "rule": "MECH-009"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.2.7 Wire Connections to the Control Box",
+        "rule": "MECH-010"
+       }
+      ],
+      "bullets": [
+       "MECH-003R: Tether length",
+       "MECH-009: Control box wire relief",
+       "MECH-010: Lid must stay open"
+      ]
+     },
+     {
+      "id": "subsystems-d28",
+      "kind": "bullets",
+      "title": "Every rule (2 of 5)",
+      "notes": "ELEC-001R Single power connection: All power for the ROV, including cameras and tools, comes through one connection from the MATE supply, through the MATE fuse and your single in-line fuse.\nELEC-010R Anderson Powerpole: Use red and black Anderson Powerpoles crimped with a proper mechanical crimper. The two halves must be attached together. MATE gives no connectors.\nELEC-012R Tether main power: The tether may carry the 12 V DC main supply from MATE.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-001R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 76,
+        "section": "3.3.4 Power Connections",
+        "rule": "ELEC-010R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-012R"
+       }
+      ],
+      "bullets": [
+       "ELEC-001R: Single power connection",
+       "ELEC-010R: Anderson Powerpole",
+       "ELEC-012R: Tether main power"
+      ]
+     },
+     {
+      "id": "subsystems-d29",
+      "kind": "bullets",
+      "title": "Every rule (3 of 5)",
+      "notes": "ELEC-013R Low current signals: Low voltage, low current (under 500 mA) control or sensor signals are allowed. A dedicated camera power line is allowed if it passes through the fuse.\nELEC-014R Serial and network signals: Ethernet, USB and other accepted serial protocols may run in the tether.\nELEC-015R Analog video: NTSC or PAL video signals are allowed.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-013R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-014R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-015R"
+       }
+      ],
+      "bullets": [
+       "ELEC-013R: Low current signals",
+       "ELEC-014R: Serial and network signals",
+       "ELEC-015R: Analog video"
+      ]
+     },
+     {
+      "id": "subsystems-d30",
+      "kind": "bullets",
+      "title": "Every rule (4 of 5)",
+      "notes": "ELEC-016R Fiber and HDMI splitter: Any fiber optic cable may be used. New for 2027, include an HDMI splitter at the station so officials can livestream your camera view.\nELEC-017R Seal all connections: Electrical connections that touch water must be truly sealed. Tape alone is not enough.\nELEC-018R No disposable motors: Exposed motors are not allowed, and brushless motors must be waterproof with documents to show it.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-016R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 78,
+        "section": "3.3.6 Exposed Connections and Disposable Motors",
+        "rule": "ELEC-017R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 78,
+        "section": "3.3.6 Exposed Connections and Disposable Motors",
+        "rule": "ELEC-018R"
+       }
+      ],
+      "bullets": [
+       "ELEC-016R: Fiber and HDMI splitter",
+       "ELEC-017R: Seal all connections",
+       "ELEC-018R: No disposable motors"
+      ]
+     },
+     {
+      "id": "subsystems-d31",
+      "kind": "bullets",
+      "title": "Every rule (5 of 5)",
+      "notes": "ELEC-024R Strain relief at the ROV and topside: Use real strain relief and abrasion protection where the tether enters the ROV and the control system. You must be able to lift the ROV by the tether safely.\nELEC-025R Connector ratings: Connectors must be rated for DC if used on DC and at or above the voltage and current they carry.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 83,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-024R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-025R"
+       }
+      ],
+      "bullets": [
+       "ELEC-024R: Strain relief at the ROV and topside",
+       "ELEC-025R: Connector ratings"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "subsystems-6",
+    "kind": "bullets",
+    "title": "Imaging",
+    "notes": "A camera that floats free of the frame is not allowed. Glass faced monitors are not allowed on the deck. The docking camera counts as an independent sensor, so it needs surface power and its own SID. The mid-water program and the grid comparison also depend on video.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 84,
+      "section": "3.8.2 Cameras",
+      "rule": "CCC-004R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 85,
+      "section": "3.8.3 Displays",
+      "rule": "CCC-005R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 77,
+      "section": "3.3.5 Tether Voltages",
+      "rule": "ELEC-016R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 67,
+      "section": "3.1.1 Multiple Vehicles",
+      "rule": "OPER-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 42,
+      "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+      "find": "inside a pipe 4-inches"
+     }
+    ],
+    "sub": "Project 4",
+    "bullets": [
+     "Cameras are required. Looking at the pool costs points",
+     "USB cameras: powered extender, never straight into a laptop",
+     "At most 3 live screens, plus 3 for data",
+     "HDMI splitter for the livestream",
+     "Cameras hard mounted to the frame",
+     "Own docking camera: opaque pipe 4 in or less"
+    ],
+    "down": [
+     {
+      "id": "subsystems-d32",
+      "kind": "bullets",
+      "title": "Every rule (1 of 3)",
+      "notes": "OPER-001 One ROV, no free-floating cameras: Build one ROV. Cameras must be hard mounted to its frame. Wires do not count as the mounting.\nOPER-003 Pool lighting: The pool is not covered or darkened, but a task may still need low light operation.\nELEC-015R Analog video: NTSC or PAL video signals are allowed.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.1 Multiple Vehicles",
+        "rule": "OPER-001"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-003"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-015R"
+       }
+      ],
+      "bullets": [
+       "OPER-001: One ROV, no free-floating cameras",
+       "OPER-003: Pool lighting",
+       "ELEC-015R: Analog video"
+      ]
+     },
+     {
+      "id": "subsystems-d33",
+      "kind": "bullets",
+      "title": "Every rule (2 of 3)",
+      "notes": "ELEC-016R Fiber and HDMI splitter: Any fiber optic cable may be used. New for 2027, include an HDMI splitter at the station so officials can livestream your camera view.\nCCC-004R Cameras required: Pilots must use cameras and lose points for looking at the pool. Every camera is powered from the MATE supply, and USB cameras need a powered extender, never straight into a laptop.\nCCC-005R Screen limits: Up to three live video screens and three more for status or sensor data. A phone photo of a screen does not count as an extra display.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-016R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.2 Cameras",
+        "rule": "CCC-004R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 85,
+        "section": "3.8.3 Displays",
+        "rule": "CCC-005R"
+       }
+      ],
+      "bullets": [
+       "ELEC-016R: Fiber and HDMI splitter",
+       "CCC-004R: Cameras required",
+       "CCC-005R: Screen limits"
+      ]
+     },
+     {
+      "id": "subsystems-d34",
+      "kind": "bullets",
+      "title": "Every rule (3 of 3)",
+      "notes": "CCC-006R Display power: Screens may run from the MATE AC outlet.\nCCC-008R Stable monitors: Everything at the station must be secured. Large loose monitors and glass faced devices are not allowed.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 85,
+        "section": "3.8.3 Displays",
+        "rule": "CCC-006R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 85,
+        "section": "3.8.3 Displays",
+        "rule": "CCC-008R"
+       }
+      ],
+      "bullets": [
+       "CCC-006R: Display power",
+       "CCC-008R: Stable monitors"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "subsystems-7",
+    "kind": "bullets",
+    "title": "ROV sensors",
+    "notes": "Turbidity can be measured in place or on the surface from a returned sample. Convert to NTU if your sensor uses another unit. Leveling is worth 15 points and must be done on the bottom of the pool.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 28,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "40.01 to 500.00"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 33,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "2o circle"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 32,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "bottom of the pool"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 74,
+      "section": "3.3.2 Independent Sensors",
+      "rule": "ELEC-IS-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.2 Independent Sensors",
+      "rule": "ELEC-IS-004"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.1.4 Maintenance and Calibration Requirement",
+      "rule": "OPER-008"
+     }
+    ],
+    "sub": "Project 5",
+    "bullets": [
+     "Turbidity: report NTU and the level",
+     "ZERO under 5, LOW to 40, MEDIUM to 500, HIGH over 500",
+     "Level the sensor: bubble inside 2 degrees, on the bottom",
+     "Independent sensor: surface power, 12 V, 3 A, 3 A fuse, own SID",
+     "Students calibrate. MATE has a sample on deck"
+    ],
+    "down": [
+     {
+      "id": "subsystems-d35",
+      "kind": "bullets",
+      "title": "Every rule (1 of 3)",
+      "notes": "OPER-008 Calibration: Measurement devices are calibrated by company members using the maker's procedure. Mentors may not do it.\nELEC-006R No sonar boosters: Sonar or other gear that makes more than 12 V internally is not allowed.\nELEC-IS-001 Independent sensor power: Independent sensors are powered from the surface only, at most 12 V and 3 A.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.1.4 Maintenance and Calibration Requirement",
+        "rule": "OPER-008"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-006R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-001"
+       }
+      ],
+      "bullets": [
+       "OPER-008: Calibration",
+       "ELEC-006R: No sonar boosters",
+       "ELEC-IS-001: Independent sensor power"
+      ]
+     },
+     {
+      "id": "subsystems-d36",
+      "kind": "bullets",
+      "title": "Every rule (2 of 3)",
+      "notes": "ELEC-IS-002 Independent sensor power sources: Power them by USB, a surface battery pack up to 12 V, or the MATE 12 V supply at every station.\nELEC-IS-003 Sensor only: Only the sensor may be on it, with no thrusters or cameras, except the 2027 docking station camera.\nELEC-IS-004 Independent sensor fuse: A 3 A or smaller fuse on the positive side, unless USB alone powers it.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-003"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 75,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-004"
+       }
+      ],
+      "bullets": [
+       "ELEC-IS-002: Independent sensor power sources",
+       "ELEC-IS-003: Sensor only",
+       "ELEC-IS-004: Independent sensor fuse"
+      ]
+     },
+     {
+      "id": "subsystems-d37",
+      "kind": "bullets",
+      "title": "Every rule (3 of 3)",
+      "notes": "ELEC-IS-005 Independent sensor SID: A powered independent sensor needs a SID.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 75,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-005"
+       }
+      ],
+      "bullets": [
+       "ELEC-IS-005: Independent sensor SID"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "subsystems-8",
+    "kind": "section",
+    "title": "The float",
+    "notes": "Two subsystems, both feeding one document: the two page float design document (DOC-004) and its SID.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Total points = 70"
+     }
+    ],
+    "sub": "Hull, engine, electrical, sensors and data"
+   },
+   {
+    "id": "subsystems-9",
+    "kind": "bullets",
+    "title": "Float: hull, engine and electrical",
+    "notes": "The fuse is 5 A at most and within 5 cm of the battery positive. Pop-off caps cannot be clamped, and a rubber stopper is only a backup. A valve's specs go to MATE by May 1, 2027 or 2 weeks before your regional. Thrusters are allowed but cameras are not.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 49,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "2.33 meters"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 50,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "within 2.0"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "less than 18 cm"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-003"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 73,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-006"
+     }
+    ],
+    "sub": "Projects 6",
+    "bullets": [
+     "Under 60 cm tall, under 18 cm wide",
+     "12 V and 5 A at most, through one fuse",
+     "NiMH or AGM batteries only",
+     "Pressure relief: pop-off cap or a 15 PSI valve",
+     "Buoyancy engine: 10 points a profile, other 5",
+     "No tether, rope or airline"
+    ],
+    "down": [
+     {
+      "id": "subsystems-d38",
+      "kind": "bullets",
+      "title": "Every rule (1 of 3)",
+      "notes": "DOC-004 Float design document: A 2 page write up of the float (plus a 1 page SID) with photos of the float, battery and fuse, FLA readings in waiting and buoyancy modes, the engine, communications, pressure relief, and sensors. New for 2027 it adds the buoyancy-mode meter photo, pressure relief and sensor descriptions.\nELEC-NRD-001 Float power limits: The float uses onboard batteries only, at most 12 V and 5 A, all through one fuse.\nELEC-NRD-002 Float thrusters and cameras: Thrusters are allowed. No cameras may be used to send images or video of sensor data.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 62,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-004"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 71,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-001"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 71,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-002"
+       }
+      ],
+      "bullets": [
+       "DOC-004: Float design document",
+       "ELEC-NRD-001: Float power limits",
+       "ELEC-NRD-002: Float thrusters and cameras"
+      ]
+     },
+     {
+      "id": "subsystems-d39",
+      "kind": "bullets",
+      "title": "Every rule (2 of 3)",
+      "notes": "ELEC-NRD-003 Float battery types: Only NiMH and AGM batteries, with a maximum fuse for each type. No alkaline, LiPo or outdoor 12 V rechargeables, and batteries must be held in place.\nELEC-NRD-004 Float fusing: One fuse of 5 A or less within 5 cm of the battery positive that shuts down all power, visible for inspection. Limits on batteries in series and parallel apply.\nELEC-NRD-005 Float FLA: Measure FLA in waiting mode and in buoyancy change mode. Choose the standard fuse closest to the FLA.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 71,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-003"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 72,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-004"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 73,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-005"
+       }
+      ],
+      "bullets": [
+       "ELEC-NRD-003: Float battery types",
+       "ELEC-NRD-004: Float fusing",
+       "ELEC-NRD-005: Float FLA"
+      ]
+     },
+     {
+      "id": "subsystems-d40",
+      "kind": "bullets",
+      "title": "Every rule (3 of 3)",
+      "notes": "ELEC-NRD-006 Float pressure relief: The battery housing must open if inside pressure exceeds outside pressure, by a pop-off cap (seal at least 2.5 cm) or a new for 2027 approved relief valve at 15 PSI or less. Rubber stoppers are only a backup.\nELEC-NRD-007 Float SID: Any powered non-ROV device needs a SID.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 73,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-006"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-007"
+       }
+      ],
+      "bullets": [
+       "ELEC-NRD-006: Float pressure relief",
+       "ELEC-NRD-007: Float SID"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "subsystems-10",
+    "kind": "bullets",
+    "title": "Float: sensors and data",
+    "notes": "Each packet has the company number, time, pressure or depth, temperature and light. The top of the float is what must hold depth, so report any sensor offset. If the first send fails the float can keep doing profiles until it transmits, and you show the judge the data that earns the extra points.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 49,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "2.33 meters"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 50,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "within 2.0"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "less than 18 cm"
+     }
+    ],
+    "sub": "Project 7",
+    "bullets": [
+     "Hold 2.0 m (within 33 cm) for 30 seconds",
+     "Readings every 0.5 m, from 4.0 m to the surface",
+     "Temperature within 2.0 C. Any light sensor, with units",
+     "At least 10 packets. Seven in a row at depth",
+     "Graph temperature and light against depth in the 15 minutes"
+    ]
+   },
+   {
+    "id": "subsystems-11",
+    "kind": "bullets",
+    "title": "Find your rules",
+    "notes": "The ROV, float and team pages group the same rules, Q&As, tasks and tables by subsystem. Each pair project page lists the rules that bind it.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R",
+      "find": "14.8 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001",
+      "find": "12 VDC maximum"
+     }
+    ],
+    "bullets": [
+     {
+      "text": "Browse by subsystem",
+      "to": "/rov"
+     },
+     {
+      "text": "The float",
+      "to": "/float"
+     },
+     {
+      "text": "Pair projects",
+      "to": "/projects"
+     },
+     {
+      "text": "Every rule",
+      "to": "/rules"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "changes",
+  "title": "What changed, 2026 to 2027",
+  "description": "The big shifts and the rule changes, with the old and new numbers.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "slides": [
+   {
+    "id": "changes-1",
+    "kind": "title",
+    "title": "What changed, 2026 to 2027",
+    "notes": "This deck compares the 2026 and 2027 RANGER manuals directly. MATE sometimes labels carried-over text 'Note for 2027', so the labels alone are not a reliable guide. The down arrow opens the detail for each change.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 7,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 745"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     }
+    ],
+    "sub": "Venue, scoring, limits, wiring, float and documents"
+   },
+   {
+    "id": "changes-2",
+    "kind": "oldnew",
+    "title": "The big shift",
+    "notes": "2026 was held in Newfoundland across an ice tank, a wave tank and a flume tank, with one attempt per task. 2027 is one pool venue with two attempts. The total goes from 745 to 805 points.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 6,
+      "section": "Part 1: Product Demonstration, Overview",
+      "find": "ice tank"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 5,
+      "section": "Part 1: Product Demonstration, Overview",
+      "find": "same venue"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 5,
+      "section": "Part 1: Product Demonstration, Overview",
+      "find": "four distinct tasks"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 7,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 745"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     }
+    ],
+    "sub": "2026 then 2027",
+    "rows": [
+     [
+      "Venue",
+      "Three venues: ice, wave, flume tanks",
+      "One pool; float in the diving well"
+     ],
+     [
+      "Attempts",
+      "One per task",
+      "Two, best counts"
+     ],
+     [
+      "Tasks",
+      "Four plus a sonar bonus",
+      "Three"
+     ],
+     [
+      "Total points",
+      "745",
+      "805"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d41",
+      "kind": "oldnew",
+      "title": "Venue",
+      "notes": "The 2026 World Championship used three venues in Newfoundland (an ice tank, a wave tank and a flume tank), and the tasks were split among them. In 2027 all tasks are at one venue, a pool, and the float runs separately in the diving well.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 6,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "ice tank"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 5,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "same venue"
+       }
+      ],
+      "rows": [
+       [
+        "Venue",
+        "Three venues: ice, wave, flume tanks",
+        "One pool; float in the diving well"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d42",
+      "kind": "oldnew",
+      "title": "Attempts",
+      "notes": "2026 gave one attempt at each product demonstration task. 2027 gives two attempts at the whole demonstration, and the higher score counts.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 6,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "only ONE attempt"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 5,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "two attempts at the"
+       }
+      ],
+      "rows": [
+       [
+        "Attempts",
+        "One per task",
+        "Two, best counts"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d43",
+      "kind": "oldnew",
+      "title": "Tasks",
+      "notes": "2026 had four tasks plus a collaborative sonar bonus mission. 2027 has three tasks and no bonus mission.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 5,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "four distinct tasks"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 5,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "three distinct tasks"
+       }
+      ],
+      "rows": [
+       [
+        "Tasks",
+        "Four plus a sonar bonus",
+        "Three"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d44",
+      "kind": "oldnew",
+      "title": "Total points",
+      "notes": "The total grows from 745 to 805. The 60 point increase is the new size and weight score (60 instead of 10) plus a larger marketing display score (60 instead of 50).",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 7,
+        "section": "Scoring Overview",
+        "find": "TOTAL POINTS = 745"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "TOTAL POINTS = 805"
+       }
+      ],
+      "rows": [
+       [
+        "Total points",
+        "745",
+        "805"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-3",
+    "kind": "oldnew",
+    "title": "Scoring",
+    "notes": "Size is new. The best size and weight tiers are under 100 cm and under 6 kg. The marketing display is 60 on the overview but the display section still says 50 per judge, so check the rubric.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 24,
+      "section": "Weight Restrictions",
+      "find": "< 15 kg +10 points"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "< 6 kg +30 points"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 7,
+      "section": "Scoring Overview",
+      "find": "Marketing displays"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "60 points (max)"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Total points = 125"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 23,
+      "section": "Weight Restrictions",
+      "find": "during their onsite safety inspection"
+     }
+    ],
+    "sub": "Size now counts",
+    "rows": [
+     [
+      "Size and weight",
+      "Weight only: 10 points",
+      "Size 30 plus weight 30"
+     ],
+     [
+      "Marketing display",
+      "50",
+      "60"
+     ],
+     [
+      "Task totals",
+      "85, 135, 60, 70",
+      "125, 155, 70"
+     ],
+     [
+      "Measured",
+      "During the safety inspection",
+      "Before each run"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d45",
+      "kind": "oldnew",
+      "title": "Size and weight",
+      "notes": "2026 scored weight only, for 10 points, with tiers at 15 and 20 kg and a 25 kg limit. 2027 scores size and weight for 30 points each, with the best tier at under 6 kg and under 100 cm total, a 22 kg limit and a 90 cm single dimension limit.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 24,
+        "section": "Weight Restrictions",
+        "find": "< 15 kg +10 points"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 24,
+        "section": "Size and Weight Restrictions",
+        "find": "< 6 kg +30 points"
+       }
+      ],
+      "rows": [
+       [
+        "Size and weight",
+        "Weight only: 10 points",
+        "Size 30 plus weight 30"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d46",
+      "kind": "oldnew",
+      "title": "Marketing display",
+      "notes": "The marketing display is worth 60 points on the 2027 scoring overview, up from 50. The display section of the manual still says 50 per judge, which looks like carried over text.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 7,
+        "section": "Scoring Overview",
+        "find": "Marketing displays"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "60 points (max)"
+       }
+      ],
+      "rows": [
+       [
+        "Marketing display",
+        "50",
+        "60"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d47",
+      "kind": "oldnew",
+      "title": "Task totals",
+      "notes": "2026 task totals were 85, 135, 60 and 70. 2027 totals are 125, 155 and 70. Both years total 350 points for the product demonstration.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 7,
+        "section": "Scoring Overview",
+        "find": "TOTAL POINTS = 745"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 25,
+        "section": "TASK 1: Zone Defense: Protecting the Pacific",
+        "find": "Total points = 125"
+       }
+      ],
+      "rows": [
+       [
+        "Task totals",
+        "85, 135, 60, 70",
+        "125, 155, 70"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d48",
+      "kind": "oldnew",
+      "title": "Measured",
+      "notes": "In 2026 weight was measured during the onsite safety inspection. In 2027 size and weight are measured in the on-deck circle before each product demonstration, 20 to 30 minutes early, and the result goes on that run's score sheet.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 23,
+        "section": "Weight Restrictions",
+        "find": "during their onsite safety inspection"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 22,
+        "section": "Size and Weight Restrictions",
+        "find": "on-deck circle prior to each"
+       }
+      ],
+      "rows": [
+       [
+        "Measured",
+        "During the safety inspection",
+        "Before each run"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-4",
+    "kind": "oldnew",
+    "title": "Limits",
+    "notes": "Add the new tether distances yourself: 3 m station to edge, 3.1 m depth and 8 m to the farthest prop make 14.1 m before slack. The 90 cm side limit is new, and smaller ROVs now score extra.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 69,
+      "section": "3.2.2 Size and Weight",
+      "rule": "MECH-002",
+      "find": "maximum weight, in air, of 25 kg"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.2 Size and Weight",
+      "rule": "MECH-002",
+      "find": "maximum weight, in air, of 22 kg"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 69,
+      "section": "3.2.1 Materials",
+      "rule": "MECH-001",
+      "find": "depths of 5 meters"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.1 Materials",
+      "rule": "MECH-001",
+      "find": "depths of 6 meters"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 69,
+      "section": "3.2.3 Tether Length",
+      "rule": "MECH-003R",
+      "find": "maximum pool depth of 4 meters"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.3 Tether Length",
+      "rule": "MECH-003R",
+      "find": "maximum pool depth of 3.1 meters"
+     }
+    ],
+    "sub": "Smaller and shallower",
+    "rows": [
+     [
+      "Weight limit",
+      "25 kg",
+      "22 kg, and 90 cm on any side"
+     ],
+     [
+      "Housing depth",
+      "5 m",
+      "6 m"
+     ],
+     [
+      "Pool depth for the tether",
+      "4 m",
+      "3.1 m"
+     ],
+     [
+      "Water level",
+      "Up to 30 cm below the deck",
+      "Level with the deck"
+     ],
+     [
+      "Float height",
+      "Under 1 m",
+      "Under 60 cm"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d49",
+      "kind": "oldnew",
+      "title": "Weight and size limit",
+      "notes": "The weight limit drops from 25 kg to 22 kg, and a new 90 cm limit applies to any one dimension. Smaller as well as lighter ROVs now score extra. The 2026 advice not to rely on carts is gone.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 69,
+        "section": "3.2.2 Size and Weight",
+        "rule": "MECH-002",
+        "find": "maximum weight, in air, of 25 kg"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.2 Size and Weight",
+        "rule": "MECH-002",
+        "find": "maximum weight, in air, of 22 kg"
+       }
+      ],
+      "rows": [
+       [
+        "Weight and size limit",
+        "25 kg maximum, no size limit rule",
+        "22 kg maximum and 90 cm in any one dimension"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d50",
+      "kind": "oldnew",
+      "title": "Housing depth",
+      "notes": "Housings must work to 6 m, one meter deeper than before. The note about deeper regional venues is gone.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 69,
+        "section": "3.2.1 Materials",
+        "rule": "MECH-001",
+        "find": "depths of 5 meters"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.1 Materials",
+        "rule": "MECH-001",
+        "find": "depths of 6 meters"
+       }
+      ],
+      "rows": [
+       [
+        "Housing depth",
+        "5 m housing depth",
+        "6 m housing depth"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d51",
+      "kind": "oldnew",
+      "title": "Tether math",
+      "notes": "The tether math changes: the maximum pool depth is 3.1 m instead of 4 m, props are within 8 m of the pool side, and the station is within 3 m. The three distances to add are now spelled out.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 69,
+        "section": "3.2.3 Tether Length",
+        "rule": "MECH-003R",
+        "find": "maximum pool depth of 4 meters"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.3 Tether Length",
+        "rule": "MECH-003R",
+        "find": "maximum pool depth of 3.1 meters"
+       }
+      ],
+      "rows": [
+       [
+        "Tether math",
+        "Pool depth 4 m (13.2 ft)",
+        "Pool depth 3.1 m (10 ft), station within 3 m, props within 8 m"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d52",
+      "kind": "oldnew",
+      "title": "Water level",
+      "notes": "The water is level with the deck, so there is no lifting over a 30 cm rail or launching from a raised platform.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 68,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-006",
+        "find": "30 cm below"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-006",
+        "find": "level of the pool deck"
+       }
+      ],
+      "rows": [
+       [
+        "Water level",
+        "Water up to 30 cm below the deck; lift over a 30 cm rail",
+        "Water level with the deck"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d53",
+      "kind": "oldnew",
+      "title": "Water conditions",
+      "notes": "The ice tank and its EGADS water mix are gone. The water is simply fresh and chlorinated, from -2 to 30 degrees C, and conductive.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 68,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-002",
+        "find": "ice tank"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.2 Environmental",
+        "rule": "OPER-002",
+        "find": "fresh, chlorinated water"
+       }
+      ],
+      "rows": [
+       [
+        "Water conditions",
+        "World Championship in an ice tank with an EGADS water mix at 0 to 0.5 degrees C",
+        "Fresh chlorinated pool water from -2 to 30 degrees C"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d54",
+      "kind": "oldnew",
+      "title": "Float height",
+      "notes": "The float height limit drops from under 1 m to under 60 cm. The 18 cm width limit and the no tether rule are unchanged.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 52,
+        "section": "TASK 4: MATE Floats Under the Ice",
+        "find": "less than 1 meter in overall height"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 53,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "less than 60 cm in overall height"
+       }
+      ],
+      "rows": [
+       [
+        "Float height",
+        "Under 1 m tall, under 18 cm wide",
+        "Under 60 cm tall, under 18 cm wide"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-5",
+    "kind": "oldnew",
+    "title": "New rules for the ROV",
+    "notes": "MECH-009 and MECH-010 are new rule IDs, so they are new in 2027 even though strain relief itself was already expected in 2026.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 69,
+      "section": "3.2.4 Vehicle Deployment and Recovery",
+      "rule": "MECH-004",
+      "find": "may be used to launch and recover"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.4 Vehicle Deployment and Recovery",
+      "rule": "MECH-004",
+      "find": "may NOT be used to launch"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-009"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-010"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 78,
+      "section": "3.3.5 Tether Voltages",
+      "rule": "ELEC-016R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 77,
+      "section": "3.3.5 Tether Voltages",
+      "rule": "ELEC-016R"
+     }
+    ],
+    "sub": "Launch, control box, video",
+    "rows": [
+     [
+      "Launch and recovery",
+      "Lifts and levers allowed",
+      "By hand only"
+     ],
+     [
+      "Control box wires",
+      "No rule",
+      "Strain and abrasion relief"
+     ],
+     [
+      "Control box lid",
+      "No rule",
+      "A solid support keeps it open"
+     ],
+     [
+      "Livestream",
+      "No splitter",
+      "HDMI splitter at the station"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d55",
+      "kind": "oldnew",
+      "title": "Launch and recovery",
+      "notes": "Hand powered lifts and levers are now banned for launch and recovery. The ROV, float and independent sensors must all go in and out of the pool by hand.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 69,
+        "section": "3.2.4 Vehicle Deployment and Recovery",
+        "rule": "MECH-004",
+        "find": "may be used to launch and recover"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 69,
+        "section": "3.2.4 Vehicle Deployment and Recovery",
+        "rule": "MECH-004",
+        "find": "may NOT be used to launch"
+       }
+      ],
+      "rows": [
+       [
+        "Launch and recovery",
+        "Hand-powered lifts and levers allowed (with LARS rules)",
+        "Hand-powered lifts and levers not allowed"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d56",
+      "kind": "oldnew",
+      "title": "Control box rules",
+      "notes": "New rule: wires through the topside control box need both strain relief and abrasion relief. New rule: if wires cross an open control box lid or drawer, a solid mechanism such as a spring must keep it from closing.",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.2.7 Wire Connections to the Control Box",
+        "rule": "MECH-009"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.2.7 Wire Connections to the Control Box",
+        "rule": "MECH-010"
+       }
+      ],
+      "rows": [
+       [
+        "MECH-009",
+        "No rule",
+        "Strain relief and abrasion relief on wires through the box"
+       ],
+       [
+        "MECH-010",
+        "No rule",
+        "A solid mechanism keeps the lid open if wires cross it"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d57",
+      "kind": "oldnew",
+      "title": "HDMI splitter",
+      "notes": "Companies at the World Championship should add an HDMI splitter at the station so officials can livestream the ROV camera view. MATE supplies an HDMI connection box and a 2 m cable.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 78,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-016R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-016R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 78,
+        "section": "3.3.5 Tether Voltages",
+        "find": "HDMI splitter"
+       }
+      ],
+      "rows": [
+       [
+        "HDMI splitter",
+        "No livestream splitter",
+        "HDMI splitter at the control station"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-6",
+    "kind": "oldnew",
+    "title": "Power and sensors",
+    "notes": "The FLA fuse method itself is the same as 2026. What changed is the meter photo and the penalty for a SID without the FLA. A power supply trip is now treated as a fault in your ROV.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 78,
+      "section": "3.3.4 Power Connections",
+      "rule": "ELEC-011R",
+      "find": "up to 3 meters from your control system"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 77,
+      "section": "3.3.4 Power Connections",
+      "rule": "ELEC-011R",
+      "find": "up to 2 meters away"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "find": "will not pass the safety inspection"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "find": "assumed that there is an electrical fault"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 75,
+      "section": "3.3.2 Independent Sensors",
+      "rule": "ELEC-IS-002",
+      "find": "MATE 12-volt power supply"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 74,
+      "section": "3.3.2 Independent Sensors",
+      "rule": "ELEC-IS-002",
+      "find": "available at all RANGER stations"
+     }
+    ],
+    "sub": "Wiring-side changes",
+    "rows": [
+     [
+      "Power supply distance",
+      "Up to 3 m away",
+      "Up to 2 m away"
+     ],
+     [
+      "SID without FLA",
+      "Fails inspection",
+      "Loses points; add a meter photo"
+     ],
+     [
+      "Independent sensor power",
+      "MATE 12 V allowed",
+      "MATE 12 V at every station"
+     ],
+     [
+      "Docking station",
+      "Sensor only",
+      "A camera is allowed"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d58",
+      "kind": "oldnew",
+      "title": "Power supply distance",
+      "notes": "The advice changes from a power lead for a supply up to 3 m away to a lead of at least 2 m with the Anderson connector on its end, for a supply up to 2 m away.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 78,
+        "section": "3.3.4 Power Connections",
+        "rule": "ELEC-011R",
+        "find": "up to 3 meters from your control system"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.4 Power Connections",
+        "rule": "ELEC-011R",
+        "find": "up to 2 meters away"
+       }
+      ],
+      "rows": [
+       [
+        "Power supply distance",
+        "Supply up to 3 m from the control system",
+        "Supply up to 2 m from the control system; use a 2 m lead"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d59",
+      "kind": "oldnew",
+      "title": "FLA and the SID",
+      "notes": "The FLA method is the same as 2026, but 2027 adds a photo of the meter reading and softens the penalty: a SID without FLA loses points instead of failing inspection. The MATE supply now has circuit protection, and a trip is treated as a fault in your ROV. The rule against multiplying by 150 percent is no longer mentioned.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 76,
+        "section": "3.3.3 Current",
+        "find": "will not pass the safety inspection"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 76,
+        "section": "3.3.3 Current",
+        "find": "assumed that there is an electrical fault"
+       }
+      ],
+      "rows": [
+       [
+        "FLA and the SID",
+        "SIDs without FLA do not pass; supply has an internal 30 A fuse",
+        "SIDs without FLA lose points; photo of the meter reading; a supply trip is treated as an ROV fault"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d60",
+      "kind": "oldnew",
+      "title": "Independent sensor power",
+      "notes": "MATE now provides a 12 V supply with Anderson Powerpoles at every RANGER station for independent sensors.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 75,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-002",
+        "find": "MATE 12-volt power supply"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-002",
+        "find": "available at all RANGER stations"
+       }
+      ],
+      "rows": [
+       [
+        "Independent sensor power",
+        "MATE 12 V supply allowed",
+        "MATE 12 V supply available at all RANGER stations"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d61",
+      "kind": "oldnew",
+      "title": "Docking station camera",
+      "notes": "The docking station is an exception to the no camera rule, so a company-built docking bay can contain a camera.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 75,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-003"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.2 Independent Sensors",
+        "rule": "ELEC-IS-003",
+        "find": "exception to the no camera rule"
+       }
+      ],
+      "rows": [
+       [
+        "Docking station camera",
+        "Independent sensors may contain only the sensor",
+        "Docking station may include a camera"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-7",
+    "kind": "oldnew",
+    "title": "The float",
+    "notes": "Float batteries were already NiMH or AGM only in 2026. The series limit now names NiMH, relief valves are allowed, and a rubber stopper is only a backup. The float document gains three required items.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 21,
+      "section": "RFP",
+      "find": "2.5 meters and 40 cm"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "2.0 meters for 30"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 72,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-004"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 73,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "find": "1.5V alkaline"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 72,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-004",
+      "find": "eight 1.2 V NiMH"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 74,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-006"
+     }
+    ],
+    "sub": "Rules and the mission",
+    "rows": [
+     [
+      "Mission",
+      "Under ice, hold 2.5 m, data after recovery",
+      "Hold 2.0 m for 30 s, readings every 0.5 m, data at the surface"
+     ],
+     [
+      "Series limit",
+      "Eight alkaline cells",
+      "Eight 1.2 V NiMH cells"
+     ],
+     [
+      "Pressure relief",
+      "Stopper hole; valves not accepted",
+      "Pop-off cap or 15 PSI valve; stopper is a backup"
+     ],
+     [
+      "Float document",
+      "No sensor or relief descriptions",
+      "Meter photo, relief method, sensors"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d62",
+      "kind": "oldnew",
+      "title": "Mission",
+      "notes": "The 2026 float went under ice, held 2.5 m (plus or minus 40 cm), sent data after recovery and graphed depth over time. The 2027 float holds 2.0 m (plus or minus 33 cm) for 30 seconds, dives to 4.0 m, takes temperature and light readings every 0.5 m on the way up, sends data from the surface, and graphs temperature and light against depth.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 21,
+        "section": "RFP",
+        "find": "2.5 meters and 40 cm"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 46,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "2.0 meters for 30"
+       }
+      ],
+      "rows": [
+       [
+        "Mission",
+        "Under ice, hold 2.5 m, data after recovery",
+        "Hold 2.0 m for 30 s, readings every 0.5 m, data at the surface"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d63",
+      "kind": "oldnew",
+      "title": "Series limit",
+      "notes": "The series limit changes from eight alkaline cells to eight 1.2 V NiMH cells, with the reason given: alkaline and NiMH cells look alike. The multi-pack negative terminal fusing rule is kept.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 72,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-004"
+       },
+       {
+        "doc": "m2026",
+        "printed_page": 73,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "find": "1.5V alkaline"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 72,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-004",
+        "find": "eight 1.2 V NiMH"
+       }
+      ],
+      "rows": [
+       [
+        "Series limit",
+        "Eight alkaline cells",
+        "Eight 1.2 V NiMH cells"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d64",
+      "kind": "oldnew",
+      "title": "Pressure relief",
+      "notes": "Pressure relief valves are now allowed (15 PSI or less, specs sent by May 1, 2027 or 2 weeks before a regional). A hole closed with a rubber stopper is no longer a primary method and only counts as a backup. In 2026, valves were not accepted.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 74,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-006"
+       },
+       {
+        "doc": "m2026",
+        "printed_page": 75,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "find": "cannot be tested at the competition"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 73,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-006"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 74,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "find": "maximum of 15 PSI"
+       }
+      ],
+      "rows": [
+       [
+        "Pressure relief",
+        "Stopper hole; valves not accepted",
+        "Pop-off cap or 15 PSI valve; stopper is a backup"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d65",
+      "kind": "oldnew",
+      "title": "Float document",
+      "notes": "The float document gains a photo of the meter reading in buoyancy mode, a description of the pressure relief method, and descriptions of the temperature and light sensors with units. The 2026 table of current measurements is replaced by the two-mode FLA determination.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 62,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-004"
+       },
+       {
+        "doc": "m2026",
+        "printed_page": 63,
+        "section": "2.2.1 Safety documentation requirements",
+        "find": "A table of the measurements"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 62,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-004",
+        "find": "temperature sensor and light sensor"
+       }
+      ],
+      "rows": [
+       [
+        "Float document",
+        "No sensor or relief descriptions",
+        "Meter photo, relief method, sensors"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-8",
+    "kind": "oldnew",
+    "title": "Lasers and fluid power",
+    "notes": "All ten laser rules are gone. If you use air at the World Championship, plan an air hose of at least 2 m and use MATE's supply.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 86,
+      "section": "3.10 Laser Safety Rules",
+      "find": "LASR-003"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 86,
+      "section": "3.10 Laser Safety Rules",
+      "find": "Lasers are not permitted"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 80,
+      "section": "3.6.2 Pneumatic Power",
+      "rule": "FLUID-008"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 80,
+      "section": "3.6.2 Pneumatic Power",
+      "rule": "FLUID-008",
+      "find": "providing its own air compressor"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 81,
+      "section": "3.6.3 Pressurized Cylinders",
+      "rule": "FLUID-010",
+      "find": "not pressurize their electronics housing"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 81,
+      "section": "3.6.3 Pressurized Cylinders",
+      "rule": "FLUID-010",
+      "find": "any enclosure on the ROV"
+     }
+    ],
+    "rows": [
+     [
+      "Lasers",
+      "Allowed with ten rules",
+      "Not permitted"
+     ],
+     [
+      "Compressors",
+      "Part of inspection",
+      "Regionals only; MATE air at Worlds"
+     ],
+     [
+      "Pressurized enclosures",
+      "Electronics housing",
+      "Any enclosure"
+     ],
+     [
+      "Custom accumulator",
+      "Specified pressures",
+      "2.5 times working pressure"
+     ],
+     [
+      "Pre-pressurized cylinder",
+      "Allowed",
+      "Not listed"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d66",
+      "kind": "oldnew",
+      "title": "Lasers",
+      "notes": "The 2026 manual allowed lasers under ten LASR rules (specs, on/off switch on the surface, MATE power only, a beam stop and so on). In 2027 lasers are not permitted at all.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 86,
+        "section": "3.10 Laser Safety Rules",
+        "find": "LASR-003"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 86,
+        "section": "3.10 Laser Safety Rules",
+        "find": "Lasers are not permitted"
+       }
+      ],
+      "rows": [
+       [
+        "Lasers",
+        "Lasers allowed with LASR-001 to LASR-010",
+        "Lasers not permitted"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d67",
+      "kind": "oldnew",
+      "title": "Compressors",
+      "notes": "Company compressors are for regionals only. At the World Championship MATE supplies compressed air at each station and companies may not use their own, so bring an air hose of at least 2 m.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 80,
+        "section": "3.6.2 Pneumatic Power",
+        "rule": "FLUID-008"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 80,
+        "section": "3.6.2 Pneumatic Power",
+        "rule": "FLUID-008",
+        "find": "providing its own air compressor"
+       }
+      ],
+      "rows": [
+       [
+        "Compressors",
+        "Compressor part of inspection at all events",
+        "Own compressors at regionals only; MATE air at the World Championship"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d68",
+      "kind": "oldnew",
+      "title": "Pressurized enclosures",
+      "notes": "The rule widens from electronics housings to every enclosure on the ROV, which must stay at ambient pressure unless it is an approved accumulator.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 81,
+        "section": "3.6.3 Pressurized Cylinders",
+        "rule": "FLUID-010",
+        "find": "not pressurize their electronics housing"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 81,
+        "section": "3.6.3 Pressurized Cylinders",
+        "rule": "FLUID-010",
+        "find": "any enclosure on the ROV"
+       }
+      ],
+      "rows": [
+       [
+        "Pressurized enclosures",
+        "Do not pressurize the electronics housing",
+        "Do not pressurize any enclosure beyond ambient (except an approved accumulator)"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d69",
+      "kind": "oldnew",
+      "title": "Accumulators",
+      "notes": "A custom accumulator must now survive 2.5 times the maximum operating pressure without rupture. 2026 said only the specified pressures.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 81,
+        "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+        "rule": "FLUID-012",
+        "find": "withstanding the specified pressures"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 82,
+        "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+        "rule": "FLUID-012",
+        "find": "2.5 times the maximum operating"
+       }
+      ],
+      "rows": [
+       [
+        "Accumulators",
+        "Withstand the specified pressures",
+        "Withstand 2.5 times maximum operating pressure"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d70",
+      "kind": "oldnew",
+      "title": "Pumps and cylinders",
+      "notes": "Supplying a fluid system from a pre-pressurized cylinder is no longer listed. Only electric or manual pumps remain.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 84,
+        "section": "3.8.1 Power Provided",
+        "rule": "CCC-003",
+        "find": "pre-pressurized cylinder"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.1 Power Provided",
+        "rule": "CCC-003"
+       }
+      ],
+      "rows": [
+       [
+        "Pumps and cylinders",
+        "Manual pumps or a pre-pressurized cylinder",
+        "Manual pumps only (besides electric pumps)"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-9",
+    "kind": "oldnew",
+    "title": "Safety and documents",
+    "notes": "The video deadline is May 15 in both years. The AI note is firmer in 2027 and still allows describing how you used AI as a learning tool during the build.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 66,
+      "section": "2.4 Safety Inspection Protocol",
+      "find": "by the end of the first day"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 65,
+      "section": "2.3 Onsite Safety Inspection",
+      "find": "prior to opening ceremonies"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 65,
+      "section": "2.3 Onsite Safety Inspection",
+      "find": "Tuesday, June 23rd"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 93,
+      "section": "3.3 Design & Safety Considerations",
+      "find": "flotation devices (PFDs) will be"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 92,
+      "section": "3.3 Design & Safety Considerations",
+      "find": "will not be required at the World"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 105,
+      "section": "5.1 Documentation",
+      "rule": "DOC-009",
+      "find": "should not exceed 2 MB"
+     }
+    ],
+    "rows": [
+     [
+      "Safety inspection",
+      "Two parts; pass by end of day one",
+      "One inspection; pass before opening ceremonies"
+     ],
+     [
+      "First inspection",
+      "June 23 or 24",
+      "June 22 or 23"
+     ],
+     [
+      "Life jackets",
+      "Required",
+      "Not required"
+     ],
+     [
+      "Corporate responsibility",
+      "Many files, 2 MB each",
+      "One PDF, up to 8 MB"
+     ],
+     [
+      "Documents due",
+      "May 21",
+      "May 20"
+     ],
+     [
+      "AI in documents",
+      "Should not use AI",
+      "Must not use AI"
+     ]
+    ],
+    "down": [
+     {
+      "id": "changes-d71",
+      "kind": "oldnew",
+      "title": "Safety inspection",
+      "notes": "2026 split inspection into safety and workmanship parts. In 2027 they are one inspection, safety is pass or fail with three tries, and workmanship is a single 50 point inspection. You must pass safety before opening ceremonies instead of by the end of day one, and a missed first inspection costs all 50 workmanship points.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 66,
+        "section": "2.4 Safety Inspection Protocol",
+        "find": "by the end of the first day"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 65,
+        "section": "2.3 Onsite Safety Inspection",
+        "find": "prior to opening ceremonies"
+       }
+      ],
+      "rows": [
+       [
+        "Safety inspection",
+        "Two part inspection; must pass by end of day one",
+        "One combined inspection; safety pass/fail; pass before opening ceremonies; no-show loses 50 points"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d72",
+      "kind": "oldnew",
+      "title": "Check-in dates",
+      "notes": "The first onsite safety inspection is on June 22 or 23, 2027, instead of June 23 or 24, 2026.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 65,
+        "section": "2.3 Onsite Safety Inspection",
+        "find": "Tuesday, June 23rd"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 65,
+        "section": "2.3 Onsite Safety Inspection",
+        "find": "Tuesday, June 22nd"
+       }
+      ],
+      "rows": [
+       [
+        "Check-in dates",
+        "June 23 or 24, 2026",
+        "June 22 or 23, 2027"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d73",
+      "kind": "oldnew",
+      "title": "Life jackets",
+      "notes": "Life jackets were required at the 2026 World Championship for members at poolside, and provided. They are not required in 2027 and none will be provided. Regionals may still require them.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 93,
+        "section": "3.3 Design & Safety Considerations",
+        "find": "flotation devices (PFDs) will be"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 92,
+        "section": "3.3 Design & Safety Considerations",
+        "find": "will not be required at the World"
+       }
+      ],
+      "rows": [
+       [
+        "Life jackets",
+        "PFDs required and provided",
+        "PFDs not required, none provided"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d74",
+      "kind": "oldnew",
+      "title": "Company safety review",
+      "notes": "The company safety review adds the open-lid mechanism (MECH-010) with a photo, and a photo of the FLA meter reading. The housing depth is now 6 m instead of 5 m, and MECH-007 joins the sharp edges item. The penalty for using fuse calculations is replaced by a penalty for no meter photo.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 63,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-005"
+       },
+       {
+        "doc": "m2026",
+        "printed_page": 64,
+        "section": "2.2.1 Safety documentation requirements",
+        "find": "pressure at 5 meters"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 63,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-005",
+        "find": "pressure at 6 meters"
+       }
+      ],
+      "rows": [
+       [
+        "Company safety review",
+        "Housings withstand 5 m; no FLA meter photo",
+        "Housings withstand 6 m; FLA meter photo and open-lid mechanism photo required"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d75",
+      "kind": "oldnew",
+      "title": "Corporate responsibility file",
+      "notes": "Corporate responsibility is now one PDF of up to 8 MB with open links, instead of many files of up to 2 MB each.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 105,
+        "section": "5.1 Documentation",
+        "rule": "DOC-009",
+        "find": "should not exceed 2 MB"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 106,
+        "section": "5.1 Documentation",
+        "rule": "DOC-009",
+        "find": "may be up to 8 MB in size"
+       }
+      ],
+      "rows": [
+       [
+        "Corporate responsibility file",
+        "Multiple files, 2 MB each, numbered",
+        "One PDF, up to 8 MB"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d76",
+      "kind": "oldnew",
+      "title": "Team ID",
+      "notes": "Team ID numbers now stay the same from year to year. A team name change may only change the suffix.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 105,
+        "section": "5.1 Documentation",
+        "rule": "DOC-010"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 106,
+        "section": "5.1 Documentation",
+        "rule": "DOC-010",
+        "find": "Team ID numbers do not change"
+       }
+      ],
+      "rows": [
+       [
+        "Team ID",
+        "New company ID assigned each registration",
+        "Team ID number stays the same every year"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d77",
+      "kind": "oldnew",
+      "title": "Due date",
+      "notes": "The World Championship documentation deadline moves from May 21, 2026 to May 20, 2027.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 105,
+        "section": "5.1 Documentation",
+        "rule": "DOC-011",
+        "find": "May 21, 2026"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 106,
+        "section": "5.1 Documentation",
+        "rule": "DOC-011",
+        "find": "May 20, 2027"
+       }
+      ],
+      "rows": [
+       [
+        "Due date",
+        "May 21, 2026",
+        "May 20, 2027"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d78",
+      "kind": "oldnew",
+      "title": "AI note",
+      "notes": "Both years say not to use AI to write the technical documentation or engineering presentation, and to describe any AI use during the build. The 2026 wording said you should not. The 2027 wording says you must not and adds that AI should deepen understanding, not replace it.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 94,
+        "section": "Part 4: Engineering & Communication",
+        "find": "should not use AI to write"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 94,
+        "section": "Part 4: Engineering & Communication",
+        "find": "must not use AI to write"
+       }
+      ],
+      "rows": [
+       [
+        "AI note",
+        "You should not use AI to write or prepare the documentation or presentation",
+        "You must not use AI to write or prepare the documentation or presentation"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-10",
+    "kind": "bullets",
+    "title": "Task themes",
+    "notes": "Task themes change every year. The point totals and the steps are on the Tasks deck.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 21,
+      "section": "RFP",
+      "find": "coral garden"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Seagrass Field Championship"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 33,
+      "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+      "find": "Solar Panel Pit Stop"
+     }
+    ],
+    "sub": "New every year",
+    "bullets": [
+     "Task 1: corals in cold water to seagrass and a seafloor sensor network",
+     "Task 2: SmartAtlantic to space station repairs",
+     "Task 3: oil platform gone; the float is Task 3",
+     "Sonar bonus mission is gone"
+    ],
+    "down": [
+     {
+      "id": "changes-d79",
+      "kind": "oldnew",
+      "title": "Task 1 theme",
+      "notes": "Task 1 changes from cold water corals to protecting the Pacific: seagrass restoration, a mid-water species program, and a deep sea relay with a pressure and tilt sensor. The mid-water species program is the new autonomy task.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 21,
+        "section": "RFP",
+        "find": "coral garden"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 24,
+        "section": "TASK 1: Zone Defense: Protecting the Pacific",
+        "find": "Seagrass Field Championship"
+       }
+      ],
+      "rows": [
+       [
+        "Theme",
+        "Seabed 2030: coral garden in cold water (baskets stars, 3D image, flying a transect in a current)",
+        "Zone Defense: seagrass, mid-water species identification, primary node, generator and sensor"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d80",
+      "kind": "oldnew",
+      "title": "Task 2 theme",
+      "notes": "2026 Task 2 was SmartAtlantic (green crab counting, iceberg keel, oil platform data). 2027 Task 2 uses water as a stand-in for space: a solar panel swap, a dropped tool, hurricane tracking, cargo docking, an antenna, and a loss of communications test.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 21,
+        "section": "RFP",
+        "find": "SmartAtlantic Alliance"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 33,
+        "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+        "find": "Solar Panel Pit Stop"
+       }
+      ],
+      "rows": [
+       [
+        "Theme",
+        "SmartAtlantic Alliance: crab image recognition, iceberg keel, other data tasks",
+        "Zero-G Training Camp: solar panel, tool catch, hurricane track, docking, SGANT, loss of communications"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d81",
+      "kind": "oldnew",
+      "title": "2026 Task 3 oil platform",
+      "notes": "2026 Task 3 was a wind-powered offshore oil platform (bubble curtain, micropile, power connector). Nothing like it is in 2027, where Task 3 is the float.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 21,
+        "section": "RFP",
+        "find": "bubble curtain"
+       }
+      ],
+      "rows": [
+       [
+        "Theme",
+        "Wind-Powered Offshore Oil Platform: bubble curtain, micropile, power connector, cable",
+        "Not in 2027"
+       ]
+      ]
+     },
+     {
+      "id": "changes-d82",
+      "kind": "oldnew",
+      "title": "Collaborative sonar bonus mission",
+      "notes": "The 2026 bonus mission with a Cerulean imaging sonar that every company mounted on its ROV is not part of 2027.",
+      "cite": [
+       {
+        "doc": "m2026",
+        "printed_page": 54,
+        "section": "Preview of the Collaborative Bonus Mission at the World Championship",
+        "find": "collaborative bonus mission"
+       }
+      ],
+      "rows": [
+       [
+        "Theme",
+        "Collaborative bonus mission with an Omniscan sonar, details sent after documentation",
+        "None"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changes-11",
+    "kind": "bullets",
+    "title": "What stayed the same",
+    "notes": "All of these carried over from 2026 unchanged, even where the 2027 manual labels them 'Note for 2027'. Do not treat them as new.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 77,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 82,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-022R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 83,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-022R"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 72,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-003"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-003"
+     }
+    ],
+    "bullets": [
+     "The FLA fuse method and FLA on the SID",
+     "Fuse within 30 cm of the Anderson plug",
+     "Attached Powerpoles, IP-30 covers in the box",
+     "NiMH or AGM only in the float",
+     "25 page technical document, JSEA, video due May 15"
+    ]
+   },
+   {
+    "id": "changes-12",
+    "kind": "bullets",
+    "title": "Careful with 'Note for 2027'",
+    "notes": "Examples of text the manual labels as a 2027 note that was already in 2026: the FLA method, the 30 cm fuse rule, the attached Powerpole halves, and the IP-30 covers.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 77,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R"
+     },
+     {
+      "doc": "m2026",
+      "printed_page": 82,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-022R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 83,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-022R"
+     }
+    ],
+    "bullets": [
+     "MATE labels carried-over text too",
+     "Compare to 2026 before calling it new",
+     "The What Changed page does that for you"
+    ]
+   },
+   {
+    "id": "changes-13",
+    "kind": "bullets",
+    "title": "See every change",
+    "notes": "The What Changed page lists every rule ID with its status.",
+    "cite": [
+     {
+      "doc": "m2026",
+      "printed_page": 7,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 745"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     }
+    ],
+    "bullets": [
+     {
+      "text": "What changed, rule by rule",
+      "to": "/changes"
+     },
+     {
+      "text": "The tasks deck",
+      "to": "/slides/tasks"
+     },
+     {
+      "text": "The subsystems deck",
+      "to": "/slides/subsystems"
+     }
+    ]
+   }
+  ]
+ }
+]

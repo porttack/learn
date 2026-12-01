@@ -1,0 +1,1738 @@
+[
+ {
+  "id": "project-1",
+  "kind": "project",
+  "number": 1,
+  "title": "ROV frame and physical design",
+  "owns": "Frame, buoyancy, thruster layout, tool mounts, size and weight budget",
+  "goal": "A frame CAD model and mass budget in the top scoring tier, under 100 cm L+W+H and under 6 kg, that still lifts every mission payload.",
+  "interfaces": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "rules": [
+   {
+    "label": "Size score",
+    "requirement": "Total of length, width and height with everything attached: under 100 cm +30, 100.1 to 130 +10, 130.1 to 160 +5, over 160.1 zero.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "100.1 to 130 cm"
+     }
+    ]
+   },
+   {
+    "label": "Weight score",
+    "requirement": "Under 6 kg +30, 6.01 to 10 +10, 10.01 to 15 +5, 15.01 to 22 zero.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "6.01 - 10 kg"
+     }
+    ]
+   },
+   {
+    "label": "Hard limits (MECH-002)",
+    "requirement": "No dimension over 90 cm and no more than 22 kg.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.2 Size and Weight",
+      "rule": "MECH-002"
+     }
+    ]
+   },
+   {
+    "label": "Housings (MECH-001)",
+    "requirement": "Rated for 6 m depth.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.1 Materials",
+      "rule": "MECH-001"
+     }
+    ]
+   },
+   {
+    "label": "Thruster guards (MECH-006)",
+    "requirement": "Fully encircle the prop, 2 mm past front and back, openings under 12.5 mm.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.5 Propellers",
+      "rule": "MECH-006"
+     }
+    ]
+   },
+   {
+    "label": "Sharps and gears (MECH-007, MECH-008)",
+    "requirement": "No sharp edges, cut zip ties smooth, gears shrouded.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.6 Sharp Edges and Pinch Points",
+      "rule": "MECH-007"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.6 Sharp Edges and Pinch Points",
+      "rule": "MECH-008"
+     }
+    ]
+   },
+   {
+    "label": "Launch (MECH-004)",
+    "requirement": "By hand only, no lifts or levers.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 69,
+      "section": "3.2.4 Vehicle Deployment and Recovery",
+      "rule": "MECH-004"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "What does each mission task need the vehicle to grab, carry, or push? List each prop and its pickup point.",
+   "Payload loads: how much vertical thrust and buoyancy margin do the heaviest props need?",
+   "How does the vehicle float to the surface with all power lost?",
+   "Where do cameras, sensors and the tether attach, and what volume do they need?",
+   "What can fold or detach for the size measurement and reinstall during setup?"
+  ],
+  "turn_in": [
+   "CAD model with a dimension drawing showing L, W, H and the total",
+   "Mass budget spreadsheet against 6 kg",
+   "Buoyancy calculation",
+   "Thruster count and layout with the axes they control",
+   "Tool list mapped to mission tasks"
+  ],
+  "bom_traps": [
+   "Frame stock by length with cut list",
+   "Every fastener (size, length, stainless)",
+   "Threaded inserts",
+   "Foam or float blocks",
+   "Ballast",
+   "3D printed parts with filament grams and print hours",
+   "Thruster guards",
+   "Tool servos or actuators and their mounts"
+  ],
+  "verified": [
+   {
+    "claim": "Size and weight tiers, 90 cm and 22 kg limits, 6 m housings, guard and sharps rules all match the manual.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "130.1 to 160 cm"
+     }
+    ]
+   },
+   {
+    "claim": "The 40 point gap between the top two size and weight tiers is correct: 20 points on size plus 20 on weight.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "+30 points"
+     }
+    ]
+   },
+   {
+    "claim": "Crab traps are under 15 N in water, the cargo payload under 10 N, and rope or U-bolts are the pickup points listed.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 28,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "less than 15 Newtons"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 43,
+      "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+      "find": "less than 10 Newtons"
+     }
+    ]
+   },
+   {
+    "claim": "The doc lists crab traps and the cargo payload only. Other props have weights too: the primary node is under 20 N, the pressure and tilt sensor under 30 N, and the solar panels and SGANT under 10 N each. The solar panels also have a #386 U-bolt, and the node has a pipe handle.",
+    "status": "missing",
+    "note": "Add these to the payload list so the thrust and buoyancy margin covers the heaviest prop (the sensor, 30 N).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 32,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "less than 30 Newtons"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 31,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "less than 20 Newtons"
+     }
+    ]
+   },
+   {
+    "claim": "Everything the ROV uses must be in the size and weight measurement, including any collection basket.",
+    "status": "missing",
+    "note": "A collection basket counts toward weight and is debris if left in the pool, and must be deployed and returned by the ROV.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 54,
+      "section": "Product Demonstration Responsibilities",
+      "find": "Any collection basket MUST"
+     }
+    ]
+   },
+   {
+    "claim": "Positive buoyancy as the loss of communications fallback matches the manual, but it is only the 5 point option (a program that surfaces the ROV earns 10 or 20).",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 45,
+      "section": "Task 2.6 Technical Difficulties",
+      "find": "Buoyancy: Companies"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002"
+   }
+  ]
+ },
+ {
+  "id": "project-2",
+  "kind": "project",
+  "number": 2,
+  "title": "ROV wiring diagram (SID) and power path",
+  "owns": "Power path from Anderson plug to every load, fuse, FLA, topside box",
+  "goal": "A one page CAD SID that passes safety review the first time, plus a power budget that predicts our full load amps before we ever get wet.",
+  "interfaces": [
+   3,
+   4,
+   5
+  ],
+  "tags": [
+   "wiring-sid",
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "rules": [
+   {
+    "label": "Supply (ELEC-002R, ELEC-005R, ELEC-006R)",
+    "requirement": "12 V nominal, up to 14.8 V. Nothing may boost above 12 V.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-005R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-006R"
+     }
+    ]
+   },
+   {
+    "label": "Current (ELEC-008R)",
+    "requirement": "25 A maximum at 12 V.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     }
+    ]
+   },
+   {
+    "label": "Fuse (ELEC-008R, ELEC-009R)",
+    "requirement": "ATO or MINI blade fuse within 30 cm of the Anderson plug with nothing between them.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "ATO type blade fuses"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R",
+      "find": "no other components between"
+     }
+    ]
+   },
+   {
+    "label": "Fuse size",
+    "requirement": "From the measured in-water FLA: under 10.5 A is 10 A, to 15.5 is 15, to 20.5 is 20, to 26.3 is 25.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "find": "20.6 A to 26.3 A"
+     }
+    ]
+   },
+   {
+    "label": "Spare fuses (ELEC-009R)",
+    "requirement": "One replacement allowed per run. MATE provides none.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-009R"
+     }
+    ]
+   },
+   {
+    "label": "Plug (ELEC-010R)",
+    "requirement": "Red and black Anderson Powerpole, attached together, crimped with a real crimper.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.4 Power Connections",
+      "rule": "ELEC-010R"
+     }
+    ]
+   },
+   {
+    "label": "Cameras (CCC-004R)",
+    "requirement": "Powered from the MATE supply. USB cameras need a powered extender and never plug straight into a laptop.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 84,
+      "section": "3.8.2 Cameras",
+      "rule": "CCC-004R"
+     }
+    ]
+   },
+   {
+    "label": "Video out (ELEC-016R)",
+    "requirement": "HDMI splitter at the station for the livestream.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 78,
+      "section": "3.3.5 Tether Voltages",
+      "find": "HDMI splitter"
+     }
+    ]
+   },
+   {
+    "label": "Control box (MECH-009, MECH-010)",
+    "requirement": "Strain and abrasion relief on wires through the box, and a solid support that locks the lid open if wires go over it.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-009"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-010"
+     }
+    ]
+   },
+   {
+    "label": "SID (DOC-001)",
+    "requirement": "One 8.5 by 11 page, CAD only, ANSI, NEMA or IEC symbols, a fuse symbol, above and below waterline, FLA and fuse size shown, block level not pins.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 60,
+      "section": "2.2.1 Safety documentation requirements",
+      "rule": "DOC-001"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "What is every load, its voltage, and its expected max current? Sum them for a predicted FLA.",
+   "Where does voltage get converted, topside or on the vehicle, and why?",
+   "What is the voltage drop down our tether at full load?",
+   "If the predicted FLA is over 25 A, how do we cap it (PWM limit in code)?",
+   "Where do independent sensors and a company-built docking camera get power? Each needs a 3 A fuse and its own SID."
+  ],
+  "turn_in": [
+   "SID draft in a CAD tool (one page)",
+   "Power budget table: load, voltage, max current, source, wire gauge",
+   "Control box layout drawing with labeled wires and strain relief locations",
+   "FLA test procedure: ROV in water, full down plus full forward, ammeter photo"
+  ],
+  "bom_traps": [
+   "Anderson housings and contacts",
+   "2 m supply lead",
+   "Fuse holder and spare fuses in every size we might need",
+   "ESCs, regulators and their mounts",
+   "Bus bars or terminal blocks",
+   "Wire by gauge, color and length",
+   "Ferrules and heat shrink",
+   "A box-lid stay",
+   "An ammeter or clamp meter that reads 30 A DC"
+  ],
+  "verified": [
+   {
+    "claim": "Supply, current, fuse table, Anderson plug, camera, HDMI and control box numbers all match the manual.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "find": "14.8 volts"
+     }
+    ]
+   },
+   {
+    "claim": "The doc cites ELEC-009R for the fuse type and the 30 cm rule. The ATO or MINI requirement is in ELEC-008R and the 30 cm placement is in ELEC-009R, so cite both.",
+    "status": "fix",
+    "note": "Both rules are listed above; the doc's rule table merges them.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "find": "ATO type blade fuses"
+     }
+    ]
+   },
+   {
+    "claim": "The manual says not to itemize individual device currents on the SID, and to report only the measured in-water FLA. A predicted FLA is useful for planning, but the SID and safety review show the measured value with a meter photo.",
+    "status": "missing",
+    "note": "Keep the predicted FLA out of the SID and say so in the project.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "find": "itemize individual device currents"
+     }
+    ]
+   },
+   {
+    "claim": "The control box has more rules than the doc lists: connections covered to IP-30 while in use, 120 V AC wiring separated and labeled from DC (if present), no rat's nest, and a fuse placed before any E-stop.",
+    "status": "missing",
+    "note": "Add IP-30 covers (ELEC-022R) and AC and DC separation (ELEC-023R) to the box layout, and check that the fuse comes before the E-stop.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 83,
+      "section": "3.7 Control Systems",
+      "find": "IP-30 standards"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "find": "locate their fuse before"
+     }
+    ]
+   },
+   {
+    "claim": "Other ROV electrical rules that are not mentioned: everything must stop within 5 seconds of losing the supply (ELEC-020R), no onboard power on the ROV (ELEC-019R), sealed connections (ELEC-017R) and waterproof brushless motors (ELEC-018R).",
+    "status": "missing",
+    "note": "Add these to the SID review checklist.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 79,
+      "section": "3.5 Power Shutdown",
+      "find": "less than 5 seconds"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   }
+  ]
+ },
+ {
+  "id": "project-3",
+  "kind": "project",
+  "number": 3,
+  "title": "Connectors and tether",
+  "owns": "Every connector, penetrator and cable, tether build, strain relief",
+  "goal": "One connector schedule that lists every electrical connection in the system, so nobody discovers a missing mate, penetrator, or crimp tool the week before competition.",
+  "interfaces": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "rules": [
+   {
+    "label": "Ratings (ELEC-025R)",
+    "requirement": "DC rated at or above the voltage and current used. No AC connectors on DC.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 84,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-025R"
+     }
+    ]
+   },
+   {
+    "label": "Strain relief (ELEC-024R, MECH-009)",
+    "requirement": "At the ROV end and the topside end, plus abrasion relief where wires enter the control box.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 83,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-024R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.2.7 Wire Connections to the Control Box",
+      "rule": "MECH-009"
+     }
+    ]
+   },
+   {
+    "label": "Tether length (MECH-003R)",
+    "requirement": "Station up to 3 m from the pool edge, pool up to 3.1 m deep, props up to 8 m out: 14.1 m before slack.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.3 Tether Length",
+      "rule": "MECH-003R"
+     }
+    ]
+   },
+   {
+    "label": "Housings (MECH-001)",
+    "requirement": "Every penetration holds at 6 m.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.1 Materials",
+      "rule": "MECH-001"
+     }
+    ]
+   },
+   {
+    "label": "Size measurement",
+    "requirement": "A rigid tether mount on the frame counts toward the size total. A flexible mesh grip that is not solidly attached does not.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 23,
+      "section": "Size and Weight Restrictions",
+      "find": "Kellum"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "What is in the tether: power conductors, Ethernet or video, any spares?",
+   "Final tether length with slack, and how it is made near neutral so it does not drag the ROV down.",
+   "How does every cable enter every housing: penetrator type, potting, how it is tested?",
+   "How do we prevent plugging the wrong thing in: keying, color, labels on both ends?",
+   "What connects underwater, if anything, and why do we accept that risk?"
+  ],
+  "turn_in": [
+   "Connector schedule covering the ROV, topside box, independent sensors, and float charging and programming ports",
+   "Tether cross-section drawing with conductor list",
+   "Label standard (format and example) used by every project",
+   "Pressure test procedure for penetrators"
+  ],
+  "bom_traps": [
+   "Both halves of every connector",
+   "Contacts and backshells",
+   "The correct crimp tool for each contact type",
+   "Penetrators plus blanks for unused holes",
+   "Potting compound and mixing supplies",
+   "Tether cable by the meter plus 10 percent",
+   "Tether floats",
+   "Strain relief grips for both ends",
+   "Label printer tape",
+   "Spare contacts"
+  ],
+  "verified": [
+   {
+    "claim": "Ratings, strain relief and tether math all match the manual. 3 + 3.1 + 8 is 14.1 m.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.2.3 Tether Length",
+      "find": "maximum pool depth of 3.1 meters"
+     }
+    ]
+   },
+   {
+    "claim": "Rigid tether mounts count toward size and flexible mesh grips do not.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 23,
+      "section": "Size and Weight Restrictions",
+      "find": "Kellum"
+     }
+    ]
+   },
+   {
+    "claim": "Rules not in the doc that affect connectors: electrical connections that touch water must be truly sealed, not just taped (ELEC-017R). Tether signals must be low current (under 500 mA) except main power (ELEC-013R). A dedicated camera power line is allowed if it runs through the fuse.",
+    "status": "missing",
+    "note": "Add ELEC-017R and ELEC-013R to the project's rules.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 78,
+      "section": "3.3.6 Exposed Connections and Disposable Motors",
+      "find": "Taping a connection"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 77,
+      "section": "3.3.5 Tether Voltages",
+      "find": "500mA"
+     }
+    ]
+   },
+   {
+    "claim": "The manual says a brushless motor must be waterproof with manufacturer documentation or your own documented method (ELEC-018R).",
+    "status": "missing",
+    "note": "Add to the penetrator and sealing deliverables.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 78,
+      "section": "3.3.6 Exposed Connections and Disposable Motors",
+      "find": "Disposable motors"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R"
+   }
+  ]
+ },
+ {
+  "id": "project-4",
+  "kind": "project",
+  "number": 4,
+  "title": "Imaging system",
+  "owns": "Cameras, mounts, lighting, video path, HDMI splitter, image tasks",
+  "goal": "Decide how many cameras, which ones, where they point, and how video gets to the screens, driven by what each mission task needs the pilot to see.",
+  "interfaces": [
+   1,
+   2,
+   3
+  ],
+  "tags": [
+   "imaging",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "rules": [
+   {
+    "label": "Piloting (CCC-004R)",
+    "requirement": "Cameras are required and pilots are penalized for looking into the pool.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 84,
+      "section": "3.8.2 Cameras",
+      "rule": "CCC-004R"
+     }
+    ]
+   },
+   {
+    "label": "Mounting (OPER-001)",
+    "requirement": "Cameras are hard mounted to the frame. No free floating cameras.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 67,
+      "section": "3.1.1 Multiple Vehicles",
+      "rule": "OPER-001"
+     }
+    ]
+   },
+   {
+    "label": "Lighting (OPER-003)",
+    "requirement": "The pool is not darkened, but some tasks may need low light operation.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 67,
+      "section": "3.1.2 Environmental",
+      "rule": "OPER-003"
+     }
+    ]
+   },
+   {
+    "label": "Displays (CCC-005R, CCC-008R)",
+    "requirement": "At most three live video screens plus three for status or data, none with glass faces.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 85,
+      "section": "3.8.3 Displays",
+      "rule": "CCC-005R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 85,
+      "section": "3.8.3 Displays",
+      "rule": "CCC-008R"
+     }
+    ]
+   },
+   {
+    "label": "Livestream (ELEC-016R)",
+    "requirement": "An HDMI splitter must not interrupt your own feed.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 78,
+      "section": "3.3.5 Tether Voltages",
+      "find": "not interrupted"
+     }
+    ]
+   },
+   {
+    "label": "Docking camera (Task 2.4)",
+    "requirement": "Yours must be in an opaque pipe 4 inches or smaller, fixed at least 15 cm inside, bay under 60 cm tall and base under 50 cm across, surface powered with its own SID.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 42,
+      "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+      "find": "inside a pipe 4-inches"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "Minimum number of cameras that covers every row of the task matrix. Can a tilt servo replace a second camera?",
+   "Analog, USB or IP camera: latency, resolution, and what Project 2 has to power.",
+   "Video path from each camera to each screen, including the HDMI splitter.",
+   "Lighting: which tasks need it, how much, and where it mounts without glare.",
+   "Do we build our own docking camera, and do we try autonomous docking off the AprilTag?"
+  ],
+  "turn_in": [
+   "Completed camera-to-task matrix",
+   "Layout drawing showing each camera's field of view cone on the Project 1 frame",
+   "Video path diagram, handed to Project 2 for the SID",
+   "Latency test result for the chosen camera type"
+  ],
+  "bom_traps": [
+   "Housings or domes rated to 6 m",
+   "Lenses",
+   "Tilt servos and brackets",
+   "Lights and their drivers",
+   "USB extenders with power input",
+   "Video converters and capture devices",
+   "HDMI splitter and cables",
+   "Monitors (non-glass)",
+   "Camera to tether cabling"
+  ],
+  "verified": [
+   {
+    "claim": "Piloting, power, mounting, displays, livestream and docking camera numbers all match the manual.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 42,
+      "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+      "find": "less than 60 cm in height"
+     }
+    ]
+   },
+   {
+    "claim": "The mid-water program is 20 points autonomous, 10 manual, with 5 more for the early explanation.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Autonomously – 20 points"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 29,
+      "section": "Task 1.2 Mid-water play by play",
+      "find": "explanation of program"
+     }
+    ]
+   },
+   {
+    "claim": "The solar panel damage is only a 3 cm by 0.5 cm strip of tape, so the camera needs enough detail to show it. The transect numbers are 2 inch signs.",
+    "status": "missing",
+    "note": "Put these sizes in the camera matrix as detail needed.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "Task 2.1 Solar Panel Pit Stop",
+      "find": "3 cm x 0.5 cm"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 26,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "ten 2-inch numbers"
+     }
+    ]
+   },
+   {
+    "claim": "The task listing has imaging software work that nobody is assigned: the Task 2.3 hurricane tasks (plot eight points on mapping software, a labeled track, an AI generated predicted path).",
+    "status": "missing",
+    "note": "See the gaps in the review note.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 38,
+      "section": "Task 2.3 Video Review",
+      "find": "Google Earth, ArcGIS Earth"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   }
+  ]
+ },
+ {
+  "id": "project-5",
+  "kind": "project",
+  "number": 5,
+  "title": "ROV sensors",
+  "owns": "Turbidity, leveling the pressure and tilt sensor, depth and heading",
+  "goal": "Pick, wire and calibrate every sensor the ROV or an independent sensor needs, starting with turbidity, which is 5 points that can be locked in with a bench build.",
+  "interfaces": [
+   1,
+   2,
+   3
+  ],
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "rules": [
+   {
+    "label": "Turbidity report (Task 1.1)",
+    "requirement": "Report NTU and the level: ZERO under 5, LOW 5.01 to 40, MEDIUM 40.01 to 500, HIGH over 500.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 28,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "40.01 to 500.00"
+     }
+    ]
+   },
+   {
+    "label": "Method",
+    "requirement": "Measure in the 2 inch pipe or bring a sample to the deck. Other units must be converted to NTU.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 27,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "in situ"
+     }
+    ]
+   },
+   {
+    "label": "Calibration (OPER-008)",
+    "requirement": "Students calibrate by the maker's procedure. MATE has a turbid sample on the deck to compare against.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 68,
+      "section": "3.1.4 Maintenance and Calibration Requirement",
+      "rule": "OPER-008"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 28,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "available on the pool deck"
+     }
+    ]
+   },
+   {
+    "label": "Independent sensor option (ELEC-IS-001 to ELEC-IS-005)",
+    "requirement": "Surface powered at 12 V and 3 A, a 3 A fuse (or USB power only), sensor only, own SID.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 74,
+      "section": "3.3.2 Independent Sensors",
+      "rule": "ELEC-IS-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.2 Independent Sensors",
+      "rule": "ELEC-IS-004"
+     }
+    ]
+   },
+   {
+    "label": "Level the pressure and tilt sensor (Task 1.3)",
+    "requirement": "15 points. On the bottom, bubble completely inside the 2 degree circle.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 33,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "2o circle"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "Turbidity: what sensor or method, how does it reach inside a 2 inch pipe, how do we convert its output to NTU?",
+   "Onboard or independent sensor? Compare weight, wiring and SID work.",
+   "Task 1.3 leveling: what does level mean for the prop, and how does the pilot know it is level?",
+   "Comms-loss protocol: what tells the ROV it lost the topside, how does it surface and signal?",
+   "Which depth and IMU sensors, where they mount, and how their data reaches the pilot display."
+  ],
+  "turn_in": [
+   "Sensor list with each sensor's task, output, interface and voltage",
+   "Turbidity calibration plan and a first calibration curve from milk and water samples",
+   "Wiring block diagram for Project 2's SID (and a separate SID if independent)",
+   "Pilot display mock up showing what sensor data appears where"
+  ],
+  "bom_traps": [
+   "The sensor and its breakout",
+   "A housing or potting for anything that gets wet",
+   "Cable to the main housing",
+   "Level shifters",
+   "Sampling hardware if we bring water to the surface",
+   "Calibration supplies",
+   "A 3 A fuse and holder for an independent sensor",
+   "Spare O-rings for any sensor housing"
+  ],
+  "verified": [
+   {
+    "claim": "Turbidity levels, the in-pipe or deck method, NTU conversion, calibration and the independent sensor limits all match the manual.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 28,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "Nephelometric Turbidity Units"
+     }
+    ]
+   },
+   {
+    "claim": "The doc says leveling the sensor (15 points) is 'the biggest single item in Task 1'. The mid-water species identification is worth up to 20 points autonomously.",
+    "status": "fix",
+    "note": "Leveling is the biggest single item in Task 1.3, and the second biggest in Task 1.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Level the pressure and tilt sensor"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Autonomously – 20 points"
+     }
+    ]
+   },
+   {
+    "claim": "The doc says removable independent sensors 'skip the weigh-in'. The manual excludes removable independent sensors from the weight measurement. It does not clearly exclude them from the size measurement.",
+    "status": "fix",
+    "note": "Say 'not in the weight' and ask MATE about size.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 22,
+      "section": "Size and Weight Restrictions",
+      "find": "Any independent sensors if removable"
+     }
+    ]
+   },
+   {
+    "claim": "The doc asks which sensor tells the ROV it lost the topside. In the manual, a program on the ROV recognizes that communications stopped. No particular sensor is required.",
+    "status": "fix",
+    "note": "Reword as which program or signal detects loss of communications.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 44,
+      "section": "Task 2.6 Technical Difficulties",
+      "find": "recognize that communications have been lost"
+     }
+    ]
+   },
+   {
+    "claim": "Level means the bubble in the bubble level is inside a 2 degree circle, and the pilot can see it by camera. No onboard IMU is required for the prop.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 33,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "2o circle"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "Nephelometric Turbidity Units"
+   }
+  ]
+ },
+ {
+  "id": "project-6",
+  "kind": "project",
+  "number": 6,
+  "title": "Float electrical and mechanical",
+  "owns": "Hull, buoyancy engine, battery pack, fuse, pressure relief",
+  "goal": "A float hull, buoyancy engine and battery pack that fit inside 60 by 18 cm, hold 2.0 m for 30 seconds, reach 4.0 m without touching bottom, and pass safety on the first try.",
+  "interfaces": [
+   3,
+   7
+  ],
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "rules": [
+   {
+    "label": "Size",
+    "requirement": "Under 60 cm tall including the antenna and under 18 cm in any width, for the whole mission.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "less than 60 cm in overall height"
+     }
+    ]
+   },
+   {
+    "label": "No extending",
+    "requirement": "No separating compartments and nothing raised or lowered past 60 cm.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 54,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "multiple compartments"
+     }
+    ]
+   },
+   {
+    "label": "Independence",
+    "requirement": "No tether, airline or rope. All air stored on the float. The ROV may not touch it.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 54,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "operate independently"
+     }
+    ]
+   },
+   {
+    "label": "Power (ELEC-NRD-001)",
+    "requirement": "Onboard batteries only, 12 V and 5 A at most, everything through one fuse. Button cells allowed for timing.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001"
+     }
+    ]
+   },
+   {
+    "label": "Batteries (ELEC-NRD-003, ELEC-NRD-004)",
+    "requirement": "NiMH or AGM only, no LiPo or alkaline. Each type has a maximum fuse. Fuse within 5 cm of the battery positive, at most 5 A, and at most eight 1.2 V cells in series.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-003"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 72,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-004"
+     }
+    ]
+   },
+   {
+    "label": "FLA (ELEC-NRD-005)",
+    "requirement": "Measure FLA in waiting mode and in buoyancy change mode.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 73,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-005"
+     }
+    ]
+   },
+   {
+    "label": "Pressure relief (ELEC-NRD-006)",
+    "requirement": "A pop-off end cap with a seal of at least 2.5 cm, or an off the shelf valve at 15 PSI at most with specs sent by May 1, 2027 or 2 weeks before a regional.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 73,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-006"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 74,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "find": "Competition Technical Manager by May"
+     }
+    ]
+   },
+   {
+    "label": "Scoring",
+    "requirement": "Buoyancy engine profile 10 points, other mechanism 5. Hold 2.0 m within 33 cm for 30 seconds. Touching bottom costs 5.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Using a buoyancy engine – 10 points"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "Buoyancy engine type (syringe, piston, bladder, pump) and the volume change it needs. Show the math from the float's mass and displaced volume.",
+   "How does it hold 2.0 m: control loop, sensor rate, and how much overshoot it can tolerate?",
+   "Battery pack: chemistry, cell count, voltage, capacity for two profiles plus waiting, charging method.",
+   "Pressure relief method and how we test it.",
+   "Where does the antenna go, and how does it stay inside 60 cm?"
+  ],
+  "turn_in": [
+   "CAD drawing with overall dimensions and internal layout",
+   "Buoyancy calculation and engine sizing",
+   "Float SID (one page, fuse symbol, both FLA values)",
+   "Draft of the non-ROV device document (DOC-004): 2 pages plus SID"
+  ],
+  "bom_traps": [
+   "Hull tube and both end caps",
+   "O-rings plus spares and O-ring grease",
+   "The relief valve or pop-off cap hardware",
+   "Engine motor and driver",
+   "Lead screw or syringe hardware and couplers",
+   "Limit switches",
+   "Battery holder or pack",
+   "Charger and charge connector",
+   "Fuse holder and spare fuses",
+   "Internal mounting sled",
+   "Ballast",
+   "A vacuum or pressure test fitting"
+  ],
+  "verified": [
+   {
+    "claim": "Size, independence, power limits, scoring and DOC-004 contents match the manual.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 54,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "operate independently"
+     }
+    ]
+   },
+   {
+    "claim": "The doc says the battery pack type 'follows from FLA (check ELEC-008E)'. There is no ELEC-008E in the 2027 manual. The battery types and maximum fuses are in ELEC-NRD-003, and ELEC-008R explains how to measure FLA.",
+    "status": "fix",
+    "note": "Replace ELEC-008E with ELEC-NRD-003 and ELEC-008R.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-003"
+     }
+    ]
+   },
+   {
+    "claim": "The doc gives the valve spec date as May 1, 2027 only. The manual says May 1, 2027 or at least 2 weeks before your regional, so a regional competitor's date may come first.",
+    "status": "fix",
+    "note": "Add the 2 weeks before regional rule and the regional date.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 74,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "find": "2 weeks prior to their regional"
+     }
+    ]
+   },
+   {
+    "claim": "Battery constraints are missing from the project: only NiMH or AGM is allowed (no LiPo, alkaline, or outdoor 12 V rechargeables), with a maximum fuse for each type, at most eight NiMH cells in series, and a fuse within 5 cm of the battery positive.",
+    "status": "missing",
+    "note": "Put ELEC-NRD-003 and ELEC-NRD-004 into the battery pack design question.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 72,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "find": "NiMH AA"
+     }
+    ]
+   },
+   {
+    "claim": "A hole closed by a rubber stopper no longer counts as the main pressure relief method in 2027. Pop-off caps cannot be clamped or fastened.",
+    "status": "missing",
+    "note": "Add this to the pressure relief design question.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 74,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "find": "rubber stopper"
+     }
+    ]
+   },
+   {
+    "claim": "The manual's wording for the 5 point 'Game Plan' score can be read as requiring a buoyancy engine, though a different mechanism still earns profile points.",
+    "status": "missing",
+    "note": "Ask MATE if a float without a buoyancy engine still earns the 5 points.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 47,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Companies will receive 5 points for"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 46,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Total points = 70"
+   }
+  ]
+ },
+ {
+  "id": "project-7",
+  "kind": "project",
+  "number": 7,
+  "title": "Float sensors and data",
+  "owns": "Depth, temperature, light sensors, radio link, graphing",
+  "goal": "Depth, temperature and light readings at nine depths, logged underwater, sent to the shore station on surfacing, and graphed in front of the judge.",
+  "interfaces": [
+   6
+  ],
+  "tags": [
+   "float-sensors",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "rules": [
+   {
+    "label": "Pre-dive check-in",
+    "requirement": "The float sends at least one data packet to the station before descending (5 points).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 48,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Successfully transmitting the information"
+     }
+    ]
+   },
+   {
+    "label": "Depth hold proof",
+    "requirement": "Seven sequential packets, 5 seconds apart, with the top of the float between 1.67 and 2.33 m. Report any sensor offset.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 49,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "2.33 meters"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 50,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "communicate the offset"
+     }
+    ]
+   },
+   {
+    "label": "Profile readings",
+    "requirement": "At 4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5 and 0.0 m, each within 20 cm.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 51,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "at 3.5 meters"
+     }
+    ]
+   },
+   {
+    "label": "Temperature",
+    "requirement": "Within 2.0 C of the true value at all nine depths.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 51,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "within 2.0"
+     }
+    ]
+   },
+   {
+    "label": "Light",
+    "requirement": "Any sensor. Report the quantity and units, and describe it in DOC-004.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 52,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "simple photoresistor"
+     }
+    ]
+   },
+   {
+    "label": "Graphs",
+    "requirement": "Temperature and light against depth, on a computer, with depth on the Y axis, inside the 15 minute run.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "depth on the Y axis"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Graphing of data must occur"
+     }
+    ]
+   },
+   {
+    "label": "Fallback",
+    "requirement": "Asking for MATE data forfeits the packet, sensor and own-graph points, but the two graphs still earn 5 points each.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "forfeit the opportunity"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "Pressure sensor choice, its range and resolution, and how it converts to depth in fresh water.",
+   "Temperature sensor accuracy and how we verify it against a reference thermometer.",
+   "Light sensor type, what quantity it measures, and its units.",
+   "Packet format: the required fields and an example packet.",
+   "Radio: which link, range from float to station, and what happens if the first send fails.",
+   "Graphing: a script or spreadsheet that goes from packets to both graphs in under two minutes."
+  ],
+  "turn_in": [
+   "Sensor table: part, interface, voltage, accuracy, mounting location",
+   "Example packet stream and the parsing and graphing script, run on fake data",
+   "Bench test log: pressure sensor in a bucket or pipe at known depths",
+   "Sensor section of the DOC-004 draft (hand to Project 6)"
+  ],
+  "bom_traps": [
+   "Sensors and breakouts",
+   "Waterproof temperature probe or penetrator",
+   "Clear window for the light sensor",
+   "Microcontroller and radio module",
+   "Antenna and its feedthrough",
+   "Shore receiver and its cable to the laptop",
+   "SD card or onboard storage",
+   "Reference thermometer",
+   "A test column (long pipe) for bench depth tests"
+  ],
+  "verified": [
+   {
+    "claim": "Check-in, hold proof, nine depths, temperature, light units, graphs and the fallback match the manual.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 50,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "MATE will supply a temperature readout"
+     }
+    ]
+   },
+   {
+    "claim": "The doc's 'fallback' note is right that MATE data forfeits packet, sensor and graphing of your own float's data. The two MATE graphs still earn 5 points each.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 53,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "forfeit the opportunity"
+     }
+    ]
+   },
+   {
+    "claim": "A failed send is not fatal: the float can keep doing profiles until it transmits, and the judge keeps the higher score for each item. Teams must tell the judge and show the data.",
+    "status": "missing",
+    "note": "Add this to the radio design question.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 52,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "replace the lower score"
+     }
+    ]
+   },
+   {
+    "claim": "Units: depth in meters or centimeters, pressure in pascals or kilopascals, temperature in degrees Celsius.",
+    "status": "missing",
+    "note": "Add the required units to the packet format.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 48,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Pressure data must be displayed"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "defined data packet"
+   }
+  ]
+ },
+ {
+  "id": "project-8",
+  "kind": "project",
+  "number": 8,
+  "title": "Room organization and inventory",
+  "owns": "Bins, labels, inventory sheet, check-out, kit boxes for every pair",
+  "goal": "Any part in the room can be found in under 60 seconds, and the inventory sheet says how many we have before anyone writes a BOM.",
+  "interfaces": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "tags": [
+   "room-inventory",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "rules": [
+   {
+    "label": "Spec sheet folder",
+    "requirement": "MATE recommends a folder of specification sheets for every purchased part and test results for homemade parts, ready for safety inspectors.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 64,
+      "section": "2.2 Safety Pre-Inspection",
+      "find": "folder with specification sheets"
+     }
+    ]
+   },
+   {
+    "label": "Clear enclosures",
+    "requirement": "MATE highly recommends transparent enclosures. Inspectors must be able to see inside or you must open them.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 66,
+      "section": "2.3.2 Safety Inspection Points",
+      "find": "transparent, see-through"
+     }
+    ]
+   }
+  ],
+  "design_questions": [
+   "Where does each zone go, and how is the room map posted?",
+   "How do we keep the inventory sheet accurate between weekly checks?",
+   "How do pairs check parts out and back in?"
+  ],
+  "turn_in": [
+   "Room map with zones",
+   "Labeled bins and shelves (photo)",
+   "Inventory sheet with location codes, live and shared with the team",
+   "One project box per pair, issued",
+   "The 60 second test"
+  ],
+  "bom_traps": [
+   "Bins in the sizes we actually need",
+   "Label tape",
+   "Small parts organizers for fasteners and connectors",
+   "Project boxes (one per pair plus 2 spares)",
+   "Shelf labels",
+   "An ESD safe container for boards"
+  ],
+  "verified": [
+   {
+    "claim": "The datasheet folder and clear enclosures are in the manual. The rest of this project is classroom practice that the manual does not cover.",
+    "status": "ok",
+    "note": null,
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 64,
+      "section": "2.2 Safety Pre-Inspection",
+      "find": "folder with specification sheets"
+     }
+    ]
+   },
+   {
+    "claim": "Project 8 could also own the safety inspection and deck packing list: spare fuses in every size (MATE supplies none), a ruler for the fuse distance photo, an ammeter, and the printed documents the manual says to bring to the station (JSEA, explanation of program, loss of communication protocol).",
+    "status": "missing",
+    "note": "Consider adding a 'bring to the station' checklist to this project.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 76,
+      "section": "3.3.3 Current",
+      "find": "MATE will not provide replacements"
+     }
+    ]
+   }
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 64,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "folder with specification sheets"
+   }
+  ]
+ },
+ {
+  "id": "process-pair-projects",
+  "kind": "process",
+  "title": "How pair projects work",
+  "no_cite": true,
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "turn_ins": [
+   "Design brief (1 to 2 pages)",
+   "Interface sheet",
+   "BOM in the team format",
+   "Kit box",
+   "Test plan"
+  ],
+  "gates": [
+   {
+    "gate": "G1 Design review",
+    "shows": "Design brief and interface sheet",
+    "passes_when": "Every interface is agreed and signed by the other pair"
+   },
+   {
+    "gate": "G2 BOM and box test",
+    "shows": "BOM and kit box",
+    "passes_when": "Every line is in the box or on the order list"
+   },
+   {
+    "gate": "G3 Order",
+    "shows": "Order list merged into the team order",
+    "passes_when": "One order per cycle is placed"
+   },
+   {
+    "gate": "G4 Bench test",
+    "shows": "Working subsystem",
+    "passes_when": "Test plan passes and results are logged"
+   }
+  ],
+  "daily_accountability": "At the end of each class each pair adds one line to the team log: what we finished, what we do next, what is blocking us.",
+  "bom_columns": [
+   "Line",
+   "Part",
+   "Why we need it",
+   "Exact spec or part number",
+   "Supplier and link",
+   "Qty needed",
+   "Spares",
+   "In room (boxed)",
+   "To order",
+   "Unit $",
+   "Ext $",
+   "Mates with line",
+   "Datasheet"
+  ],
+  "bom_rule": "To order is Qty needed plus Spares minus In room. In room only counts parts physically in the box.",
+  "half_baked_checklist": [
+   "Every connector has its mate and crimp contacts",
+   "Every wire run has gauge, color and length plus 20 percent",
+   "Every powered part has its power",
+   "Every mounted part has its mount",
+   "Every sealed part has its seal",
+   "Every board has its cables",
+   "Consumables",
+   "Spares",
+   "Tools and software we do not own"
+  ],
+  "trace_test": "Trace from the Anderson plug (or float battery) to every load. Every wire, joint, connector and fastener touched is a BOM line. Then trace the signal path.",
+  "box_test": [
+   "Pull every BOM line from the room into the project box",
+   "Anything missing goes in To order",
+   "A different pair audits the box against the BOM and signs",
+   "Orders come only from audited BOMs"
+  ],
+  "integration_weeks": [
+   "Week 1: Project 8 sorts and zones the room; other pairs read rules and list interfaces",
+   "Week 2: Inventory sheet goes live; G1 design reviews",
+   "Week 3: Project boxes issued; pairs run the box test; peer audits",
+   "Week 4: G2 complete; audited To order columns merged into one order",
+   "After parts arrive: Project 8 receives and shelves; pairs build and run G4"
+  ],
+  "trouble_interfaces": [
+   [
+    "Power to every load",
+    "2 and 3, 4, 5",
+    "Voltage, max current, connector, wire gauge"
+   ],
+   [
+    "Tether contents",
+    "2, 3 and 4",
+    "Conductor count, gauge, video or data type, length"
+   ],
+   [
+    "Camera and sensor mounts",
+    "1 and 4, 5",
+    "Location, volume, mass, field of view"
+   ],
+   [
+    "Float internals",
+    "6 and 7",
+    "Sensor placement, window, antenna, power draw"
+   ],
+   [
+    "Labels and connector IDs",
+    "3 and everyone",
+    "One label format for the whole system"
+   ]
+  ]
+ }
+]

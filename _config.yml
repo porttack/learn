@@ -118,6 +118,7 @@ exclude:
   - turtlelab/README.md
   - turtlelab/NOTICE.md
   - turtlelab/package.json
+  - ranger2027-src/
   - turtlelab/test/
   - turtlelab/dev/
 

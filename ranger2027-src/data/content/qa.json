@@ -1,0 +1,5808 @@
+[
+ {
+  "id": "qa-001",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What is the biggest any single side of the ROV can be?",
+  "a": "90 cm. A vehicle with any one dimension over 90 cm cannot compete in the product demonstration.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-002",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What is the maximum ROV weight?",
+  "a": "22 kg in air. A heavier vehicle is not allowed to compete.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002"
+   }
+  ]
+ },
+ {
+  "id": "qa-003",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How is the size score worked out?",
+  "a": "Add the length, width and height of everything on the vehicle. Under 100 cm earns +30, 100.1 to 130 cm earns +10, 130.1 to 160 cm earns +5, and more than 160.1 cm earns 0.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 23,
+    "section": "Size and Weight Restrictions"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-004",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What are the weight score tiers?",
+  "a": "Under 6 kg earns +30, 6.01 to 10 kg earns +10, 10.01 to 15 kg earns +5, and 15.01 to 22 kg earns 0.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-005",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What is the most we can earn from size and weight together?",
+  "a": "60 points: 30 for being under 100 cm total size plus 30 for being under 6 kg.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Scoring Overview"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-006",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Does the tether count toward the ROV weight or size?",
+  "a": "No. The tether, the topside control system, the float, and independent sensors that can be removed from the ROV are all left out of the weight. The size and weight measurement also leaves out the tether.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 22,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-007",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "When and where is the ROV measured at the World Championship?",
+  "a": "In the on-deck circle, right before each product demonstration. This is new for 2027. The numbers go on the score sheet for that run. Regionals may do it differently.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 22,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-008",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Can we take a manipulator arm off for the size measurement?",
+  "a": "Yes, you can detach tools and set them next to, on top of, or inside the frame, but every tool you will use must be there when it is measured. You can reinstall detached parts during the 5 minute setup, and you cannot add anything that was not measured.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 23,
+    "section": "Size and Weight Restrictions"
+   }
+  ]
+ },
+ {
+  "id": "qa-009",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Can we use a hand lift or lever to launch and recover the ROV?",
+  "a": "No. New for 2027: hand powered lifts and levers are out, as are winches and cranes. The ROV, float and independent sensors go in and out of the pool by hand.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-004"
+   }
+  ]
+ },
+ {
+  "id": "qa-010",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How must thruster propellers be guarded?",
+  "a": "Every propeller needs a guard that fully surrounds it and sticks out at least 2 mm in front of and behind it. Openings must be covered with mesh smaller than 12.5 mm, so a finger cannot touch the propeller. Without guards the ROV fails inspection.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.5 Propellers",
+    "rule": "MECH-006"
+   }
+  ]
+ },
+ {
+  "id": "qa-011",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as a sharp edge, and how do we cut cable ties?",
+  "a": "Anything that could hurt a person or the environment, including a cut zip tie with a spiky end. MATE suggests flush cutters so the cut end is smooth. Glass is banned on the pool deck, which includes monitors with glass faces.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-007"
+   }
+  ]
+ },
+ {
+  "id": "qa-012",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Are gears allowed on the ROV?",
+  "a": "Yes, but they must be shrouded so a finger cannot reach the turning gears. A solid cover or mesh smaller than 12.5 mm works.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-008"
+   }
+  ]
+ },
+ {
+  "id": "qa-013",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How deep must electronics housings be rated?",
+  "a": "At the World Championship every electronics housing on the ROV must work down to 6 meters.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.1 Materials",
+    "rule": "MECH-001"
+   }
+  ]
+ },
+ {
+  "id": "qa-014",
+  "tags": [
+   "frame",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "q": "How long should the tether be?",
+  "a": "Add three distances: the station to the pool edge (up to 3 m), the pool depth (up to 3.1 m), and how far out the farthest prop can be from the side (up to 8 m). Regional pools can be different, so ask your regional coordinator.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R"
+   }
+  ]
+ },
+ {
+  "id": "qa-015",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What voltage does the MATE supply give the ROV?",
+  "a": "A nominal 12 V that can run as high as 14.8 V, so design for 14.8 V. At the World Championship it comes from isolated power supplies.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-002R"
+   }
+  ]
+ },
+ {
+  "id": "qa-016",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "Can we boost the voltage above 12 V anywhere on the ROV?",
+  "a": "No. You can use any voltage up to 12 V, but you may not step it up anywhere. That is why sonar units with a boost converter are not allowed.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-005R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-006R"
+   }
+  ]
+ },
+ {
+  "id": "qa-017",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What is the current limit for the ROV?",
+  "a": "25 A at 12 V.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   }
+  ]
+ },
+ {
+  "id": "qa-018",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What kind of fuse do we have to use on the ROV?",
+  "a": "An ATO blade fuse or a MINI blade fuse. The color must match the standard color code for the amps. A company without a proper blade fuse does not pass safety inspection.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   }
+  ]
+ },
+ {
+  "id": "qa-019",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How do we pick our fuse size in 2027?",
+  "a": "Put the ROV in water, run full down and full forward on all motors, and read the full load amps (FLA) with an ammeter. Photograph the highest reading, then use the fuse size from the table. Do not add up individual part currents.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   }
+  ]
+ },
+ {
+  "id": "qa-020",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What fuse do we need for each FLA range?",
+  "a": "Under 10.5 A uses a 10 A red fuse. 10.6 to 15.5 A uses 15 A blue. 15.6 to 20.5 A uses 20 A yellow. 20.6 to 26.3 A uses 25 A clear.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   }
+  ]
+ },
+ {
+  "id": "qa-021",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What if our measured FLA is more than the fuse allowance?",
+  "a": "You must limit the ROV's current so the fuse does not blow during the run. The manual's example is capping the PWM sent to the thrusters.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "limiting the maximum PWM"
+   }
+  ]
+ },
+ {
+  "id": "qa-022",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How close does the fuse have to be to the Anderson plug?",
+  "a": "Within 30 cm of the connection to the MATE 12 V supply, and you should be ready to show the distance with a ruler. Nothing else may sit between the Anderson connection and the fuse.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-009R",
+    "find": "no other components between"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 63,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "use a ruler to show this distance"
+   }
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "qa-023",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How many spare fuses can we use during a run?",
+  "a": "One replacement is allowed. If the second fuse blows, the run is over and no more points count. MATE does not supply fuses, so bring enough of every size you might need.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-009R"
+   }
+  ]
+ },
+ {
+  "id": "qa-024",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "q": "What connector do we use to plug into the MATE power supply?",
+  "a": "Red and black Anderson Powerpoles, crimped on with a proper mechanical crimper. The red and black pieces must be attached to each other, and loose ones fail inspection. MATE does not provide connectors or adapters.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-010R"
+   }
+  ]
+ },
+ {
+  "id": "qa-025",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What happens if the power supply's own protection trips during our run?",
+  "a": "The judges assume there is an electrical fault in your ROV. The lead safety inspector decides whether you may continue and whether the ROV must be inspected again.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "integrated circuit protection"
+   }
+  ]
+ },
+ {
+  "id": "qa-026",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "What must the electrical SID look like?",
+  "a": "One page of 8.5 by 11 inches, drawn in a CAD program (no hand drawing), using ANSI, NEMA or IEC symbols, with a fuse symbol. It has an above-water section and a below-water section.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   }
+  ]
+ },
+ {
+  "id": "qa-027",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "Do we put our FLA on the SID?",
+  "a": "Yes. The SID shows the measured in-water FLA and the fuse size chosen, instead of fuse calculations. This replaced fuse math in 2026. The same numbers go in the company safety review, and a SID without them loses points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "SIDs without FLA values"
+   }
+  ]
+ },
+ {
+  "id": "qa-028",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Can the ROV carry its own batteries?",
+  "a": "Not the main ROV. All its power must come through the tether from the MATE supply. Onboard batteries are for non-ROV devices like the float.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.4 Onboard Electrical Power",
+    "rule": "ELEC-019R"
+   }
+  ]
+ },
+ {
+  "id": "qa-029",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How fast must the ROV stop if it loses its surface supply?",
+  "a": "In less than 5 seconds. That covers electrical, air and fluid power, so capacitors and accumulators have to be sized so they do not keep things running.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.5 Power Shutdown",
+    "rule": "ELEC-020R"
+   }
+  ]
+ },
+ {
+  "id": "qa-030",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Is electrical tape enough to seal a connection?",
+  "a": "No. A connection that touches water must be truly sealed with something like silicone RTV, hot melt glue, epoxy, self-vulcanizing tape, or a housing. Tape alone does not count.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-017R"
+   }
+  ]
+ },
+ {
+  "id": "qa-031",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What strain relief do we need where the tether meets the ROV?",
+  "a": "A real strain relief connector that wires pass through. Tape, glue and zip ties are not acceptable. You should be able to lift the ROV by the tether without damaging the connection.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R"
+   }
+  ]
+ },
+ {
+  "id": "qa-032",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "q": "What ratings must our connectors have?",
+  "a": "They must be made for the job, rated at or above the voltage and current used. AC rated connectors must not be used on DC.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-025R"
+   }
+  ]
+ },
+ {
+  "id": "qa-033",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What do wires entering the topside control box need?",
+  "a": "Both strain relief and abrasion relief on every wire that goes through the box wall.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-009"
+   }
+  ]
+ },
+ {
+  "id": "qa-034",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What if wires go over the top of an open control box lid?",
+  "a": "The lid must be held open by a solid support, such as a spring, so it cannot close on the wires. A wedge that could fall out does not count. This rule is new for 2027.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-010"
+   }
+  ]
+ },
+ {
+  "id": "qa-035",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How must the connections inside the control box be protected?",
+  "a": "While the ROV is in use, every connection in the box must be covered or shielded to the IP-30 level (openings under 2.5 mm). Guards must be in place whenever the box has power.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-022R"
+   }
+  ]
+ },
+ {
+  "id": "qa-036",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "Do we have to use cameras to pilot the ROV?",
+  "a": "Yes. Pilots lose points for looking into the pool while driving.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   }
+  ]
+ },
+ {
+  "id": "qa-037",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "How do we power a USB camera?",
+  "a": "From the MATE supply, usually through a USB extender with its own power input at the ROV end. A USB camera plugged straight into a laptop is not allowed. Show the camera power on your SID.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.2 Cameras",
+    "find": "USB cameras plugged directly into laptops"
+   }
+  ]
+ },
+ {
+  "id": "qa-038",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "How many video screens can we use?",
+  "a": "Up to three live video screens, plus up to three more for status and sensor data. Taking a phone photo of a screen does not count as an extra display.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-005R"
+   }
+  ]
+ },
+ {
+  "id": "qa-039",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "Do we need an HDMI splitter at the station?",
+  "a": "At the World Championship, you should include one so officials can put your ROV camera view on the livestream. This is new for 2027. MATE supplies an HDMI connection box and a 2 m cable at the station.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.5 Tether Voltages",
+    "find": "HDMI splitter"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-016R"
+   }
+  ]
+ },
+ {
+  "id": "qa-040",
+  "tags": [
+   "imaging",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Can we use a camera that floats free of the ROV?",
+  "a": "No. Free floating cameras are not allowed. A camera for a bird's eye view is fine if it is hard connected to the vehicle frame, and wiring does not count as the hard connection.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1 Operational",
+    "rule": "OPER-001"
+   }
+  ]
+ },
+ {
+  "id": "qa-041",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does the turbidity report work?",
+  "a": "Report the sample's turbidity in NTU and also the level it falls in. The level must match the sample. Levels: ZERO under 5, LOW 5.01 to 40, MEDIUM 40.01 to 500. Other units must be converted to NTU.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific"
+   }
+  ]
+ },
+ {
+  "id": "qa-042",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points is leveling the pressure and tilt sensor worth?",
+  "a": "15 points, the biggest part of Task 1.3. The task also gives 5 for installing it in the right place and 5 for connecting it to the primary node.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific"
+   }
+  ]
+ },
+ {
+  "id": "qa-043",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "How big can the float be?",
+  "a": "Under 60 cm tall and under 18 cm in diameter, length or width, for the whole mission. The height limit was 1 m in 2026.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027"
+   },
+   {
+    "doc": "f2027",
+    "printed_page": 9,
+    "section": "Float Specifications"
+   }
+  ]
+ },
+ {
+  "id": "qa-044",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "How can the float be powered?",
+  "a": "Only by onboard batteries, never from the surface. Maximum 12 V and 5 A, and everything runs through a single fuse.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-001"
+   }
+  ]
+ },
+ {
+  "id": "qa-045",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "What batteries are allowed in the float?",
+  "a": "NiMH or AGM only. Alkaline cells are out, high discharge LiPo is out, and 12 V outdoor rechargeable batteries are out. Batteries must not be loose inside the container.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-003"
+   }
+  ]
+ },
+ {
+  "id": "qa-046",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "What are the float fuse rules?",
+  "a": "One fuse that shuts everything off if it blows, at most 5 A, mounted within 5 cm of the battery positive terminal. You must be able to read its amp rating by looking through a clear housing or right after opening the case.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-004"
+   }
+  ]
+ },
+ {
+  "id": "qa-047",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "How does the float battery housing relieve pressure?",
+  "a": "Two ways. An end cap that pops off, with a seal at least 2.5 cm across, or a store-bought relief valve set to 15 PSI at most. For a valve, send its specs to the Competition Technical Manager by May 1, 2027, or at least 2 weeks before your regional if that is sooner.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "Competition Technical Manager by May"
+   }
+  ]
+ },
+ {
+  "id": "qa-048",
+  "tags": [
+   "float-em",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "How many points is the float mission worth, and how do the profile points work?",
+  "a": "70 points total. Each of two profiles earns 10 for a buoyancy engine (5 for another mechanism), 5 for sending data, 5 for holding depth and 5 for correct temperature and light data. Building the float earns 5, the pre-dive check-in 5, and the two graphs 5 each. Touching the bottom costs 5 per profile.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 46,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027"
+   }
+  ]
+ },
+ {
+  "id": "qa-049",
+  "tags": [
+   "float-em",
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "How long must the float hold 2.0 m, and how close?",
+  "a": "30 seconds with the top of the float within 33 cm of 2.0 m. If it drifts out, the 30 seconds starts over. You show seven packets in a row at the right depth.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027"
+   }
+  ]
+ },
+ {
+  "id": "qa-050",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "Where must the float take readings on the way up?",
+  "a": "Every 0.5 m from 4.0 m to the surface, each within 20 cm of its depth. Temperature must be within 2.0 C of the true value, and each reading needs a light value.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027"
+   }
+  ]
+ },
+ {
+  "id": "qa-051",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How many product demonstrations do we get, and how many tasks are in one?",
+  "a": "One product demonstration made of three tasks: Zone Defense, Zero-G Training Camp, and MATE Floats. Companies get two attempts, and regionals may differ.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "two attempts at the"
+   }
+  ]
+ },
+ {
+  "id": "qa-052",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Which of the two attempts counts?",
+  "a": "The higher score of the two is added to your engineering and communication score and your safety score.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "higher score of the two"
+   }
+  ]
+ },
+ {
+  "id": "qa-053",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What is the most any company can score in total?",
+  "a": "805 points across product demonstration, engineering and communication, and safety. The time bonus is extra and is only for the product demonstration.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "TOTAL POINTS = 805"
+   }
+  ]
+ },
+ {
+  "id": "qa-054",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How many product demonstration points are there?",
+  "a": "350 points from the three tasks (the manual lists Task 1 as 125, Task 2 as 155 and Task 3 as 70), plus a time bonus. Size and weight (60), organizational effectiveness (10) and the JSEA (5) are scored on top of that.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "350 points (max)"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Total points = 125"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Total points = 155"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 46,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Total points = 70"
+   }
+  ]
+ },
+ {
+  "id": "qa-055",
+  "tags": [
+   "scoring",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "How are the engineering and communication points split?",
+  "a": "Technical documentation 100, engineering presentation 100, marketing display 60, company spec sheet 20, and corporate responsibility 20.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   }
+  ]
+ },
+ {
+  "id": "qa-056",
+  "tags": [
+   "scoring",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "How much of our total score comes from engineering and communication?",
+  "a": "The manual says these components are 40 percent of a company's overall score, which is why it urges starting the documentation and practicing the presentation early.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 104,
+    "section": "Part 4: Engineering & Communication",
+    "find": "40% of a company"
+   }
+  ]
+ },
+ {
+  "id": "qa-057",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "How are the safety points split?",
+  "a": "20 points for the initial safety and documentation review, 50 for the safety and workmanship inspection, and 10 for the JSEA review. The JSEA also earns 5 points on the product demonstration score sheet.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Initial Safety and Documentation Review"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "5 points on their product demonstration"
+   }
+  ]
+ },
+ {
+  "id": "qa-058",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What is organizational and operational effectiveness worth?",
+  "a": "Up to 10 points for teamwork, communication, project management, problem solving, and system design and control. The rubric is due to be posted by March 1, 2027.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Product Demonstration",
+    "find": "posted by March 1, 2027"
+   }
+  ]
+ },
+ {
+  "id": "qa-059",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How long is a product demonstration?",
+  "a": "5 minutes to set up, 15 minutes to attempt the tasks, and 5 minutes to break down and leave the station. Regionals may change these times.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Time",
+    "find": "5 minutes to set up"
+   }
+  ]
+ },
+ {
+  "id": "qa-060",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When does the 15 minute task clock start?",
+  "a": "After the full 5 minute setup ends, even if you are not ready. It can start sooner if your CEO tells the judges you are ready. You may put the ROV in the water during setup to test and trim it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 7,
+    "section": "Time",
+    "find": "full 5 minutes of set up time"
+   }
+  ]
+ },
+ {
+  "id": "qa-061",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Can we pull the ROV out of the water during the run?",
+  "a": "Yes, to fix buoyancy, change tools or troubleshoot. The clock keeps running unless a judge decides a stop is needed for reasons beyond your control. You also do not have to surface between tasks.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 7,
+    "section": "Time",
+    "find": "buoyancy adjustments"
+   }
+  ]
+ },
+ {
+  "id": "qa-062",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When does the run clock stop for good?",
+  "a": "Only after all tasks are done and the ROV has been piloted to the side of the pool and is in a team member's grasp, unless a judge stops it earlier for reasons beyond your control.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 7,
+    "section": "Time",
+    "find": "within the grasp of a company member"
+   }
+  ]
+ },
+ {
+  "id": "qa-063",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How does the time bonus work?",
+  "a": "You get it only if you finish all the tasks, bring the ROV to the surface under its own power so it touches the pool side, and physically touch it before time ends. The bonus is worth 1 point per minute left plus 0.01 per extra second, measured against the 15 minute limit.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 7,
+    "section": "Time Bonus",
+    "find": "physically touch your vehicle"
+   }
+  ]
+ },
+ {
+  "id": "qa-064",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What happens if we are slow leaving the station at the end?",
+  "a": "You lose 1 point for each extra minute the demo team and equipment are still in the station after the 5 minute breakdown.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 89,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "penalized 1 point for each additional minute"
+   }
+  ]
+ },
+ {
+  "id": "qa-065",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "How many people can be on the demo team?",
+  "a": "Three to six people operate the ROV at its station. At the World Championship two more students run the float at its own station, for at most eight on the deck, with at most six and two at each station.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.3 Service Requirements",
+    "rule": "OPER-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 88,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "two additional"
+   }
+  ]
+ },
+ {
+  "id": "qa-066",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Who is allowed inside the product demonstration station?",
+  "a": "Only the demo team and the judges, including during setup and breakdown. Everyone else watches from outside the station or from the viewing areas.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 89,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "Only the demo team members and judges"
+   }
+  ]
+ },
+ {
+  "id": "qa-067",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What can the pool-edge crew say to the pilot?",
+  "a": "Only tether management, like how much tether is out. They may not give directions or task information. After a warning, each further problem costs 5 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "Only tether management issues"
+   }
+  ]
+ },
+ {
+  "id": "qa-068",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Can we use phones or video calls during the run?",
+  "a": "No. Texting, calling or any video chat is not allowed, and the ROV or control system may not broadcast anything outside the station. Broadcasting data out leads to disqualification.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "NOT permitted during the"
+   }
+  ]
+ },
+ {
+  "id": "qa-069",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Can we pull on the tether to speed things up?",
+  "a": "No. Gently freeing the tether from snags is fine, but pulling to retrieve items or return the ROV faster earns a warning and then 5 points off for each later time.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 89,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "Manipulating the tether"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "5 points deducted"
+   }
+  ]
+ },
+ {
+  "id": "qa-070",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "What does a diver assist cost?",
+  "a": "5 points each, and the clock does not stop. At the World Championship you ask a station judge, and divers may not be available at a regional.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "each diver assist will incur"
+   }
+  ]
+ },
+ {
+  "id": "qa-071",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What counts as debris, and what happens if we leave some in the pool?",
+  "a": "Debris means pieces of your ROV, weights, floats or other things you made. Leaving any in the pool when time ends is penalized, so recover it with the ROV. Task props are not debris unless the task notes say so.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "Companies are not permitted to leave debris"
+   }
+  ]
+ },
+ {
+  "id": "qa-072",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Can a team member reach into the pool to get something?",
+  "a": "Only arms and hands may go into the pool, and no one may enter the water for a recovery. Breaking that is penalized or leads to disqualification depending on how serious it is.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "No demo team member shall enter the water"
+   }
+  ]
+ },
+ {
+  "id": "qa-073",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When can the pilot leave the station to work on the ROV?",
+  "a": "Only when the ROV is on the surface at the side of the pool.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 90,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "Pilots can only leave"
+   }
+  ]
+ },
+ {
+  "id": "qa-074",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How do we challenge a judge's decision?",
+  "a": "Say so right away during the 15 minute run, or while the judge reviews scoring with your CEO in the 5 minute breakdown. The chief judge's ruling is final, and pushing it further can cost points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 91,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "during the 15-minute product demonstration run"
+   }
+  ]
+ },
+ {
+  "id": "qa-075",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What does the product demonstration station look like?",
+  "a": "It is roped off with 2 or 3 chairs and a 6 foot table within 3 m of the pool edge. It is set up so the pilots can only see the ROV through its cameras.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 89,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "2-3 chairs"
+   }
+  ]
+ },
+ {
+  "id": "qa-076",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Can we use our own video to challenge a ruling or the timing?",
+  "a": "No. You may film for fun and learning, but video is not used as an instant replay to review judges' decisions or timing.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 89,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "instant replay"
+   }
+  ]
+ },
+ {
+  "id": "qa-077",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "How many times can we try to pass safety inspection?",
+  "a": "Three. After a failure you can fix the problem and be inspected twice more. Fail the third time, with the chief judge confirming, and you are out of the underwater product demonstration. You can still do the engineering and communication parts.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 56,
+    "section": "2.0 Safety",
+    "find": "re-inspected twice"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.1 Safety Inspection Protocol",
+    "find": "third safety inspection"
+   }
+  ]
+ },
+ {
+  "id": "qa-078",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Is the safety inspection scored?",
+  "a": "New for 2027, it is pass or fail and you do not lose points for failing. The separate workmanship inspection is worth 50 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "pass/fail"
+   }
+  ]
+ },
+ {
+  "id": "qa-079",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How are workmanship points lost?",
+  "a": "You lose 5 to 10 points for each workmanship issue the inspector finds, out of 50. You get only one workmanship inspection.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "5 to 10 points per issue"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.1 Safety Inspection Protocol",
+    "find": "one workmanship inspection"
+   }
+  ]
+ },
+ {
+  "id": "qa-080",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Can a workmanship problem keep us out of the water?",
+  "a": "No. Workmanship problems only cost points. A safety problem is what keeps you out of the water until it is fixed.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 56,
+    "section": "2.0 Safety",
+    "find": "workmanship standards will have points deducted"
+   }
+  ]
+ },
+ {
+  "id": "qa-081",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "When must we do our first safety inspection at the World Championship?",
+  "a": "Right after you check in, which is Tuesday June 22 or Wednesday June 23, 2027. You must pass before opening ceremonies on Day 1 or you are out of the underwater product demonstration.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "Tuesday, June 22nd"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "prior to opening ceremonies"
+   }
+  ]
+ },
+ {
+  "id": "qa-082",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What if we do not show up for our first inspection?",
+  "a": "It is done without you, which costs all 50 workmanship points and counts as a failed first safety inspection. You still get two more tries at safety.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "in absentia"
+   }
+  ]
+ },
+ {
+  "id": "qa-083",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "What is the Blue PASSED card?",
+  "a": "The card you get when you pass inspection, with your company number on it. You show it to the pool practice or product demonstration judge before the ROV goes in the water.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3.1 Safety Inspection Protocol",
+    "find": "Blue PASSED Card"
+   }
+  ]
+ },
+ {
+  "id": "qa-084",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Does every piece of equipment have to be inspected?",
+  "a": "Yes. Everything used on the ROV must take part in and pass inspection, and using a device that did not is a disqualification. Prepare as if you were heading to a run.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "MUST participate in and pass safety inspection"
+   }
+  ]
+ },
+ {
+  "id": "qa-085",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Should we use see-through enclosures?",
+  "a": "MATE highly recommends clear enclosures on the ROV and float. Inspectors must be able to see inside, so if yours is not clear you must open it for them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "transparent, see-through"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "display the contents"
+   }
+  ]
+ },
+ {
+  "id": "qa-086",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "What are some safety violations teams have been caught with before?",
+  "a": "Using equipment that was not inspected, pneumatics without a diagram or without passing the fluid power quiz, motors or gears not guarded to IP-20, and sharp objects that were not marked.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 56,
+    "section": "2.0 Safety",
+    "find": "Examples of safety violations"
+   }
+  ]
+ },
+ {
+  "id": "qa-087",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What are some workmanship violations teams have been caught with before?",
+  "a": "An SID with no fuse or no FLA, loose boards, weak strain relief, a messy control box with unlabeled wires, bad terminations, exposed copper, and jumper pins in the final control box.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 56,
+    "section": "2.0 Safety",
+    "find": "Examples of workmanship violations"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.0 Safety",
+    "find": "Jumper pins"
+   }
+  ]
+ },
+ {
+  "id": "qa-088",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Who has to make a JSEA, and what happens without one?",
+  "a": "Companies going to the World Championship must submit one, bring it to the safety inspection and show it at the mission station before each attempt. You earn 5 points for presenting it, and no JSEA means no product demonstration run. A regional may or may not require it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "without a JSEA will not be allowed"
+   }
+  ]
+ },
+ {
+  "id": "qa-089",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What should the JSEA cover?",
+  "a": "Only deck and dive operations: entering the deck, system setup, power up checks, pool side operation, launch and recovery, and breakdown. Shop and tool safety for building the ROV does not belong in it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 59,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "deck/dive operations only"
+   }
+  ]
+ },
+ {
+  "id": "qa-090",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What is a JSEA?",
+  "a": "A step by step list of a job's tasks, the hazards at each step, and the controls that reduce the risk. It also names who is responsible for each safeguard. Offshore companies use them all the time.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "step-by-step"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 58,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "Assign responsibility"
+   }
+  ]
+ },
+ {
+  "id": "qa-091",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "In what order should safeguards in a JSEA be chosen?",
+  "a": "First try to eliminate the risk, then engineer a way to reduce it, and only then rely on personal protective equipment for what remains.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 58,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "Safeguard Hierarchy"
+   }
+  ]
+ },
+ {
+  "id": "qa-092",
+  "tags": [
+   "safety",
+   "room-inventory"
+  ],
+  "vehicle": "team",
+  "q": "What should we wear at the pool and in the workshop?",
+  "a": "Closed-toe shoes on the pool deck and safety glasses whenever you work on the vehicle. Tie back long hair and secure loose clothing and jewelry.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 92,
+    "section": "3.3 Design & Safety Considerations",
+    "find": "Close-toed shoes"
+   }
+  ]
+ },
+ {
+  "id": "qa-093",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Are wireless controllers allowed?",
+  "a": "Radio transmitters on a separate battery are permitted, but MATE will not stop the clock for interference, and nearby controllers can even hijack yours. Use them at your own risk.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 92,
+    "section": "3.3 Design & Safety Considerations",
+    "find": "hijack"
+   }
+  ]
+ },
+ {
+  "id": "qa-094",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Do we need life jackets?",
+  "a": "Not at the World Championship, and none are provided. A regional may require them, so ask your regional coordinator.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 92,
+    "section": "3.3 Design & Safety Considerations",
+    "find": "Personal flotation devices"
+   }
+  ]
+ },
+ {
+  "id": "qa-095",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Who is allowed to work on the ROV?",
+  "a": "Only student company members. Teachers, mentors, parents and non-competing students can advise but cannot work on it, which includes writing or editing code, at home, at school or at the event.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 87,
+    "section": "Part 3: Competition Rules, 3.1 General",
+    "find": "ALL work done on the vehicle"
+   }
+  ]
+ },
+ {
+  "id": "qa-096",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Can adults do the calibration or fix the ROV at the event?",
+  "a": "No. Calibration and field maintenance must be done by company members, not mentors or advisors.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-009"
+   }
+  ]
+ },
+ {
+  "id": "qa-097",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Can we buy a complete ROV?",
+  "a": "No. Buying and competing with a complete assembled commercial ROV is not allowed. Kits and commercial or reused parts are fine if they meet the rules and you can explain why you chose them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 88,
+    "section": "Part 3: Competition Rules, 3.1 General",
+    "find": "complete, assembled, commercial"
+   }
+  ]
+ },
+ {
+  "id": "qa-098",
+  "tags": [
+   "scoring",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Is it okay to buy parts instead of building them?",
+  "a": "Yes, commercial and reused parts are fine if they meet the specs. The judges score how well you explain the choice, including build versus buy and new versus used, in your documentation and presentation.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 87,
+    "section": "Part 3: Competition Rules, 3.1 General",
+    "find": "build or buy"
+   }
+  ]
+ },
+ {
+  "id": "qa-099",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What if we miss our assigned time slot?",
+  "a": "You get no score for that category. Slots cannot be swapped with another company.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 88,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "NOT permitted to switch time slots"
+   }
+  ]
+ },
+ {
+  "id": "qa-100",
+  "tags": [
+   "scoring",
+   "frame"
+  ],
+  "vehicle": "team",
+  "q": "When should we show up for size and weight at the World Championship?",
+  "a": "In the on-deck circle 20 to 30 minutes before your run. If you are late, you still must be measured first, and the mission clock starts anyway.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 88,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "20 to 30 minutes"
+   }
+  ]
+ },
+ {
+  "id": "qa-101",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Will our regional use the same rules and scoring?",
+  "a": "Not necessarily. The manual says over and over that regionals can change tasks, timing, attempts, documents and equipment. Ask your regional coordinator or read your regional contest's website.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "Regional competitions may not include all three tasks"
+   }
+  ]
+ },
+ {
+  "id": "qa-102",
+  "tags": [
+   "scoring",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Where do we ask MATE a rules question?",
+  "a": "Post it on the MATE ROV Competition Forum Board, where staff answer so every company sees it. Search first so you do not repeat a question, and name the rule, such as ELEC-002R, and your class. All rulings go on the 2027 Official Rulings thread.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 55,
+    "section": "1.0 General",
+    "find": "Forum"
+   }
+  ]
+ },
+ {
+  "id": "qa-103",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points are in Task 1, and how is it split?",
+  "a": "The manual gives Task 1 a total of 125 points across three parts: 1.1 seagrass field, 1.2 mid-water species program, and 1.3 deep sea relay. The listed items add up to 120 (50, 25 and 45). The three task totals add to the manual's stated 350, so a Task 1 item may be listed 5 points low. Ask MATE or check the rulings.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Total points = 125"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Install the primary node"
+   }
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "qa-104",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Does Task 1 have to be done in a set order?",
+  "a": "No. The Task 1 missions can be done in any order, and you can leave for other tasks and come back.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "may be completed in any order"
+   }
+  ]
+ },
+ {
+  "id": "qa-105",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we collect the seagrass, and what is it worth?",
+  "a": "Take the healthy seagrass from its 30 cm by 30 cm green square on the bottom and put it on the pool deck for 5 points. The seagrass is a painted PVC tee with pipe cleaners.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "healthy seagrass bed"
+   }
+  ]
+ },
+ {
+  "id": "qa-106",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does the transect survey work?",
+  "a": "An 8 m rope runs through the area with ten 2 inch numbers, 0 through 9. Drive along it and show the judge all ten on one of your cameras for 10 points. Seeing at least four but not all ten earns 5.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "ten 2-inch numbers"
+   }
+  ]
+ },
+ {
+  "id": "qa-107",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Could a transect number be face down?",
+  "a": "No. Numbers may face up or sideways, but never down toward the pool floor. The judge has to be able to read each one on your video.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "face down against the bottom"
+   }
+  ]
+ },
+ {
+  "id": "qa-108",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we score the seedling planting?",
+  "a": "Plant two seedlings in each of the two black 30 cm squares attached to the transect rope, for 5 points per square and 10 total. Four seedlings wait at the pool side at the start.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "plant two seagrass seedlings in each"
+   }
+  ]
+ },
+ {
+  "id": "qa-109",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as a planted seedling?",
+  "a": "The green base tee must be completely inside the black pipe of the square. Both seedlings in a square must be inside to score, and they must stay there all run. If one is moved out you lose the points but can replant it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "completely inside the black pipe"
+   }
+  ]
+ },
+ {
+  "id": "qa-110",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What if only one seedling is in a square?",
+  "a": "No points for that square yet, but you can keep moving the seedling or seedlings into place until both are inside.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "or only one"
+   }
+  ]
+ },
+ {
+  "id": "qa-111",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does the seagrass image comparison work?",
+  "a": "Compare last year's 10 by 10 grid image, kept at the mission station, with the current laminated grid on the pool bottom. Green squares mean seagrass. Tell the judge the overall change in green squares for 5 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "10x10 grid"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "overall"
+   }
+  ]
+ },
+ {
+  "id": "qa-112",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we report the change in the grid?",
+  "a": "Report the net change in green squares: 62 green before and 67 now is a recovery of 5 squares, 58 before and 47 now is a decrease of 11, and no change is zero squares.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "62 green squares"
+   }
+  ]
+ },
+ {
+  "id": "qa-113",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What are the two parts of the turbidity task?",
+  "a": "Remove the cover from the water sample for 5 points, then report the sample's turbidity in NTU and its level for another 5, up to 10 in all.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Remove the cover"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "successfully removing the cover is defined"
+   }
+  ]
+ },
+ {
+  "id": "qa-114",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "q": "What is the turbidity cover and does it count as debris?",
+  "a": "It is a 3 inch PVC end cap with a rope handle. Once the ROV controls it and it no longer touches the 2 inch pipe it counts, and it is not debris, so you can leave it on the bottom or bring it up.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "NOT considered"
+   }
+  ]
+ },
+ {
+  "id": "qa-115",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "q": "How can we measure turbidity: in the water or on the surface?",
+  "a": "Either one. You can measure in place in the 2 inch pipe, or bring a sample to the pool side and test it there. Both earn the same 5 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "in situ"
+   }
+  ]
+ },
+ {
+  "id": "qa-116",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "q": "What is the water sample made of, and can we calibrate against anything?",
+  "a": "Water mixed with salt for density and milk for cloudiness. MATE keeps a turbid sample on the pool deck for teams to test, calibrate and compare their sensors against.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "mixed with salt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "available on the pool deck"
+   }
+  ]
+ },
+ {
+  "id": "qa-117",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What is the HIGH turbidity level?",
+  "a": "Anything above 500 NTU. The other levels are ZERO under 5, LOW 5.01 to 40, and MEDIUM 40.01 to 500.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "qa-118",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "Can the turbidity sensor be an independent sensor?",
+  "a": "Yes, it may be built as one but does not have to be. An independent sensor needs surface power and a SID of its own, and it can be removable so it is left out of the ROV weight.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "find": "but is not required to be"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "find": "turbidity sensor for Task 1.1"
+   }
+  ]
+ },
+ {
+  "id": "qa-119",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does the crab trap task work?",
+  "a": "Place a new crab trap upright inside a 40 cm yellow square on the bottom for 5 points, and bring the old trap to the pool deck for 5 more. The two traps are identical mesh covered PVC frames with a #386 U-bolt on top.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "40 cm x 40 cm"
+   }
+  ]
+ },
+ {
+  "id": "qa-120",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "When is the new crab trap counted as deployed?",
+  "a": "When it is no longer touching the ROV, completely inside the yellow pipe, and upright. It must stay there all run, or you lose the points and have to redeploy it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "completely inside the yellow"
+   }
+  ]
+ },
+ {
+  "id": "qa-121",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "How heavy are the Task 1 props?",
+  "a": "In water, the crab traps weigh under 15 N, the primary node under 20 N, and the pressure and tilt sensor under 30 N.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "less than 15 Newtons"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "less than 20 Newtons"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "less than 30 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "qa-122",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What do we grab to carry props with a #386 U-bolt?",
+  "a": "The crab traps, the solar panels, and the cargo payload all have a #386 U-bolt as the carrying point. The cargo payload may only be carried by its U-bolt.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "#386 U-bolt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "#386 U-bolt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "they cannot attach to any other"
+   }
+  ]
+ },
+ {
+  "id": "qa-123",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What is the mid-water program task?",
+  "a": "Develop a program that finds organisms in a MATE video and draws a box around each one. It earns 5 points when you submit an explanation of the program before the event and bring a printed copy to the mission station.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "bounding box around any organism"
+   }
+  ]
+ },
+ {
+  "id": "qa-124",
+  "tags": [
+   "imaging",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "Do we need to submit the program explanation early?",
+  "a": "At the World Championship, yes, submit it with your other documents, and the file type is called explanation of program. You must also carry a printed copy to the mission station. A regional may or may not require early submission.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "explanation of program"
+   }
+  ]
+ },
+ {
+  "id": "qa-125",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "Can we improve the program after we submit it?",
+  "a": "Yes. What you bring to the mission station may be different from what you turned in.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "allowed"
+   }
+  ]
+ },
+ {
+  "id": "qa-126",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "What do we get to run the mid-water program on?",
+  "a": "A USB type A thumb drive with a 45 second mp4 video, handed to you when the run starts. Practice videos and a few annotated examples are available beforehand.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "45 second .mp4"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "Practice videos"
+   }
+  ]
+ },
+ {
+  "id": "qa-127",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as a species of interest, and what is marine snow?",
+  "a": "Any organism that is not marine snow, the small white drifting particles. You can mark a definite species and a possible species with different box colors.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "not marine snow"
+   }
+  ]
+ },
+ {
+  "id": "qa-128",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points is identifying species worth?",
+  "a": "20 points if your program does it autonomously, or 10 points if a person watches and enters the data manually.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Autonomously – 20 points"
+   }
+  ]
+ },
+ {
+  "id": "qa-129",
+  "tags": [
+   "imaging",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "What must the annotation spreadsheet show?",
+  "a": "An entry for every species of interest, definite or possible, with the time it first appears and the time it disappears in the video. For example, species 2 seen from the 16 second mark to the 23 second mark.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "annotated table"
+   }
+  ]
+ },
+ {
+  "id": "qa-130",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "How autonomous does the program have to be for 20 points?",
+  "a": "You may open the video and start the program by hand, but the program itself must draw the boxes and fill in the spreadsheet. You must show the whole video run and the spreadsheet before time ends.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "manually input the mp4 video"
+   }
+  ]
+ },
+ {
+  "id": "qa-131",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "Can we write the manual annotation on paper?",
+  "a": "You can take notes on paper while you watch, but the data must be typed into a computer spreadsheet before you show the judge. A paper sheet is not accepted.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "cannot show the judge a"
+   }
+  ]
+ },
+ {
+  "id": "qa-132",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What are the points and rules for installing the primary node?",
+  "a": "10 points for putting the milk crate node completely inside the orange 35 cm square, not touching the ROV. If any part rests on the pipe it does not count, and it must stay there all run.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "35 cm x 35 cm"
+   }
+  ]
+ },
+ {
+  "id": "qa-133",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we connect the primary node to the generator?",
+  "a": "The generator is on the bottom within 1 m of the node's square. Remove its cover for 5 points, then push the node's 2 inch connector into the generator's 3 inch port for 5 more. It must stay in all run.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "within 1 meter of the primary node"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2-inch connector no longer in contact"
+   }
+  ]
+ },
+ {
+  "id": "qa-134",
+  "tags": [
+   "frame",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What are the three pressure and tilt sensor jobs?",
+  "a": "Install it in its red 50 cm square for 5 points, connect it to the primary node for 5 points, and level it for 15 points. All three legs must be inside the red pipe.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "50 cm x 50 cm"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "three legs of the sensor"
+   }
+  ]
+ },
+ {
+  "id": "qa-135",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "q": "How is the sensor connected to the node?",
+  "a": "A 2 m rope joins a connector to the sensor. Push the connector's two half inch pipes into the node's two 1 and a half inch pipes. The red square is within 1 m of the orange square.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2 meters of"
+   }
+  ]
+ },
+ {
+  "id": "qa-136",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How is the sensor leveled and what counts as level?",
+  "a": "Each leg has a hex bolt, and turning the tee at the top of a leg raises or lowers it. The sensor is level when the bubble in the bubble level is completely inside the 2 degree circle, and you show the judge.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2o circle"
+   }
+  ]
+ },
+ {
+  "id": "qa-137",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Can we level the sensor on the surface and then place it?",
+  "a": "No. Leveling must be done on the bottom of the pool. You can level it before or after connecting it to the node.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "bottom of the pool"
+   }
+  ]
+ },
+ {
+  "id": "qa-138",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "q": "Does the sensor need to stay level for the whole run?",
+  "a": "The install and connection points must stay in place all run. For leveling, the manual defines success as showing the judge the bubble inside the 2 degree circle, so show it clearly.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "Companies must show the station"
+   }
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "qa-139",
+  "tags": [
+   "imaging",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points are in Task 1.3?",
+  "a": "Up to 45 by the listed items: 10 for the primary node, up to 10 for the generator connection, and up to 25 for the sensor (5 install, 5 connect, 15 level).",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Anchor the Starting Block"
+   }
+  ]
+ },
+ {
+  "id": "qa-140",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points are in Task 1.1 and 1.2?",
+  "a": "Task 1.1 items add up to 50: seagrass 5, transect up to 10, seedlings 10, image comparison 5, turbidity up to 10, crab traps up to 10. Task 1.2 adds up to 25: 5 for the program and up to 20 for the identification.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Draft the All-Stars"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Mid-water Play by Play"
+   }
+  ]
+ },
+ {
+  "id": "qa-141",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points are in Task 2 and how is it split?",
+  "a": "The manual lists 155 points: 2.1 solar panel 45, 2.2 recover a tool 25, 2.3 hurricane 20, 2.4 cargo docking 20, 2.5 antenna 15, and 2.6 loss of communications 30.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Total points = 155"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Task 2.1 Solar Panel Pit Stop"
+   }
+  ]
+ },
+ {
+  "id": "qa-142",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Does Task 2 have to be done in order?",
+  "a": "The six parts can be done in any order, but the steps inside 2.1 must be done in order. You can pause 2.1 midway, do other tasks, and come back to finish it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "steps of Task 2.1 must"
+   }
+  ]
+ },
+ {
+  "id": "qa-143",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we identify the damaged solar panel area?",
+  "a": "Show the judge the damaged spot on a video screen for 5 points. The damage is a small piece of black tape, 3 cm by 0.5 cm, on the panel.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "3 cm x 0.5 cm"
+   }
+  ]
+ },
+ {
+  "id": "qa-144",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What are the steps and points in the solar panel pit stop?",
+  "a": "Identify the damage 5, disengage the breaker 5, unplug main power 5, remove the damaged panel 5, install the new panel 15, plug main power back in 5, and re-engage the breaker 5. That is 45 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Install a new solar panel – 15 points"
+   }
+  ]
+ },
+ {
+  "id": "qa-145",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Can we swap the solar panel before we disconnect power?",
+  "a": "No. You must find the damage, disconnect the array, then remove and replace the panel, then reconnect. Removing the panel before disconnecting is not allowed.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "Companies cannot remove and replace"
+   }
+  ]
+ },
+ {
+  "id": "qa-146",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we disengage the breaker?",
+  "a": "Rotate its handle 90 degrees. That moves a magnet away from a reed switch and a blue LED turns off, which you show the judge for 5 points. If a regional builds it without the LED, turning the handle 90 degrees counts.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "rotate a handle 90"
+   }
+  ]
+ },
+ {
+  "id": "qa-147",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we disconnect and reconnect main power?",
+  "a": "Pull the 2 inch plug out of the 3 inch socket and a green LED goes off (5 points). Later push it back in and the LED comes on (5 points). Without the LED at a regional, the plug just needs to be out of or in the socket.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "remove the power plug from the socket"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "reconnect main power"
+   }
+  ]
+ },
+ {
+  "id": "qa-148",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we remove and replace the solar panel?",
+  "a": "Take the damaged panel to the pool deck by its U-bolt for 5 points. Carry the new panel down and set it between the two parallel half inch pipes, about 3.5 cm apart, with the panel's 2 inch pipe touching both, for 15 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "approximately 3.5 cm apart"
+   }
+  ]
+ },
+ {
+  "id": "qa-149",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What must stay true after we reconnect the array?",
+  "a": "Both the main power LED and the breaker LED must stay on for the rest of the run. If one turns off you lose those points but can turn it back on to regain them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "must remain on for the entire"
+   }
+  ]
+ },
+ {
+  "id": "qa-150",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "How heavy is a solar panel?",
+  "a": "Both the damaged panel and the new one weigh under 10 N in water.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "less than 10 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "qa-151",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How do we start the dropped tool recovery?",
+  "a": "Park the ROV on the bottom with at least part of it inside the 1 m blue square and show the judge for 5 points. The tool starts on the pool side and is negatively buoyant.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "1 meter x 1 meter square"
+   }
+  ]
+ },
+ {
+  "id": "qa-152",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does the tool toss work and how many points can we get?",
+  "a": "After the judge confirms you are in the square, a teammate throws the tool in. The ROV must stay on the bottom until the tool hits the water, then it may go catch it. Catching it before it touches the bottom is 15 points, after is 5.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "company member may throw the tool"
+   }
+  ]
+ },
+ {
+  "id": "qa-153",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What does 'before the tool hits bottom' include?",
+  "a": "The tool must be under the ROV's control before it touches the pool floor or any prop on the bottom. Touching a prop counts as hitting the bottom.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "before any part of the tool"
+   }
+  ]
+ },
+ {
+  "id": "qa-154",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Do we have to bring the recovered tool back?",
+  "a": "Yes, for 5 more points you put it on the pool deck.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "placing the tool on the pool deck"
+   }
+  ]
+ },
+ {
+  "id": "qa-155",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How exact does the hurricane eye position have to be?",
+  "a": "Within 5 arcminutes of the true latitude and longitude, reported in degrees, minutes and seconds, for 5 points. You get only one chance.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.3 Video Review",
+    "find": "5 arcminutes"
+   }
+  ]
+ },
+ {
+  "id": "qa-156",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What is the hurricane tracking task?",
+  "a": "First find the eye's position on a map. Then you get 8 data points to plot on mapping software for 5 points, make a labeled track with wind speed and a hurricane category key for 5 points, and make an AI graphic of the predicted path for 5 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Display all 8 data points"
+   }
+  ]
+ },
+ {
+  "id": "qa-157",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When and how do we get the eight hurricane data points?",
+  "a": "After you report the eye's position, whether right or wrong. They come on a USB A thumb drive as csv and xls files and as a printed sheet.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 38,
+    "section": "Task 2.3 Video Review",
+    "find": "8 latitude and longitude data points"
+   }
+  ]
+ },
+ {
+  "id": "qa-158",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Which mapping software can we use?",
+  "a": "Google Earth, ArcGIS Earth, NASA WorldWind, Marble, or another program. Success is showing the judge the eight points on a video display.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 38,
+    "section": "Task 2.3 Video Review",
+    "find": "Google Earth, ArcGIS Earth"
+   }
+  ]
+ },
+ {
+  "id": "qa-159",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What must the hurricane track image include?",
+  "a": "Each data point labeled with its wind speed, plus a key based on the Saffir-Simpson wind scale. The same map may combine the plotted points and the track.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 39,
+    "section": "Task 2.3 Video Review",
+    "find": "Saffir-Simpson"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 40,
+    "section": "Task 2.3 Video Review",
+    "find": "may combine the plotting"
+   }
+  ]
+ },
+ {
+  "id": "qa-160",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What wind speeds are each hurricane category?",
+  "a": "Category 1 is 119 to 153 km/h, 2 is 154 to 177, 3 is 178 to 208, 4 is 209 to 251, and 5 is over 252. Tropical storm is 62 to 118 and tropical depression is under 61.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 39,
+    "section": "Task 2.3 Video Review",
+    "find": "209 to 251"
+   }
+  ]
+ },
+ {
+  "id": "qa-161",
+  "tags": [
+   "scoring",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Does the hurricane task make us use AI?",
+  "a": "Yes, for this one task. You use the eight positions plus wind speed, pressure and sea surface temperature to write a prompt that makes an AI graphic of the predicted path, showing at least four estimated points past the last one. Showing the judge the result earns 5 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.3 Video Review",
+    "find": "four estimated points"
+   }
+  ]
+ },
+ {
+  "id": "qa-162",
+  "tags": [
+   "frame",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "What is the cargo payload and how do we carry it?",
+  "a": "A 5 gallon bucket with corrugated plastic, a 2 inch pipe that goes into the docking bay port, and a #386 U-bolt. You may only carry it by that U-bolt.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "5-gallon bucket"
+   }
+  ]
+ },
+ {
+  "id": "qa-163",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "What camera does MATE put in the docking bay?",
+  "a": "A simple color camera pointing up inside the 4 inch bay pipe, feeding a monitor on the surface. You can use that monitor or send the feed to your own monitor.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "MATE will provide a camera"
+   }
+  ]
+ },
+ {
+  "id": "qa-164",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "Can we bring our own docking camera?",
+  "a": "Yes. Tell the station judges when you enter at setup. It must sit in a pipe 4 inches or smaller, at least 15 cm inside, and the pipe must be opaque. It counts as an independent sensor, so it needs surface power and a SID.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "inside a pipe 4-inches"
+   }
+  ]
+ },
+ {
+  "id": "qa-165",
+  "tags": [
+   "frame",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "How big can a company-built docking bay be?",
+  "a": "Under 60 cm tall, with the base reaching no more than 25 cm from the center of the pipe, so under 50 cm across. You build the whole thing, including the base, weight and the cable to the surface.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "less than 60 cm in height"
+   }
+  ]
+ },
+ {
+  "id": "qa-166",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does autonomous docking work for 20 points?",
+  "a": "The ROV starts at the surface with the payload, the pilot may press a button to start, then must go hands-off while the program inserts the payload. After it is in, the pilot can take over to release it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "hands-off"
+   }
+  ]
+ },
+ {
+  "id": "qa-167",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What if the autonomous docking fails?",
+  "a": "You may try again, but you must bring the payload back to the surface and start the whole process again from there.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "begin at the surface"
+   }
+  ]
+ },
+ {
+  "id": "qa-168",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points is manual docking?",
+  "a": "10 points when the payload is no longer touching the ROV and is inserted in the bay. The camera in the bay may guide you. Autonomous docking earns 20.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "10 points if they successfully manually"
+   }
+  ]
+ },
+ {
+  "id": "qa-169",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "Why use an external camera for docking?",
+  "a": "Because the payload can block your own cameras. Extra corrugated plastic may even be added to hide the bay from the ROV, so the bay camera is how you guide it in.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "obscured by the cargo payload"
+   }
+  ]
+ },
+ {
+  "id": "qa-170",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "How heavy is the cargo payload?",
+  "a": "Under 10 N in water.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "less than 10 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "qa-171",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How does the SGANT antenna task work?",
+  "a": "Install the new antenna by pushing its two base pipes through the slot in the corrugated plastic port for 10 points, then insert its power and communications link into the 1 and a quarter inch port for 5 points. Both must stay in all run.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "Install the new SGANT"
+   }
+  ]
+ },
+ {
+  "id": "qa-172",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "How heavy is the SGANT?",
+  "a": "Under 10 N in water.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "SGANT will weigh less than 10"
+   }
+  ]
+ },
+ {
+  "id": "qa-173",
+  "tags": [
+   "rov-sensors",
+   "scoring",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What is the loss of communications task?",
+  "a": "Build an off switch that cuts all communications to the ROV but not its power. The ROV then must reach the surface and signal the mission station. The points depend on how it surfaces.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "off switch for their communications"
+   }
+  ]
+ },
+ {
+  "id": "qa-174",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What do we submit for the loss of communications protocol?",
+  "a": "A document describing how you shut off communications, what the vehicle does to return to the surface, and how it signals once there, with a short description of any program. It earns 5 points when submitted early and shown at the station, due May 20, 2027 for the World Championship.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "should include the"
+   }
+  ]
+ },
+ {
+  "id": "qa-175",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "How many points for each way of surfacing after losing communications?",
+  "a": "Fully autonomous is 20 points, initiating a timed program first is 10, and floating up by buoyancy alone is 5.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Fully Autonomous"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Buoyancy: Companies"
+   }
+  ]
+ },
+ {
+  "id": "qa-176",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as fully autonomous surfacing?",
+  "a": "A program on the vehicle notices communications are lost and then runs the thrusters to bring it up. You may not start a program before disabling communications.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "may not engage a program prior"
+   }
+  ]
+ },
+ {
+  "id": "qa-177",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as the initiate-program option?",
+  "a": "You start a program, then cut communications, and the program thrusts the ROV up after a set delay. It is worth 10 points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "set period of time after"
+   }
+  ]
+ },
+ {
+  "id": "qa-178",
+  "tags": [
+   "scoring",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as surfacing by buoyancy?",
+  "a": "The thrusters do not run and the ROV rises on its own buoyancy, for 5 points. No program is needed.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "natural buoyancy"
+   }
+  ]
+ },
+ {
+  "id": "qa-179",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "Where does the ROV start for the loss of communications test, and can we touch the controls?",
+  "a": "In the 1 m blue square on the bottom, the same square as Task 2.2, and tell the judge which task you are attempting. After you disable communications you must be completely hands-free until the ROV breaks the surface.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "1 meter x 1 meter square designated"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "completely hands free"
+   }
+  ]
+ },
+ {
+  "id": "qa-180",
+  "tags": [
+   "scoring",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "q": "How must the ROV signal the station after it surfaces?",
+  "a": "With an electronic message or a visual signal such as lights, as long as it matches your documentation, for 5 points. The signal may only start after the ROV surfaces. LEDs that are on the whole run do not count.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "signal to the shore side station"
+   }
+  ]
+ },
+ {
+  "id": "qa-181",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "q": "What if the surfacing test fails?",
+  "a": "You may try again, but you must turn communications back on, move back into the blue square, and start over.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "reengage communications"
+   }
+  ]
+ },
+ {
+  "id": "qa-182",
+  "tags": [
+   "float-em",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "How do we earn the 5 Game Plan points?",
+  "a": "Submit a non-ROV device document that meets DOC-004 and bring the float to the product demonstration station. The manual words it as the float having a buoyancy engine, so a float without one may be at risk for these points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 47,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Companies will receive 5 points for"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004"
+   }
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "qa-183",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "What counts as a buoyancy engine?",
+  "a": "A system that moves fluid between the inside and outside of the float to change its density. Using motors to move air or liquid counts. Thrusters that push the float with a propeller or a water jet do not.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 47,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "A buoyancy engine moves fluid"
+   }
+  ]
+ },
+ {
+  "id": "qa-184",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "What must the float send before it dives?",
+  "a": "At least one complete data packet to the shore receiver once it is deployed on the surface, for 5 points. Extra packets are fine.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Successfully transmitting the information"
+   }
+  ]
+ },
+ {
+  "id": "qa-185",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "q": "What if the float forgets to transmit before descending?",
+  "a": "If it has not started its first profile you may recover it and repair it. If it already descended, you can keep going but lose the points for transmitting before the first profile.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "may recover the float"
+   }
+  ]
+ },
+ {
+  "id": "qa-186",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "q": "What is in the data packet?",
+  "a": "Company number, time, pressure or depth, water temperature, and light, plus anything extra you want. Everything must line up with the same time stamp.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "defined data packet"
+   }
+  ]
+ },
+ {
+  "id": "qa-187",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "q": "What units must the float's data use?",
+  "a": "Pressure in pascals or kilopascals, depth in meters or centimeters, and temperature in degrees Celsius. Light may be in any unit that fits your sensor, like W/m2, lux, volts or digital counts, as long as you say what it is.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Pressure data must be displayed"
+   }
+  ]
+ },
+ {
+  "id": "qa-188",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "q": "How do other floats not mess up our data link?",
+  "a": "MATE only requires what is sent, not how. You decide the radio method, and the manual warns that other companies will be transmitting at the same time, while your receiver should only accept your own float.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "other companies transmitting"
+   }
+  ]
+ },
+ {
+  "id": "qa-189",
+  "tags": [
+   "float-em",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "When does a profile count as complete?",
+  "a": "Any part of the float starts on or above the surface, goes down to 4.0 m or deeper, and comes back up to break the surface. A float that sinks to the pool floor still completes it, but it loses the hold points and takes the touching bottom penalty.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "breaking the surface once again"
+   }
+  ]
+ },
+ {
+  "id": "qa-190",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "How many data packets do we show after each profile?",
+  "a": "At least 10 packets from the profile, shown on a screen for the station judge, to earn the 5 transmission points for that profile.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "at least 10 data packets"
+   }
+  ]
+ },
+ {
+  "id": "qa-191",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "What if the depth sensor is not at the top of the float?",
+  "a": "Tell the judge the offset before deployment. The top of the float is what must be at 2.0 m, so the sensor's allowed range shifts. Example: a sensor 25 cm below the top reads 1.92 to 2.58 m.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "communicate the offset"
+   }
+  ]
+ },
+ {
+  "id": "qa-192",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "What are the nine depths and how is temperature judged?",
+  "a": "Readings at 4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5 and 0.0 m, each within 20 cm. All nine temperatures must be within 2.0 C of the true value. MATE has a temperature readout in the practice area for comparison.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "MATE will supply a temperature readout"
+   }
+  ]
+ },
+ {
+  "id": "qa-193",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "How strict is the light reading?",
+  "a": "There is no range limit. You just need a light value for each of the nine depths, and each packet must show the right depth and a temperature in range.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "no range limit"
+   }
+  ]
+ },
+ {
+  "id": "qa-194",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "q": "What light sensor can we use?",
+  "a": "Any you like. You must report what physical quantity it measures and its units, and DOC-004 must describe the sensor type and units. A photoresistor reports resistance, while an irradiance sensor reports W/m2.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 52,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "simple photoresistor"
+   }
+  ]
+ },
+ {
+  "id": "qa-195",
+  "tags": [
+   "float-em",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "What if the float misses on the first profile but works on a later one?",
+  "a": "It can keep doing profiles until data transmits, and the judge keeps the higher score for each item. You must tell the judge and show the data that proves the extra points. A third profile adds nothing for completing a profile.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 52,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "replace the lower score"
+   }
+  ]
+ },
+ {
+  "id": "qa-196",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "How do we graph the float data?",
+  "a": "Make a graph of temperature against depth and another of light against depth, with the measurement on the X axis and depth on the Y axis, for 5 points each. Use data from one profile, and draw them on a computer, not by hand.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "depth on the Y axis"
+   }
+  ]
+ },
+ {
+  "id": "qa-197",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "When must the graphs be finished?",
+  "a": "Within the 15 minute product demonstration time. You can type or paste the data points into a device by hand.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Graphing of data must occur"
+   }
+  ]
+ },
+ {
+  "id": "qa-198",
+  "tags": [
+   "float-sensors",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "What happens if we ask for MATE's data to graph?",
+  "a": "You get MATE temperature and light data to graph for 5 points each, but you give up the points for sending packets, taking sensor readings, and graphing your own data. Depth hold points can still count if your data shows it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "forfeit the opportunity"
+   }
+  ]
+ },
+ {
+  "id": "qa-199",
+  "tags": [
+   "float-em",
+   "scoring"
+  ],
+  "vehicle": "float",
+  "q": "What is the penalty for touching the bottom?",
+  "a": "5 points, once per vertical profile, no matter how many times the float touches.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Companies can only get one penalty"
+   }
+  ]
+ },
+ {
+  "id": "qa-200",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "What does the float station look like at the World Championship?",
+  "a": "A separate station in the diving well run by two company members, with AC power but no compressed air. The pool there is 5.18 m deep, and a shallower regional pool adjusts the depths.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "compressed air will not"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "5.18 meters"
+   }
+  ]
+ },
+ {
+  "id": "qa-201",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "Can the float use a camera or thrusters?",
+  "a": "Thrusters are allowed, but no camera may be on the float to take images or video of sensor data and send them up.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-002"
+   }
+  ]
+ },
+ {
+  "id": "qa-202",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "Can button batteries run a timer in the float?",
+  "a": "Yes, small button batteries may power timing devices. All other float batteries must follow the non-ROV battery rules.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 54,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Small button batteries"
+   }
+  ]
+ },
+ {
+  "id": "qa-203",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "Can the ROV touch the float, or the float have a tether?",
+  "a": "No. The float must work independently with no tether or rope to the shore, bottom or surface, and the ROV cannot interact with it. Any air must be stored on the float.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 54,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "operate independently"
+   }
+  ]
+ },
+ {
+  "id": "qa-204",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as fluid power?",
+  "a": "Any system that uses a battery or electricity to make pressure, such as an air or water pump on the ROV or topside. A hand powered syringe is not fluid power.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.6 Fluid Power",
+    "find": "Fluid power is defined as"
+   }
+  ]
+ },
+ {
+  "id": "qa-205",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Is a bicycle pump fluid power?",
+  "a": "It is if you use it to pressurize a closed system. It is not if you only fill an unpressurized container with it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.6 Fluid Power",
+    "find": "Manual pumps ARE considered"
+   }
+  ]
+ },
+ {
+  "id": "qa-206",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What fluid can a hydraulic system use, and at what pressure?",
+  "a": "Water only, at no more than 10.33 bar (150 psig). Every line and fitting must be rated for at least twice the supply pressure.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-003"
+   }
+  ]
+ },
+ {
+  "id": "qa-207",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What must a hydraulic pump have to pass inspection?",
+  "a": "A pressure relief valve set at 300 psig or less placed before the regulator, a regulator set to 150 psig or less, no rust, secure wiring and guards in place. It may run from the 15 A AC outlet only if the fluid is not used to move the ROV.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-004"
+   }
+  ]
+ },
+ {
+  "id": "qa-208",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What are the pneumatic limits?",
+  "a": "Compressed air or an inert gas only, at no more than 2.75 bar (40 psig), and every part rated for at least 2.5 times the supply pressure. Aquarium tubing is not generally rated high enough.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-007"
+   }
+  ]
+ },
+ {
+  "id": "qa-209",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Where does our compressed air come from at the World Championship?",
+  "a": "MATE supplies it at each station through a standard quarter inch NPT male fitting. You may not use your own compressor. Plan an air hose at least 2 m long.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.2 Pneumatic Power",
+    "find": "may not use their own compressor"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.9 MATE Provided Equipment",
+    "find": "NPT male fitting"
+   }
+  ]
+ },
+ {
+  "id": "qa-210",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Can we bring our own air compressor to a regional?",
+  "a": "Maybe, if the regional allows. It must pass inspection with a regulator, shut-off valve and manual release, a regulator set to 40 psig or less, no rust, a drain that opens with no more than 5 ml of water, and guards in place. The air can only be used for buoyancy, grippers and actuators, not thrust.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.2 Pneumatic Power",
+    "find": "5 ml of water"
+   }
+  ]
+ },
+ {
+  "id": "qa-211",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Can the ROV use SCUBA tanks or pressurized housings?",
+  "a": "No. Pressurized cylinders such as SCUBA tanks are not allowed, and electronics housings and other enclosures must stay at surface pressure unless they are an approved accumulator.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-009"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-010"
+   }
+  ]
+ },
+ {
+  "id": "qa-212",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Are soft bladders or flexible grippers allowed above ambient pressure?",
+  "a": "Yes, as soft walled pressure operated devices with a relief valve of 12 psi at most. Send the valve's specs and cut sheets and a description of the device to the Competition Technical Manager by May 15, 2027.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.4 Pressure Operated Devices (PSO)",
+    "find": "12 psi maximum"
+   }
+  ]
+ },
+ {
+  "id": "qa-213",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What must an unpressurized air container on the ROV have?",
+  "a": "A hole about a quarter inch across drilled in the bottom so extra air can escape, and it may never go above ambient pressure.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.5 Unpressurized Cylinders",
+    "rule": "FLUID-011"
+   }
+  ]
+ },
+ {
+  "id": "qa-214",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Can we use an accumulator on the ROV?",
+  "a": "Yes, up to 1.25 L total storage and no higher pressure than the air or hydraulic limits. If you build your own, you must show it survives 2.5 times its working pressure.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+    "rule": "FLUID-012"
+   }
+  ]
+ },
+ {
+  "id": "qa-215",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Can we make gas with a chemical reaction?",
+  "a": "No. The chemical creation of gases is not allowed.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.7 Chemical Creation of Gases",
+    "find": "not allowed"
+   }
+  ]
+ },
+ {
+  "id": "qa-216",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "What is the fluid power quiz?",
+  "a": "An online quiz that a company must pass at 100 percent to use hydraulics or pneumatics. Students answer it, one test per company, with up to 5 tries. It must be passed by April 30, 2027, or fluid power is not allowed, with no exceptions.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.8 Fluid Power Quiz",
+    "rule": "FLUID-013"
+   }
+  ]
+ },
+ {
+  "id": "qa-217",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "Do we take the quiz if we only use a hand pump or unpressurized containers?",
+  "a": "No, but you still must submit documentation about your fluid power system, including a fluid power SID for a hand pump in a closed system.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.8 Fluid Power Quiz",
+    "find": "Companies ONLY using manual pumps"
+   }
+  ]
+ },
+ {
+  "id": "qa-218",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "Do we need a fluid power SID?",
+  "a": "Yes, if you use fluid power. It is a CAD diagram with ANSI, NEMA or IEC symbols showing regulators and valves on the surface and on the ROV, and it can share the electrical SID's page.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-002"
+   }
+  ]
+ },
+ {
+  "id": "qa-219",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Where does power for a fluid pump come from?",
+  "a": "If the fluid moves the ROV, the pump must run from the MATE DC power supply. Pumps for grippers and actuators may use the AC outlet, with the limits in the fluid rules.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-002"
+   }
+  ]
+ },
+ {
+  "id": "qa-220",
+  "tags": [
+   "safety",
+   "wiring-sid"
+  ],
+  "vehicle": "team",
+  "q": "What can the 115 V AC outlet power?",
+  "a": "Pumps and other surface support gear like video displays and control boxes. MATE provides one GFI protected outlet at 15 A. It may never directly or indirectly power the vehicle.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-001"
+   }
+  ]
+ },
+ {
+  "id": "qa-221",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "Which devices count as non-ROV devices in 2027?",
+  "a": "Only the vertical profiling float. No other device qualifies.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "No other devices qualify"
+   }
+  ]
+ },
+ {
+  "id": "qa-222",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "What is the maximum fuse for each float battery type?",
+  "a": "NiMH AA is 2 A, NiMH C or D is 5 A, NiMH 9 volt is 200 mA, and a brick sized 12 V NiMH or AGM battery is 5 A. Packs of small cells wrapped together use the small-cell size.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "NiMH AA"
+   }
+  ]
+ },
+ {
+  "id": "qa-223",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "How do we find the fuse size for our float batteries?",
+  "a": "Take the battery's mAh rating and divide by 1000. A 2300 mAh AA cell gives 2.3 A, so use a 2 A fuse. A 1900 mAh cell gives 1.9 A, so use a 1 A fuse.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "Divide that number by 1000"
+   }
+  ]
+ },
+ {
+  "id": "qa-224",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "How many NiMH cells can go in series?",
+  "a": "At most eight 1.2 V cells, and never more than a nominal 12 V. The limit exists because a 1.5 V alkaline cell looks the same as a 1.2 V NiMH cell.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "No more than eight 1.2 V"
+   }
+  ]
+ },
+ {
+  "id": "qa-225",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "What happens to the fuse size when we put battery strings in parallel?",
+  "a": "The number of parallel strings multiplies the fuse allowance for one string, but the pack's current can never exceed 5 A. The manual's own example for AA cells uses two strings and 4 A.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "number of series strings in parallel"
+   }
+  ]
+ },
+ {
+  "id": "qa-226",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "How do we fuse a float with more than one battery pack?",
+  "a": "Connect the packs at the negative side, put the main fuse (5 A max) off the common negative, and also fuse each individual pack with its own correct size. A single battery in parallel counts as a pack.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "common negative terminal"
+   }
+  ]
+ },
+ {
+  "id": "qa-227",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "Which fuse types can the float use?",
+  "a": "Cartridge, ATO blade or MINI blade fuses in 1, 2, 3, 4 or 5 A. They must be 32 V rated at least, color coded for blade types, and have the amps stamped on cartridge ends.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "1A, 2A, 3A, 4A and 5A"
+   }
+  ]
+ },
+ {
+  "id": "qa-228",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "Can we use a pop-off end cap held on with a clamp?",
+  "a": "No. Pop-off caps must not be secured in any way that stops them popping off, so hose clamps and Twist-Tite style fasteners are out.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "hose clamp"
+   }
+  ]
+ },
+ {
+  "id": "qa-229",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "q": "Is a rubber stopper in a hole still allowed for pressure relief?",
+  "a": "Not as the main method. New for 2027, a stopper may only be a backup, and you must still have a pop-off cap or an approved 15 PSI valve as the primary method.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "rubber stopper"
+   }
+  ]
+ },
+ {
+  "id": "qa-230",
+  "tags": [
+   "float-em",
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "q": "What do we bring to inspection if we use a pressure relief valve?",
+  "a": "The valve's specification showing its pressure release rating, either printed or digital.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "bring the pressure release valve"
+   }
+  ]
+ },
+ {
+  "id": "qa-231",
+  "tags": [
+   "wiring-sid",
+   "float-em",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "q": "Does the float need a SID?",
+  "a": "Yes. Any non-ROV device that uses electrical power needs a SID, one page, with a standard fuse symbol and the in-water FLA and fuse size. It goes with the 2 page DOC-004 document.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "find": "3 pages"
+   }
+  ]
+ },
+ {
+  "id": "qa-232",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What is an independent sensor?",
+  "a": "An electrically powered sensor that is separate from the ROV, for a task that needs one. In 2027 that can be the turbidity sensor, and a company-built docking station.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "find": "independent of the vehicle"
+   }
+  ]
+ },
+ {
+  "id": "qa-233",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "How can an independent sensor be powered?",
+  "a": "From the surface only, never an onboard battery. The limit is 12 V and 3 A. You can use USB, a surface battery pack up to 12 V, or the MATE 12 V supply at each station through Anderson Powerpoles.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-002"
+   }
+  ]
+ },
+ {
+  "id": "qa-234",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What else can we attach to an independent sensor?",
+  "a": "Nothing beyond the sensor itself. No thrusters or cameras, except that in 2027 the docking station may include a camera.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-003"
+   }
+  ]
+ },
+ {
+  "id": "qa-235",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What fuse does an independent sensor need?",
+  "a": "A 3 A or smaller fuse on the positive side. A sensor powered only by USB can rely on USB's own limit and does not need a fuse.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-004"
+   }
+  ]
+ },
+ {
+  "id": "qa-236",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "q": "Does an independent sensor need a SID?",
+  "a": "Yes, one for each sensor, done to the DOC-001 rules, with its in-water FLA and fuse size shown.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-003"
+   }
+  ]
+ },
+ {
+  "id": "qa-237",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "What water conditions must the ROV handle?",
+  "a": "Fresh, chlorinated water from -2 to 30 degrees C. Treat the water as conductive. Pool filter outlets can make unexpected currents, and the pool is not covered or darkened.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-004"
+   }
+  ]
+ },
+ {
+  "id": "qa-238",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "What is the bottom and deck level like at the World Championship?",
+  "a": "The pool bottom is flat and smooth, and the water is level with the deck, so you do not lift the ROV over a wall or launch from a raised platform. Regional pools may differ.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-006"
+   }
+  ]
+ },
+ {
+  "id": "qa-239",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Can the ROV or gear damage the pool?",
+  "a": "No. The vehicle and its equipment must not damage any part of the pool or the deck.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-005"
+   }
+  ]
+ },
+ {
+  "id": "qa-240",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "Can we convert voltage on the topside box?",
+  "a": "Yes. You may deliver any voltage at or below 12 V to the ROV and convert before it arrives. Just never go above a nominal 12 V anywhere in the system.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-003R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-004R"
+   }
+  ]
+ },
+ {
+  "id": "qa-241",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "Do motor voltage spikes break the voltage rule?",
+  "a": "No. Inductive spikes from switching motors and solenoids are allowed and not penalized, but you should design to handle them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-007R"
+   }
+  ]
+ },
+ {
+  "id": "qa-242",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "q": "What is the single point of connection rule?",
+  "a": "All power for the ROV, including cameras and tools, must come through the MATE supply. It passes through the MATE fuse and your single in-line fuse.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-001R"
+   }
+  ]
+ },
+ {
+  "id": "qa-243",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "q": "Where will the MATE power supply be?",
+  "a": "Up to 1 m from the station table on either side, so it may be up to about 2 m from your control system. MATE suggests a power cable at least 2 m long ending in your Anderson connector.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-011R"
+   }
+  ]
+ },
+ {
+  "id": "qa-244",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "q": "What signals can run in the tether?",
+  "a": "12 V DC main power, low voltage low current control or sensor signals (under 500 mA), Ethernet, USB or other accepted serial signals, NTSC or PAL video, and fiber optic cable.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-012R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-013R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-014R"
+   }
+  ]
+ },
+ {
+  "id": "qa-245",
+  "tags": [
+   "wiring-sid",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "q": "Can we put a dedicated power line for the camera in the tether?",
+  "a": "Yes, if it still runs through the single fuse. It helps if voltage loss in a long tether dims a camera.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "find": "dedicated line for cameras"
+   }
+  ]
+ },
+ {
+  "id": "qa-246",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Where does the fuse go if we use an E-stop or control box?",
+  "a": "Before any of them. The fuse stays within 30 cm of the Anderson connection with no other part between them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "find": "locate their fuse before"
+   }
+  ]
+ },
+ {
+  "id": "qa-247",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Are disposable motors allowed, and what about brushless motors?",
+  "a": "Disposable motors, meaning exposed motors with no waterproofing, are not allowed. Brushless motors must be waterproof, shown by manufacturer papers or by your own documented method.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-018R"
+   }
+  ]
+ },
+ {
+  "id": "qa-248",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Can we have AC wiring in the control box?",
+  "a": "It is allowed, but 120 V AC wiring must be physically separate and clearly labeled apart from DC, with a sign inside the box saying which color standard you use. If you use none, say so in the safety review.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-023R"
+   }
+  ]
+ },
+ {
+  "id": "qa-249",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What kind of control system do we have to use?",
+  "a": "Any kind, as long as it meets the other design and safety rules.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-021R"
+   }
+  ]
+ },
+ {
+  "id": "qa-250",
+  "tags": [
+   "safety",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "q": "What counts as neat control box wiring?",
+  "a": "No loose parts or loose wires, no rat's nest or spaghetti, every conductor insulated, and AC and DC kept apart. Messy wiring does not pass inspection.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-022R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "find": "rat's nests"
+   }
+  ]
+ },
+ {
+  "id": "qa-251",
+  "tags": [
+   "imaging",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Can the display power come from the AC outlet?",
+  "a": "Yes, display devices can use the GFI protected 115 V outlet. All C3 gear must run on that one outlet or its own internal battery, and cannot power the ROV.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-006R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-007R"
+   }
+  ]
+ },
+ {
+  "id": "qa-252",
+  "tags": [
+   "imaging",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Do the monitors have to be secured?",
+  "a": "Yes. Large monitors that are not secured and stable on the station table are not permitted.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-008R"
+   }
+  ]
+ },
+ {
+  "id": "qa-253",
+  "tags": [
+   "imaging",
+   "room-inventory"
+  ],
+  "vehicle": "team",
+  "q": "Does MATE provide video monitors at the World Championship?",
+  "a": "No. Companies advancing to the World Championship must bring their own. A regional may supply them, so ask your coordinator.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.9 MATE Provided Equipment",
+    "find": "will NOT provide video monitors"
+   }
+  ]
+ },
+ {
+  "id": "qa-254",
+  "tags": [
+   "room-inventory",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What equipment can two companies share?",
+  "a": "Monitors and joysticks or controllers. They may not share control systems or payload tools like grippers. Sharing at the World Championship must be reported to the Competition Technical Manager at least 4 weeks ahead.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 86,
+    "section": "3.9.1 Companies Sharing Equipment",
+    "find": "Companies may share"
+   }
+  ]
+ },
+ {
+  "id": "qa-255",
+  "tags": [
+   "safety",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "q": "Are lasers allowed?",
+  "a": "No. New for 2027, lasers are not permitted at all.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 86,
+    "section": "3.10 Laser Safety Rules",
+    "find": "Lasers are not permitted"
+   }
+  ]
+ },
+ {
+  "id": "qa-256",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "q": "Do we need warning labels?",
+  "a": "Warning labels should be on parts of the system that are hazardous.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 92,
+    "section": "3.3 Design & Safety Considerations",
+    "find": "Warning labels"
+   }
+  ]
+ },
+ {
+  "id": "qa-257",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What are the rules about sabotage and cheating?",
+  "a": "Sabotaging or stealing another company's equipment gets you disqualified, and so does cheating. Rude behavior toward judges, staff or other companies leads to penalty points or disqualification.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 86,
+    "section": "Part 3: Competition Rules, 3.1 General",
+    "find": "Sabotaging, stealing"
+   }
+  ]
+ },
+ {
+  "id": "qa-258",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What documents must a World Championship company submit?",
+  "a": "Seven core items: technical documentation, spec sheet, SID, JSEA, safety review, marketing display, and a fluid power diagram if you use fluid power. The float adds a design document and its own SID, and each independent sensor adds a SID. Corporate responsibility, the species program explanation and the loss of communications protocol are optional.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "find": "are required to submit technical"
+   }
+  ]
+ },
+ {
+  "id": "qa-259",
+  "tags": [
+   "documentation",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "What goes in the safety pre-inspection?",
+  "a": "Technical documentation, company spec sheet, SIDs (electrical, pneumatic and hydraulic as used), the non-ROV device design and SID if used, the company safety review, and the JSEA. It is worth 20 points. Regionals may not require all of them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "Safety pre-inspection document submissions"
+   }
+  ]
+ },
+ {
+  "id": "qa-260",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What file format do documents have to be?",
+  "a": "Searchable PDF. The technical documentation may be up to 8 MB and every other document up to 2 MB.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-006"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-007"
+   }
+  ]
+ },
+ {
+  "id": "qa-261",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What are the marketing display file rules?",
+  "a": "A single PDF, at least 300 dpi, sized for 24 by 36 inch or A1 poster output, fonts embedded, RGB color, no crop marks or bleeds, under 25 MB. The printed display at the event is 48 by 36 inches.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-008"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "find": "48 in x 36 in"
+   }
+  ]
+ },
+ {
+  "id": "qa-262",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "How must we name our documents?",
+  "a": "Company ID, school or organization name, company name, document type, and 2027, joined with underscores and ending in .pdf. The document type is one of eight labels: technical documentation, spec sheet, SID (electrical or fluid), float design, safety review, JSEA, marketing display, corporate responsibility.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-010"
+   }
+  ]
+ },
+ {
+  "id": "qa-263",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What is a team ID, and does it change?",
+  "a": "Four numbers followed by a letter, like 0098A. It stays the same from year to year, and a new team gets one when registering. It goes in every document name.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "find": "Team ID numbers are four numbers"
+   }
+  ]
+ },
+ {
+  "id": "qa-264",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How do we submit the documents?",
+  "a": "All final documents in one email or form. Revised documents sent later are not accepted, and the date stamp sets your initial submission. Check that every file attached and that it all uploaded.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "find": "final documents in one email"
+   }
+  ]
+ },
+ {
+  "id": "qa-265",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When are the World Championship documents due?",
+  "a": "11:59 PM Hawaii time on May 20, 2027. Regionals set their own date and where to send documents.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-011"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 108,
+    "section": "5.2 Key Deadlines",
+    "find": "May 20, 2027"
+   }
+  ]
+ },
+ {
+  "id": "qa-266",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How can we lose points on the initial safety and documentation review?",
+  "a": "By turning documents in late, going over a size or page limit, using the wrong file name, or not sending everything on one form. A SID with no fuse symbol or no FLA, a missing FLA meter photo in the safety review, or a missing fluid or non-ROV diagram also cost points.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-012"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 64,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "Penalty points will be deducted"
+   }
+  ]
+ },
+ {
+  "id": "qa-267",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What are the video demonstration rules?",
+  "a": "Submit links to a YouTube, Vimeo or Google Drive video that anyone with the link can open. It must show the company ID, school and company name, and 2027. You can send the spec video and the product demonstration as two videos, and the demonstration part must be one uncut take.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-015"
+   }
+  ]
+ },
+ {
+  "id": "qa-268",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When is the video due and when will MATE reply?",
+  "a": "May 15, 2027 at 11:59 PM Hawaii time, with no extensions. MATE reviews them and replies by May 19, and may take up to 5 working days, so send it early.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-014"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "find": "respond by May 19th"
+   }
+  ]
+ },
+ {
+  "id": "qa-269",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What happens if our video does not show the specs and tasks?",
+  "a": "The company is not eligible for the World Championship. No video is accepted after May 15 and no conferences are scheduled after that.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "find": "not eligible to participate"
+   }
+  ]
+ },
+ {
+  "id": "qa-270",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What are the key dates for the 2027 season?",
+  "a": "Registration opens December 1, 2026. The fluid power quiz deadline is April 30, 2027. Registering for the World Championship closes May 12. Videos are due May 15 and documents May 20. Regionals have their own dates.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.2 Key Deadlines",
+    "find": "December 1, 2026"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 108,
+    "section": "5.2 Key Deadlines",
+    "find": "May 12, 2027"
+   }
+  ]
+ },
+ {
+  "id": "qa-271",
+  "tags": [
+   "documentation",
+   "float-em"
+  ],
+  "vehicle": "float",
+  "q": "What other deadlines might apply to us?",
+  "a": "Pressure relief valve specs for the float by May 1, 2027 or 2 weeks before a regional. Soft pressure device specs by May 15, 2027. The scoring rubrics are due to be posted by March 1, 2027. Equipment sharing needs 4 weeks notice for the World Championship.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "find": "May 1st, 2027"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.4 Pressure Operated Devices (PSO)",
+    "find": "May 15th, 2027"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 86,
+    "section": "3.9.1 Companies Sharing Equipment",
+    "find": "at least 4 weeks"
+   }
+  ]
+ },
+ {
+  "id": "qa-272",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What is on the company spec sheet?",
+  "a": "One page with team ID, company and school name, home place, travel distance, past participation, a company photo with names and roles, and grade levels. For the ROV: name, total cost including donated items, size and weight, student hours, safety features, special features and a photo.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "4.1 Company Spec Sheet",
+    "find": "Total student-hours"
+   }
+  ]
+ },
+ {
+  "id": "qa-273",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How hard are the spec sheet points?",
+  "a": "The manual calls it an easy 20 points if all the information is there, it is one page, the file size and name are right, and it is on time. Anything past page one is not scored.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 95,
+    "section": "4.1 Company Spec Sheet",
+    "find": "easy"
+   }
+  ]
+ },
+ {
+  "id": "qa-274",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How long can the technical documentation be?",
+  "a": "25 pages, counting the SID, safety checklists and all appendices. Anything past page 25 is not evaluated. Each judge scores up to 100 points, and revised versions are not rescored.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.2 Technical Documentation",
+    "find": "limited to 25 pages"
+   }
+  ]
+ },
+ {
+  "id": "qa-275",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What should the technical documentation focus on?",
+  "a": "The technical and safety aspects of the ROV, the reasons behind design choices, and a critical look at testing and troubleshooting. It should be logical and complete, and useful to future team members.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 95,
+    "section": "4.2 Technical Documentation",
+    "find": "design rationale"
+   }
+  ]
+ },
+ {
+  "id": "qa-276",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Can we reuse last year's technical document?",
+  "a": "Write original content and do not reuse parts of old documents. If a choice is the same as last year, say so in your own words and explain why it still fits.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 95,
+    "section": "4.2 Technical Documentation",
+    "find": "original content"
+   }
+  ]
+ },
+ {
+  "id": "qa-277",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "Why does build versus buy matter?",
+  "a": "Judges give points for explaining why you built or bought a part, and why new or reused. Buying or reusing is never penalized by itself. The explanation is what is scored.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 95,
+    "section": "4.2 Technical Documentation",
+    "find": "build vs. buy"
+   }
+  ]
+ },
+ {
+  "id": "qa-278",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Can we use AI to write our documentation or presentation?",
+  "a": "No. The manual says AI must not be used to write or prepare the technical documentation or engineering presentation. If you used AI during the build, explain how it supported your learning without replacing it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 93,
+    "section": "Part 4: Engineering & Communication",
+    "find": "Notes on the use of AI"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "Part 4: Engineering & Communication",
+    "find": "must not use AI to write"
+   }
+  ]
+ },
+ {
+  "id": "qa-279",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How does the engineering presentation work?",
+  "a": "A 15 minute talk to a panel of professionals, then up to 15 minutes of questions. Every student must be ready to take part. It is scored on its own, so facts only in your technical document earn nothing here.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.3 Engineering Presentation",
+    "find": "15 minutes to deliver"
+   }
+  ]
+ },
+ {
+  "id": "qa-280",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Can we use slides in the engineering presentation?",
+  "a": "No. Electronic slide shows are not permitted and MATE provides no projector or screens. Handouts are fine. You must bring the ROV but cannot power it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 97,
+    "section": "4.3 Engineering Presentation",
+    "find": "Electronic forms of presentation"
+   }
+  ]
+ },
+ {
+  "id": "qa-281",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Can we show videos in the engineering presentation?",
+  "a": "You may bring up to two videos of at most 30 seconds each to show something that is hard to show without powering the ROV. They cannot contain an explanation, you bring your own device, and the time counts toward your 15 minutes.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 97,
+    "section": "4.3 Engineering Presentation",
+    "find": "maximum of two videos"
+   }
+  ]
+ },
+ {
+  "id": "qa-282",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Who can answer the judges' questions?",
+  "a": "All students should be ready. Someone can hand a question to the teammate who led that system without penalty. Mentors and instructors may watch but may not take part.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 97,
+    "section": "4.3 Engineering Presentation",
+    "find": "defer the question"
+   }
+  ]
+ },
+ {
+  "id": "qa-283",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "How should we prepare for the presentation?",
+  "a": "Learn the whole ROV, not only your part, read the technical document together, and practice explaining instead of memorizing. Ask mentors to give feedback on your talk and your answers.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 98,
+    "section": "4.3 Engineering Presentation",
+    "find": "Know your ROV beyond your specialty"
+   }
+  ]
+ },
+ {
+  "id": "qa-284",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Who is the marketing display for?",
+  "a": "A non-technical audience including judges from marketing and public relations and visitors who may know nothing about ROVs. It should sell your company and not be a copy of the technical documentation.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 98,
+    "section": "4.4 Marketing Display",
+    "find": "non-technical audience"
+   }
+  ]
+ },
+ {
+  "id": "qa-285",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How is the marketing display scored?",
+  "a": "By professionals who score the display on content and, on site, aesthetics. The score overview lists 60 points for it, up from 50 in 2026, which fits the total rising from 745 to 805. The display section still says each judge gives up to 50, so check the rubric when MATE posts it.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "50 points max"
+   }
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "qa-286",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What do World Championship companies submit for the marketing display?",
+  "a": "Submit a digital copy on May 20 with your other documents so judges can see the content before the event. You also must bring the same printed version and your own display board.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "submit a digital copy"
+   }
+  ]
+ },
+ {
+  "id": "qa-287",
+  "tags": [
+   "documentation",
+   "room-inventory"
+  ],
+  "vehicle": "team",
+  "q": "How big can the display board be?",
+  "a": "The text and pictures cannot take more than 36 inches tall by 48 inches wide, and nothing may be mounted above it. MATE provides no boards, but gives tables, shared by two companies, plus scissors, tape and glue.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "36” tall by 48” wide"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.4 Marketing Display",
+    "find": "scissors, tape"
+   }
+  ]
+ },
+ {
+  "id": "qa-288",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What should we not leave on the display table?",
+  "a": "Anything you would hate to lose. Items not attached or marked please do not remove may be taken as giveaways.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "giveaways"
+   }
+  ]
+ },
+ {
+  "id": "qa-289",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What is corporate responsibility worth and how is it submitted?",
+  "a": "Up to 20 points, reviewed by competition coordinators. It is submitted as one PDF of up to 8 MB, and links to videos or media are allowed if they are open to everyone.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.5 Corporate Responsibility",
+    "find": "up to 20 points"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-009"
+   }
+  ]
+ },
+ {
+  "id": "qa-290",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What kinds of corporate responsibility count?",
+  "a": "Education initiatives like mentoring teams, community engagement like booths and media coverage, environmental impact like water monitoring or cleanups, and knowledge sharing like open source code and project blogs. MATE emphasizes going deeper in two or three categories rather than covering all four.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 101,
+    "section": "4.5 Corporate Responsibility",
+    "find": "Education focused initiatives"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 103,
+    "section": "4.5 Corporate Responsibility",
+    "find": "two (or three)"
+   }
+  ]
+ },
+ {
+  "id": "qa-291",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What do we include in the corporate responsibility write up?",
+  "a": "The type of activity, where and when and how long, how many people took part, what you did and what came of it, and for media outreach a press release, contact list and coverage summary. Impact and outcomes matter most.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 102,
+    "section": "4.5 Corporate Responsibility",
+    "find": "Type of activity"
+   }
+  ]
+ },
+ {
+  "id": "qa-292",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What should a project notebook have?",
+  "a": "Research, ideas, designs, alternatives you compared, experiments, data, specs and test results, plus spending, donations and each member's time. Keep it all season, not just before documents are due.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 104,
+    "section": "Part 4: Engineering & Communication",
+    "find": "project notebook"
+   }
+  ]
+ },
+ {
+  "id": "qa-293",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What problems should we document?",
+  "a": "A good rule of thumb is anything that took you longer than 20 minutes to sort out, along with how you tracked it down and what you learned.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 104,
+    "section": "Part 4: Engineering & Communication",
+    "find": "more than 20 minutes"
+   }
+  ]
+ },
+ {
+  "id": "qa-294",
+  "tags": [
+   "documentation",
+   "room-inventory",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "What spec sheets should we keep on hand?",
+  "a": "A folder, paper or digital, with specification sheets for every purchased part, and test procedures and results for anything homemade. For a thruster, print its spec section and note any software current limits you added. Inspectors may ask for them.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 64,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "folder with specification sheets"
+   }
+  ]
+ },
+ {
+  "id": "qa-295",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "Where do I find examples of past documents?",
+  "a": "The manual points to past examples in the MATE ROV Competition Archives and in its own links, including SIDs, safety reviews and float documents from 2026.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 95,
+    "section": "4.1 Company Spec Sheet",
+    "find": "Archives"
+   }
+  ]
+ },
+ {
+  "id": "qa-296",
+  "tags": [
+   "scoring",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "q": "What jobs should a company have?",
+  "a": "The manual suggests a CEO, a CFO, someone for regulatory affairs who knows the rules, R&D, systems engineering and testing, fundraising and marketing, and an ESG research analyst. One person can hold several roles.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 3,
+    "section": "Think of Yourselves as Entrepreneurs",
+    "find": "CFO"
+   }
+  ]
+ },
+ {
+  "id": "qa-297",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "How do we get to the World Championship?",
+  "a": "By advancing from a regional, or by sending a video demonstration that MATE approves if you live too far from a regional. No RANGER company competes there without one of those.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "RANGER Class, Regional Participation/Demonstration",
+    "find": "prohibitively far"
+   }
+  ]
+ },
+ {
+  "id": "qa-298",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When is the World Championship?",
+  "a": "In June 2027 in the Pacific Northwest, the 25th MATE World Championship. Check-in and the first safety inspection are Tuesday June 22 or Wednesday June 23.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 8,
+    "section": "Context & Need",
+    "find": "home field"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "Tuesday, June 22nd"
+   }
+  ]
+ },
+ {
+  "id": "qa-299",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What practice resources does MATE provide?",
+  "a": "Seagrass practice images, mid-water practice videos, hurricane eye and data point practice examples, and MATE Floats practice data. A PaleBlue simulator of the 2027 tasks is planned for late winter or early spring 2027.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 54,
+    "section": "Product Demonstration Resources",
+    "find": "Seagrass restoration practice images"
+   }
+  ]
+ },
+ {
+  "id": "qa-300",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "When will the prop building instructions come out?",
+  "a": "They are released separately from the competition manual.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 55,
+    "section": "Product Demonstration Prop Building Instructions & Photos",
+    "find": "released separate"
+   }
+  ]
+ },
+ {
+  "id": "qa-301",
+  "tags": [
+   "scoring",
+   "safety"
+  ],
+  "vehicle": "team",
+  "q": "Will judges talk to our mentors?",
+  "a": "Only during pre and post competition briefings. During the run, judges and officials talk to students about product demonstration issues.",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 91,
+    "section": "Part 3: Competition Rules, 3.2 Procedural",
+    "find": "will only communicate with"
+   }
+  ]
+ },
+ {
+  "id": "qa-302",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "q": "What are the RANGER specs in the competition briefing?",
+  "a": "12 V and 25 A DC with conversion allowed topside and on the ROV, ATO or MINI blade fuses, pneumatics and hydraulics allowed, no lasers, a required camera, depth up to 6 m at the international event, 90 cm maximum size, and 22 kg maximum weight.",
+  "cite": [
+   {
+    "doc": "b2027",
+    "printed_page": 8,
+    "section": "Specs",
+    "find": "12 volts, 25 amps DC"
+   }
+  ]
+ },
+ {
+  "id": "qa-303",
+  "tags": [
+   "scoring",
+   "frame"
+  ],
+  "vehicle": "team",
+  "q": "Which classes get the same tasks as RANGER?",
+  "a": "The briefing tags every task with the classes that attempt it. Turbidity, species identification, the hurricane track and the autonomous options are tagged for EXPLORER, PIONEER and RANGER, while NAVIGATOR and SCOUT have their own float task.",
+  "cite": [
+   {
+    "doc": "b2027",
+    "printed_page": 5,
+    "section": "Design Brief",
+    "find": "EX PN RN"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1760 @@
+[
+ {
+  "id": "DOC-001",
+  "title": "Electrical SID",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "summary": "One page CAD diagram of the whole electrical system, above and below water, with ANSI, NEMA or IEC symbols and a fuse symbol. It shows the in-water FLA and fuse size instead of fuse calculations, as in 2026. Block level only, no board pins.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   }
+  ]
+ },
+ {
+  "id": "DOC-002",
+  "title": "Fluid power SID",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "summary": "If you use fluid power, draw a one page CAD diagram with standard symbols showing regulators, valves and parts on the surface and on the ROV. It can share the electrical SID page.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-002"
+   }
+  ]
+ },
+ {
+  "id": "DOC-003",
+  "title": "SID for non-ROV devices and independent sensors",
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "Any electrically powered float or independent sensor needs a SID to the DOC-001 standard, with its in-water FLA and fuse size. New for 2027 the turbidity sensor and a company docking bay may be independent sensors.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-003"
+   }
+  ]
+ },
+ {
+  "id": "DOC-004",
+  "title": "Float design document",
+  "tags": [
+   "float-em",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "summary": "A 2 page write up of the float (plus a 1 page SID) with photos of the float, battery and fuse, FLA readings in waiting and buoyancy modes, the engine, communications, pressure relief, and sensors. New for 2027 it adds the buoyancy-mode meter photo, pressure relief and sensor descriptions.",
+  "callouts_2027_in_text": [
+   "New",
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004"
+   }
+  ]
+ },
+ {
+  "id": "DOC-005",
+  "title": "Company safety review",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "A document with photos that shows how the ROV meets the key safety rules: Anderson plug, fuse within 30 cm with a ruler, FLA, control box, strain relief, fluid power parts, housings, propeller guards and no sharp edges.",
+  "callouts_2027_in_text": [
+   "New",
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 63,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-005"
+   }
+  ]
+ },
+ {
+  "id": "OPER-001",
+  "title": "One ROV, no free-floating cameras",
+  "tags": [
+   "frame",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "summary": "Build one ROV. Cameras must be hard mounted to its frame. Wires do not count as the mounting.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.1 Multiple Vehicles",
+    "rule": "OPER-001"
+   }
+  ]
+ },
+ {
+  "id": "OPER-002",
+  "title": "Water conditions",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "The ROV must work in fresh chlorinated water from -2 to 30 degrees C. Treat the water as electrically conductive.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-002"
+   }
+  ]
+ },
+ {
+  "id": "OPER-003",
+  "title": "Pool lighting",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "summary": "The pool is not covered or darkened, but a task may still need low light operation.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-003"
+   }
+  ]
+ },
+ {
+  "id": "OPER-004",
+  "title": "Filter currents",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "summary": "Pool filter outlets may create unexpected currents, depending on the venue.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-004"
+   }
+  ]
+ },
+ {
+  "id": "OPER-005",
+  "title": "Pool bottom",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "summary": "The World Championship pool has a flat, smooth bottom.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-005"
+   }
+  ]
+ },
+ {
+  "id": "OPER-006",
+  "title": "Water level",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "summary": "At the World Championship the water is level with the deck. Regional pools can differ.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.2 Environmental",
+    "rule": "OPER-006"
+   }
+  ]
+ },
+ {
+  "id": "OPER-007",
+  "title": "Crew size",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "summary": "Three to six people run the ROV and two more run the float. No more than eight on the deck, and no more than six and two at each station.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.3 Service Requirements",
+    "rule": "OPER-007"
+   }
+  ]
+ },
+ {
+  "id": "OPER-008",
+  "title": "Calibration",
+  "tags": [
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "summary": "Measurement devices are calibrated by company members using the maker's procedure. Mentors may not do it.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-008"
+   }
+  ]
+ },
+ {
+  "id": "OPER-009",
+  "title": "Maintenance",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "summary": "Students maintain the system at their workstation, and mentors may not work on it. The company brings all parts and equipment needed.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.1.4 Maintenance and Calibration Requirement",
+    "rule": "OPER-009"
+   }
+  ]
+ },
+ {
+  "id": "MECH-001",
+  "title": "Housing depth rating",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "At the World Championship, every electronics housing on the ROV must work to 6 meters.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.1 Materials",
+    "rule": "MECH-001"
+   }
+  ]
+ },
+ {
+  "id": "MECH-002",
+  "title": "Size and weight limits",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "summary": "No more than 22 kg in air and 90 cm in any one dimension. You must carry the ROV yourselves and be able to hand launch it. Smaller and lighter ROVs score extra.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002"
+   }
+  ]
+ },
+ {
+  "id": "MECH-003R",
+  "title": "Tether length",
+  "tags": [
+   "connectors-tether",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "summary": "Plan for a pool up to 3.1 m deep, props up to 8 m from the side, and a station up to 3 m from the edge. Add the three distances for tether length.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R"
+   }
+  ]
+ },
+ {
+  "id": "MECH-004",
+  "title": "Launch and recovery",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Launch and recover by hand with no winches or cranes. New for 2027, hand powered lifts and levers are also out, and the float and independent sensors go in by hand too.",
+  "callouts_2027_in_text": [
+   "New"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-004"
+   }
+  ]
+ },
+ {
+  "id": "MECH-005",
+  "title": "Protect the pool",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "summary": "Nothing may damage the pool or the deck.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-005"
+   }
+  ]
+ },
+ {
+  "id": "MECH-006",
+  "title": "Thruster guards",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Every propeller needs a guard that fully surrounds it, extends at least 2 mm past each side, and has openings under 12.5 mm so a finger cannot touch it.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.5 Propellers",
+    "rule": "MECH-006"
+   }
+  ]
+ },
+ {
+  "id": "MECH-007",
+  "title": "No sharps",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "No sharp edges or points, including cut zip tie ends. No glass on the deck, so no glass faced monitors. A needed sharp tool must be marked with caution colors and reported.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-007"
+   }
+  ]
+ },
+ {
+  "id": "MECH-008",
+  "title": "Gear guards",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Gears must be shrouded so a finger cannot reach the pinch points.",
+  "callouts_2027_in_text": [
+   "New"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.6 Sharp Edges and Pinch Points",
+    "rule": "MECH-008"
+   }
+  ]
+ },
+ {
+  "id": "MECH-009",
+  "title": "Control box wire relief",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "New for 2027: wires through the topside control box need strain relief and abrasion relief.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-009"
+   }
+  ]
+ },
+ {
+  "id": "MECH-010",
+  "title": "Lid must stay open",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "New for 2027: if wires cross an open lid or drawer, a solid mechanism such as a spring must keep it from closing. A wedge or prop is not enough.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-010"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-001R",
+  "title": "Single power connection",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "summary": "All power for the ROV, including cameras and tools, comes through one connection from the MATE supply, through the MATE fuse and your single in-line fuse.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-001R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-002R",
+  "title": "Supply voltage",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Design for 12 V nominal power that can reach 14.8 V. At the World Championship it comes from isolated supplies.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-002R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-003R",
+  "title": "Voltage to the ROV",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "You may send any voltage at or below 12 V to the ROV and may convert before it arrives.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-003R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-004R",
+  "title": "Allowed voltages",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Any voltage up to 12 V may be used.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-004R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-005R",
+  "title": "No boosting",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Voltage may not be raised above 12 V anywhere in the system.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-005R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-006R",
+  "title": "No sonar boosters",
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "summary": "Sonar or other gear that makes more than 12 V internally is not allowed.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-006R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-007R",
+  "title": "Voltage spikes",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Brief spikes from switching motors and coils are allowed. Design to handle them.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-007R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-008R",
+  "title": "Current limit and fuse size",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "25 A at 12 V maximum with an ATO or MINI blade fuse. Measure FLA in water and pick the fuse from a table (the same method as 2026). FLA goes on every SID and in the safety review, now with a meter photo. A power supply trip is treated as a fault in your ROV.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-009R",
+  "title": "Fuse placement and spares",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "One replacement fuse is allowed during a run, and the second blown fuse ends it. The fuse must be within 30 cm of the Anderson connection with nothing between them, and before any E-stop or control box.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-009R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-010R",
+  "title": "Anderson Powerpole",
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "summary": "Use red and black Anderson Powerpoles crimped with a proper mechanical crimper. The two halves must be attached together. MATE gives no connectors.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-010R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-011R",
+  "title": "Power supply location",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "The supply can be up to 1 m from the table, so use a power lead of about 2 m.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.4 Power Connections",
+    "rule": "ELEC-011R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-012R",
+  "title": "Tether main power",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "summary": "The tether may carry the 12 V DC main supply from MATE.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-012R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-013R",
+  "title": "Low current signals",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "summary": "Low voltage, low current (under 500 mA) control or sensor signals are allowed. A dedicated camera power line is allowed if it passes through the fuse.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-013R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-014R",
+  "title": "Serial and network signals",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "summary": "Ethernet, USB and other accepted serial protocols may run in the tether.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-014R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-015R",
+  "title": "Analog video",
+  "tags": [
+   "connectors-tether",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "summary": "NTSC or PAL video signals are allowed.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-015R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-016R",
+  "title": "Fiber and HDMI splitter",
+  "tags": [
+   "connectors-tether",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "summary": "Any fiber optic cable may be used. New for 2027, include an HDMI splitter at the station so officials can livestream your camera view.",
+  "callouts_2027_in_text": [
+   "New"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-016R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-017R",
+  "title": "Seal all connections",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Electrical connections that touch water must be truly sealed. Tape alone is not enough.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-017R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-018R",
+  "title": "No disposable motors",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Exposed motors are not allowed, and brushless motors must be waterproof with documents to show it.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-018R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-019R",
+  "title": "No onboard power",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "The main ROV may not carry its own electrical power. Battery housings must open under internal pressure.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.4 Onboard Electrical Power",
+    "rule": "ELEC-019R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-020R",
+  "title": "Shutdown in 5 seconds",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "If the ROV loses its surface supply, everything must stop within 5 seconds, including fluid power.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.5 Power Shutdown",
+    "rule": "ELEC-020R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-021R",
+  "title": "Control system freedom",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Any control system is allowed if it follows the other rules.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-021R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-022R",
+  "title": "Neat control station",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Control stations must be neat with nothing loose, and connections in the box are covered to the IP-30 level while it is in use.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-022R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-023R",
+  "title": "Separate AC from DC",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Keep 120 V AC wiring physically apart from DC, clearly identified, fully insulated, and in standard colors with a sign saying which standard. No rat's nests.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-023R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-024R",
+  "title": "Strain relief at the ROV and topside",
+  "tags": [
+   "connectors-tether",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Use real strain relief and abrasion protection where the tether enters the ROV and the control system. You must be able to lift the ROV by the tether safely.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-025R",
+  "title": "Connector ratings",
+  "tags": [
+   "connectors-tether",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Connectors must be rated for DC if used on DC and at or above the voltage and current they carry.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-025R"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-001",
+  "title": "Float power limits",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "summary": "The float uses onboard batteries only, at most 12 V and 5 A, all through one fuse.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-001"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-002",
+  "title": "Float thrusters and cameras",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "summary": "Thrusters are allowed. No cameras may be used to send images or video of sensor data.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-002"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-003",
+  "title": "Float battery types",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "summary": "Only NiMH and AGM batteries, with a maximum fuse for each type. No alkaline, LiPo or outdoor 12 V rechargeables, and batteries must be held in place.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-003"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-004",
+  "title": "Float fusing",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "summary": "One fuse of 5 A or less within 5 cm of the battery positive that shuts down all power, visible for inspection. Limits on batteries in series and parallel apply.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-004"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-005",
+  "title": "Float FLA",
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "summary": "Measure FLA in waiting mode and in buoyancy change mode. Choose the standard fuse closest to the FLA.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-005"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-006",
+  "title": "Float pressure relief",
+  "tags": [
+   "float-em",
+   "safety"
+  ],
+  "vehicle": "float",
+  "summary": "The battery housing must open if inside pressure exceeds outside pressure, by a pop-off cap (seal at least 2.5 cm) or a new for 2027 approved relief valve at 15 PSI or less. Rubber stoppers are only a backup.",
+  "callouts_2027_in_text": [
+   "New"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-006"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-NRD-007",
+  "title": "Float SID",
+  "tags": [
+   "float-em",
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "summary": "Any powered non-ROV device needs a SID.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-007"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-IS-001",
+  "title": "Independent sensor power",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Independent sensors are powered from the surface only, at most 12 V and 3 A.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-001"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-IS-002",
+  "title": "Independent sensor power sources",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Power them by USB, a surface battery pack up to 12 V, or the MATE 12 V supply at every station.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-002"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-IS-003",
+  "title": "Sensor only",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "summary": "Only the sensor may be on it, with no thrusters or cameras, except the 2027 docking station camera.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 74,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-003"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-IS-004",
+  "title": "Independent sensor fuse",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "A 3 A or smaller fuse on the positive side, unless USB alone powers it.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-004"
+   }
+  ]
+ },
+ {
+  "id": "ELEC-IS-005",
+  "title": "Independent sensor SID",
+  "tags": [
+   "rov-sensors",
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "summary": "A powered independent sensor needs a SID.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.2 Independent Sensors",
+    "rule": "ELEC-IS-005"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-001",
+  "title": "Hydraulic fluid",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Hydraulics use water only.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-001"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-002",
+  "title": "Hydraulic pressure limit",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Maximum 10.33 bar (150 psig).",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-002"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-003",
+  "title": "Hydraulic part ratings",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "summary": "Lines, fittings and devices must be rated for twice the supply pressure, and their specs go in the safety review.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-003"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-004",
+  "title": "Hydraulic pump inspection",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Pumps need a relief valve at 300 psig or less before a regulator set to 150 psig or less, with no rust, secure wiring and guards. Hand pumped systems need neither.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.1 Hydraulic Power",
+    "rule": "FLUID-004"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-005",
+  "title": "Pneumatic fluid",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Compressed air or an inert gas only.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-005"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-006",
+  "title": "Pneumatic pressure limit",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Maximum 2.75 bar (40 psig).",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-006"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-007",
+  "title": "Pneumatic part ratings",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "summary": "Parts must be rated for 2.5 times the supply pressure, with specs in the safety review. Aquarium tubing is not generally rated enough.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-007"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-008",
+  "title": "Company compressors at regionals",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "A compressor brought to a regional is inspected, needs a regulator at 40 psig or less, shut-off and release valves, a clean drain, and may not power thrust. At the World Championship you use MATE's air.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 80,
+    "section": "3.6.2 Pneumatic Power",
+    "rule": "FLUID-008"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-009",
+  "title": "No SCUBA tanks",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Pressurized cylinders such as SCUBA tanks are not allowed.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-009"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-010",
+  "title": "Housings at surface pressure",
+  "tags": [
+   "frame",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Electronics housings and enclosures may not be pressurized above ambient unless they are an approved accumulator. In 2026 the rule named only electronics housings.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 81,
+    "section": "3.6.3 Pressurized Cylinders",
+    "rule": "FLUID-010"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-011",
+  "title": "Unpressurized containers",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Air containers must never exceed ambient pressure and need a quarter inch hole at the bottom.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.5 Unpressurized Cylinders",
+    "rule": "FLUID-011"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-012",
+  "title": "Accumulators",
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Up to 1.25 L, within the pressure limits, and custom ones must survive 2.5 times working pressure.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.6 Pressure Storage Devices (Pressure Accumulators)",
+    "rule": "FLUID-012"
+   }
+  ]
+ },
+ {
+  "id": "FLUID-013",
+  "title": "Fluid power quiz",
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "A fluid power company must pass an online quiz at 100 percent by April 30, 2027, with up to 5 tries and one test per company.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.8 Fluid Power Quiz",
+    "rule": "FLUID-013"
+   }
+  ]
+ },
+ {
+  "id": "CCC-001",
+  "title": "Surface AC power",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "team",
+  "summary": "MATE gives one GFI protected 115 V, 15 A outlet for pumps, screens and control boxes, never for the vehicle.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-001"
+   }
+  ]
+ },
+ {
+  "id": "CCC-002",
+  "title": "Pump power for thrust",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "If fluid power moves the ROV, the pump runs from the MATE DC supply.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-002"
+   }
+  ]
+ },
+ {
+  "id": "CCC-003",
+  "title": "Manual pumps",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "summary": "Hand pumps are allowed but still follow fluid rules, including a fluid power SID.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.1 Power Provided",
+    "rule": "CCC-003"
+   }
+  ]
+ },
+ {
+  "id": "CCC-004R",
+  "title": "Cameras required",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Pilots must use cameras and lose points for looking at the pool. Every camera is powered from the MATE supply, and USB cameras need a powered extender, never straight into a laptop.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   }
+  ]
+ },
+ {
+  "id": "CCC-005R",
+  "title": "Screen limits",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "summary": "Up to three live video screens and three more for status or sensor data. A phone photo of a screen does not count as an extra display.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-005R"
+   }
+  ]
+ },
+ {
+  "id": "CCC-006R",
+  "title": "Display power",
+  "tags": [
+   "imaging",
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "Screens may run from the MATE AC outlet.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-006R"
+   }
+  ]
+ },
+ {
+  "id": "CCC-007R",
+  "title": "C3 power",
+  "tags": [
+   "wiring-sid"
+  ],
+  "vehicle": "rov",
+  "summary": "C3 gear must run on that one outlet or its own battery and can never power the ROV.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-007R"
+   }
+  ]
+ },
+ {
+  "id": "CCC-008R",
+  "title": "Stable monitors",
+  "tags": [
+   "imaging",
+   "room-inventory"
+  ],
+  "vehicle": "rov",
+  "summary": "Everything at the station must be secured. Large loose monitors and glass faced devices are not allowed.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-008R"
+   }
+  ]
+ },
+ {
+  "id": "DOC-006",
+  "title": "Searchable PDFs",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "All documents sent to MATE must be searchable PDFs.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-006"
+   }
+  ]
+ },
+ {
+  "id": "DOC-007",
+  "title": "File size limits",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "The technical documentation may be 8 MB and all other documents 2 MB.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-007"
+   }
+  ]
+ },
+ {
+  "id": "DOC-008",
+  "title": "Marketing display file",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "A single PDF, 300 dpi or more, A1 or 24 by 36 inch, fonts embedded, RGB, no crop marks, under 25 MB.",
+  "callouts_2027_in_text": [
+   "New"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 105,
+    "section": "5.1 Documentation",
+    "rule": "DOC-008"
+   }
+  ]
+ },
+ {
+  "id": "DOC-009",
+  "title": "One corporate responsibility file",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "New for 2027: send only one corporate responsibility PDF, up to 8 MB, with open links.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-009"
+   }
+  ]
+ },
+ {
+  "id": "DOC-010",
+  "title": "Document names",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "Name files with company ID, school, company name, document type and 2027. Team IDs stay the same year to year.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-010"
+   }
+  ]
+ },
+ {
+  "id": "DOC-011",
+  "title": "Documentation due date",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "summary": "Due 11:59 PM Hawaii time on May 20, 2027 for the World Championship.",
+  "callouts_2027_in_text": [
+   "Note"
+  ],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-011"
+   }
+  ]
+ },
+ {
+  "id": "DOC-012",
+  "title": "Documentation penalties",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "summary": "Lose initial review points for late, oversize, wrongly named, or split submissions.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-012"
+   }
+  ]
+ },
+ {
+  "id": "DOC-013",
+  "title": "Video submission instructions",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "The Documentation Submissions Guidelines say how to send demonstration videos.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-013"
+   }
+  ]
+ },
+ {
+  "id": "DOC-014",
+  "title": "Video due date",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "summary": "Due 11:59 PM Hawaii time on May 15, 2027 for the World Championship.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-014"
+   }
+  ]
+ },
+ {
+  "id": "DOC-015",
+  "title": "Video requirements",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "summary": "Send video links anyone can open, showing company ID, school, company name and 2027. The demonstration part must be one uncut video.",
+  "callouts_2027_in_text": [],
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-015"
+   }
+  ]
+ }
+]
