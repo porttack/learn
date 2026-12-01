@@ -53,7 +53,39 @@ I compared the two manuals sentence by sentence after removing bullets, page foo
 
 **Task themes** are compared at a high level only, as agreed. Prop sizes and weights are not compared year to year.
 
-## 4. Extraction notes
+## 4. Plan the work, at `#/plan`
+
+**What it is for.** The teacher wants the team to find out for themselves how much work there is compared with how many people they have, not to be told. So the page is a planner, not a plan: the students enter their own team size and weekly hours, give each item a person and their own hour estimate, and the page shows the arithmetic. It never says 'you need more help'. It has no default team size, hours or estimates, shows no verdict colors, and ends with open questions for the team to talk through. Nothing is stored; the numbers live in the page address so a team can bookmark or share a plan.
+
+**Facts the page puts in front of them (all from the manual, cited):** the work list (12 designs with the points their steps carry, and 14 deliverables with real due dates: video May 15, documents May 20, fluid quiz April 30 if used, first inspection June 22); that the manual puts at least 3 people at the ROV station and 2 at the float at the World Championship (OPER-007), so at least 5 on deck; and the roles the manual suggests a company think about (p. 3).
+
+**Judgment calls to look at:** the six 'questions to talk about' are mine and are meant to be open. The hour estimates are the students' alone, because the manual gives no hours, so I did not make any up. 'Weeks you really have' defaults to the calendar and the students can lower it for breaks and tests. Which design a step belongs to is a suggestion (the grouping into 12 designs came from another Claude's plan that the teacher pasted).
+
+**Tested:** typed values give exactly 5 people x 3 h x 10 weeks = 150 h, estimates of 40 + 30 + 20 = 90 h, 60 percent, three items claimed, per-person hours of 20 and 70; a smaller team drops people who no longer exist; the address restores the plan after a reload; nothing is written to the browser; phone and Chromebook widths have no sideways scroll.
+
+The work list underneath was built from another Claude's plan, re-checked against the manuals:
+
+Built from another Claude's plan, with every number re-checked against the manuals. 46 steps, 19 props, 9 other scored components, all cited with printed pages and machine-checked. Step totals: Task 1 adds to 120 (manual states 125), Task 2 to 155, Task 3 to 70, size and weight to 60.
+
+**Differences from the plan I was given**
+
+- **Task 1 gap (120 vs 125): not resolved.** I re-added every step and read Task 1's text for a missing item. No step is missing or mis-valued in the text. The other task totals and the 805 total only work with 125, so the manual itself is probably off by 5 somewhere. Listed as an open question on the page. See 2027 RANGER Competition Manual, p. 25, TASK 1: Zone Defense: Protecting the Pacific.
+- **Cargo payload pipe: both sizes are in the manual.** 2 inch on p. 41 (the pipe that goes in the 5 gallon bucket, and the pipe carrying the AprilTag), 1 inch on p. 42 (the 'Once the 1-inch PVC pipe ... is successfully inserted' sentence). The docking port is 4 inch PVC. The page flags it on the prop and as an open question.
+- **Seagrass collection and transect mechanics** were not in the plan. Extracted from 2027 RANGER Competition Manual, p. 26, Task 1.1 The Seagrass Field Championship, and added as props and a note.
+- **'Plot 8 points + track' (10 points)** is two separate 5 point steps in the manual (plot the points, then the labeled track). I kept them separate; the total is the same.
+- **Design 12 'build practice props from the manual's descriptions':** the manual says the prop building instructions and photos are released separately (p. 55). The task text gives many sizes but not every weight or handle, so the page says so.
+- **Props table:** the plan's props list was cut off after the solar panel. I rebuilt all 19 props from the task text. Weights in water are stated only for the crab traps (under 15 N), primary node (under 20 N), pressure and tilt sensor (under 30 N), solar panels, cargo payload and SGANT (under 10 N each). The page says 'Not stated' for the rest.
+- **Task 3 steps** were extracted from the manual and the Floats Preview and added. Float steps scored per vertical profile (complete, send, hold, readings) are counted for two profiles, which is how the Task 3 total reaches 70.
+
+**My own judgment, not manual facts (please look)**
+
+- **Which design handles which step** is a suggestion. I used the plan's mapping unchanged, and assigned the Task 3 steps (designs 10 and 11) myself. The page now calls the designs a grouping to start from, not an option.
+- **Designs 2 and 12 have no steps mapped to them.** The page shows them as 'Supporting' rather than 0 points. Design 2's SID and FLA do feed the 20 point initial safety review, which is listed outside the designs.
+- **'Laptop', 'room' and 'both'** labels and the **'needs' lists** are the plan's. I only checked that the needs lists have no loops.
+- **The 300 engineering and communication points, the JSEA, the inspections and the organizational score are not in any of the 12 designs.** The planner lists the documents as deliverables with their due dates, and the reference tables list the points (395), so the team meets them when they assign people. Whether they become designs or team jobs is the team's decision.
+- Task 2.3 uses AI (the predicted-path graphic). The page flags it for the school's policy, as the plan asked.
+
+## 5. Extraction notes
 
 - Rules found: 92 in the 2027 manual. The extractor reported no numbering gaps for the manuals.
 - `IP-20`, `IP-30` and the splitter model numbers `HD-102` and `HDS-102` look like rule IDs but are not. They are ignored.
@@ -61,7 +93,7 @@ I compared the two manuals sentence by sentence after removing bullets, page foo
 - `ELEC-008E` appears in the Floats Preview (p. 13) but is not defined in the 2027 manual. The pair-projects doc also uses it. See `PROJECTS-REVIEW.md`.
 - Printed page = PDF page minus 1 for both manuals (the cover page is unnumbered). The Floats Preview and the Briefing have no cover offset. Links use the PDF page, text shows the printed page.
 
-## 5. A random sample to spot-check
+## 6. A random sample to spot-check
 
 Fifteen Q&As chosen with a fixed seed (2027), so everyone checks the same ones. For each, open the cited page and confirm the answer says what the manual says. If three or more are wrong, widen the check.
 
@@ -85,7 +117,7 @@ Fifteen Q&As chosen with a fixed seed (2027), so everyone checks the same ones. 
 
 **5 Q&As rest on three or more pages.** These are the most likely to blur two rules: `qa-027`, `qa-054`, `qa-121`, `qa-122`, `qa-271`.
 
-## 6. Still open
+## 7. Still open
 
 - The real MATE PDF addresses are not in `config/pdfs.json`, so citations are plain text, not links.
 - The pair-projects deck is not built. It waits on the review of `PROJECTS-REVIEW.md`.

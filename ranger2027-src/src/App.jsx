@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { SlidesIndex, DeckPage } from "./slides.jsx";
+import { PlanPage } from "./plan.jsx";
 import { SearchPage, GroupPage, TopicPage, ItemPage, RulesPage, TasksPage, ChangesPage, ProjectsPage, ProjectDetail, GlossaryPage, TablesPage, AboutPage, NotFound } from "./pages.jsx";
 
 const NAV = [
-  ["/", "Search", true], ["/rov", "ROV"], ["/float", "Float"], ["/team", "Team"], ["/projects", "Projects"],
+  ["/", "Search", true], ["/rov", "ROV"], ["/float", "Float"], ["/team", "Team"], ["/projects", "Projects"], ["/plan", "Plan the work"],
   ["/tasks", "Tasks and points"], ["/rules", "Rules"], ["/changes", "What changed"], ["/slides", "Slides"], ["/glossary", "Glossary"], ["/tables", "Tables"], ["/about", "About"],
 ];
 
@@ -45,6 +46,8 @@ export default function App() {
           <Route path="/item/:id" element={<ItemPage />} />
           <Route path="/tasks" element={<TasksPage />} />
           <Route path="/changes" element={<ChangesPage />} />
+          <Route path="/plan" element={<PlanPage />} />
+          <Route path="/breakdown" element={<Navigate to="/plan" replace />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:n" element={<ProjectDetail />} />
           <Route path="/slides" element={<SlidesIndex />} />

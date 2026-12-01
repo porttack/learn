@@ -256,6 +256,7 @@ export function ProjectsPage() {
       <div className="grid">
         {projects.map((p) => <Link key={p.id} className="tile" to={`/projects/${p.number}`}><strong>{p.number}. {p.title}</strong><span>{p.owns}</span><em>Works with projects {p.interfaces.join(", ")}</em></Link>)}
       </div>
+      <p className="small">Plan who does what, with your own hours: <Link to="/plan">Plan the work</Link>.</p>
       <h2>How pair projects work</h2>
       <h3>Every pair turns in</h3><ol>{proc.turn_ins.map((t) => <li key={t}>{t}</li>)}</ol>
       <h3>Gates</h3><Table columns={["Gate", "What you show", "Passes when"]} rows={proc.gates.map((g) => [g.gate, g.shows, g.passes_when])} />

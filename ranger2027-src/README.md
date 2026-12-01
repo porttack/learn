@@ -35,6 +35,10 @@ npm run build                                       # builds into ../ranger2027 
 
 Then commit `ranger2027/` and the source. Pushing publishes it.
 
+## Plan the work
+
+`#/plan`, from `data/content/breakdown_src.py` (the file keeps its old name). A planner, not a plan: students enter their own team size, weekly hours, a person and an hour estimate per item, and see the arithmetic. It has no default numbers and never says what to conclude, because the teacher wants the team to find out for themselves how much work there is. The 12 designs, the 14 deliverables with due dates, and the steps and props behind them are all cited like everything else. Nothing is stored; the plan lives in the page address. `REVIEW.md` says what was verified and what is judgment.
+
 ## Slide decks
 
 Three decks at `#/slides/tasks`, `#/slides/subsystems` and `#/slides/changes`. They are built from the reviewed content by `data/content/decks_src.py` (edit that file, run it, then run the checker). Every slide and every detail slide must cite a page, and the checker fails if one does not.

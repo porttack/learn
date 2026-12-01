@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const sources = rd("sources.json").docs;
 const pdfs = rd("config/pdfs.json");
-const names = ["qa", "rules", "changes", "tasks", "tables", "glossary", "projects", "decks"];
+const names = ["qa", "rules", "changes", "tasks", "tables", "glossary", "projects", "decks", "breakdown"];
 const strip = (o) => {
   if (Array.isArray(o)) return o.map(strip);
   if (o && typeof o === "object") {

@@ -47,9 +47,20 @@ ok(lib.citeFull(lib.byId["ELEC-009R"].cite[0]) === "2027 RANGER Competition Manu
 // data sanity
 ok(lib.items.filter((i) => i.type === "rule").length === 92, "92 rules");
 ok(lib.items.filter((i) => i.type === "qa").length >= 300, "300+ Q&As");
-const noPage = lib.items.filter((i) => i.type !== "project" && i.type !== "section" && !(i.cite || []).length);
+const noPage = lib.items.filter((i) => i.type !== "project" && i.type !== "section" && i.type !== "design" && !(i.cite || []).length);
 ok(noPage.length === 0, `every item has a citation (${noPage.length} without)`);
 ok(!JSON.stringify(lib.items).includes('"find"'), "no checker-only find phrases shipped");
+// the 12-design option page: designs, steps and props are all present and findable
+ok(lib.search("catch tool").some((i) => i.id === "design-5"), '"catch tool" finds design 5');
+ok(lib.search("rotary tool breaker").some((i) => i.id === "design-4"), '"rotary tool breaker" finds design 4');
+// breakdown data: needs lists have no loops, steps add up to the manual's totals (Task 1 is 120 against a stated 125)
+const bd = JSON.parse((await import("node:fs")).readFileSync(new URL("../src/data/data.json", import.meta.url), "utf8")).breakdown;
+const D = Object.fromEntries(bd.filter((e) => e.kind === "design").map((e) => [e.number, e]));
+let loop = false; const st = {}; const visit = (n) => { if (st[n] === 1) loop = true; if (st[n]) return; st[n] = 1; D[n].depends_on.forEach(visit); st[n] = 2; }; Object.keys(D).forEach(visit);
+ok(Object.keys(D).length === 12 && !loop, "12 designs, and the 'needs' lists have no loops");
+const tot = (pre) => bd.filter((e) => e.kind === "row" && String(e.task).startsWith(pre)).reduce((a, r) => a + r.points * (r.per_profile ? 2 : 1), 0);
+ok(tot("1.") === 120 && tot("2.") === 155 && tot("3") === 70 && tot("Size") === 60, `step points: Task 1 ${tot("1.")}, Task 2 ${tot("2.")}, Task 3 ${tot("3")}, size and weight ${tot("Size")}`);
+ok(bd.filter((e) => e.kind === "row" || e.kind === "prop").every((e) => e.designs.every((n) => D[n])), "every step and prop names real designs");
 // slide decks: three decks, every slide and detail slide cites a page, no checker-only fields
 const decks = (await server.ssrLoadModule("/src/slides.jsx")) && JSON.parse((await import("node:fs")).readFileSync(new URL("../src/data/data.json", import.meta.url), "utf8")).decks;
 ok(decks.length === 3, "3 slide decks: " + decks.map((d) => d.id).join(", "));

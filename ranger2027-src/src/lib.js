@@ -22,7 +22,7 @@ export const GROUPS = ["ROV", "Float", "Team"];
 export const topicsIn = (g) => Object.entries(TOPICS).filter(([, v]) => v.group === g);
 
 export const TYPES = {
-  qa: "Q&A", rule: "Rule", task: "Task", glossary: "Glossary", change: "Change", table: "Table", project: "Project", section: "Section",
+  qa: "Q&A", rule: "Rule", task: "Task", glossary: "Glossary", change: "Change", table: "Table", project: "Project", section: "Section", design: "Design option",
 };
 
 // ---------- citations ----------
@@ -62,12 +62,13 @@ for (const e of data.tables) add({ type: "table", id: e.id, title: e.title, text
 for (const e of data.projects) add(e.kind === "project"
   ? { type: "project", id: e.id, title: `Project ${e.number}: ${e.title}`, text: e.goal, extra: `${e.owns} ${e.design_questions.join(" ")} ${e.turn_in.join(" ")} ${e.bom_traps.join(" ")}`, tags: e.tags, vehicle: e.vehicle, cite: e.cite, raw: e }
   : { type: "project", id: e.id, title: e.title, text: "How pair projects work: turn-ins, gates, the BOM standard.", extra: e.turn_ins.join(" "), tags: e.tags, vehicle: e.vehicle, cite: [], raw: e });
+for (const e of data.breakdown.filter((x) => x.kind === "design")) add({ type: "design", id: e.id, title: `Design ${e.number}: ${e.name}`, text: e.covers, extra: "plan the work twelve designs who does what", tags: e.tags, vehicle: e.vehicle, cite: [], raw: e });
 for (const s of data.sections) add({ type: "section", id: `sec:${s.doc}:${s.section}`, title: s.section, text: `${docs[s.doc].title}, p. ${s.printed_page}`, vehicle: "team", cite: [{ doc: s.doc, printed_page: s.printed_page, section: s.section }], raw: s });
 
 export const byId = Object.fromEntries(items.map((i) => [i.id, i]));
 export const rulesList = items.filter((i) => i.type === "rule");
 export const changeByRule = Object.fromEntries(data.changes.filter((c) => c.rule).map((c) => [c.rule, c]));
-export const pathFor = (it) => (it.type === "rule" ? `/rules/${it.id}` : it.type === "project" && it.raw.kind === "project" ? `/projects/${it.raw.number}` : it.type === "project" ? "/projects" : `/item/${it.id}`);
+export const pathFor = (it) => (it.type === "design" ? "/plan" : it.type === "rule" ? `/rules/${it.id}` : it.type === "project" && it.raw.kind === "project" ? `/projects/${it.raw.number}` : it.type === "project" ? "/projects" : `/item/${it.id}`);
 
 // related: items whose citations mention the same rule
 export function relatedTo(it) {

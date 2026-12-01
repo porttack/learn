@@ -1,0 +1,2597 @@
+[
+ {
+  "id": "design-1",
+  "kind": "design",
+  "number": 1,
+  "name": "Vehicle architecture",
+  "covers": "Frame, thruster layout, buoyancy, mass and volume budget, positive buoyancy for loss-of-communications surfacing",
+  "work": "laptop",
+  "depends_on": [],
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-2",
+  "kind": "design",
+  "number": 2,
+  "name": "Power and control electronics",
+  "covers": "Topside box, fuse and FLA, tether, connectors, onboard electronics, SID",
+  "work": "both",
+  "depends_on": [
+   1
+  ],
+  "tags": [
+   "wiring-sid",
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "supporting": "Supporting: no step is scored on it alone, but every powered step depends on it"
+ },
+ {
+  "id": "design-3",
+  "kind": "design",
+  "number": 3,
+  "name": "Primary manipulator",
+  "covers": "Grab, carry, release, insert: U-bolts, PVC handles, ropes, PVC plugs into sockets",
+  "work": "room",
+  "depends_on": [
+   1,
+   2,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-4",
+  "kind": "design",
+  "number": 4,
+  "name": "Rotary tool",
+  "covers": "Breaker handle 90 degrees (off and on) and the three leveling tees on the pressure and tilt sensor",
+  "work": "room",
+  "depends_on": [
+   1,
+   3,
+   6
+  ],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-5",
+  "kind": "design",
+  "number": 5,
+  "name": "Catch tool",
+  "covers": "Leave the bottom fast, catch a sinking tool in midwater, return it",
+  "work": "room",
+  "depends_on": [
+   1,
+   6,
+   7
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-6",
+  "kind": "design",
+  "number": 6,
+  "name": "Vision system",
+  "covers": "Cameras, lights, video path, HDMI split, inspection and survey views",
+  "work": "room",
+  "depends_on": [
+   1,
+   2
+  ],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-7",
+  "kind": "design",
+  "number": 7,
+  "name": "Control software and autonomy",
+  "covers": "Pilot interface, depth and heading hold, loss-of-communications protocol, autonomous docking (AprilTag)",
+  "work": "both",
+  "depends_on": [
+   2,
+   6
+  ],
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-8",
+  "kind": "design",
+  "number": 8,
+  "name": "Turbidity sensor",
+  "covers": "NTU measurement and calibration, onboard versus independent sensor",
+  "work": "room",
+  "depends_on": [
+   2
+  ],
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "design-9",
+  "kind": "design",
+  "number": 9,
+  "name": "Dry-land analysis software",
+  "covers": "Species identification program, hurricane latitude and longitude and mapping, seagrass grid comparison",
+  "work": "laptop",
+  "depends_on": [],
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "design-10",
+  "kind": "design",
+  "number": 10,
+  "name": "Float hull and buoyancy engine",
+  "covers": "Hull, engine, batteries, pressure relief, depth hold",
+  "work": "room",
+  "depends_on": [],
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "design-11",
+  "kind": "design",
+  "number": 11,
+  "name": "Float electronics and data",
+  "covers": "Sensors, packets, radio, graphing",
+  "work": "both",
+  "depends_on": [
+   10
+  ],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "design-12",
+  "kind": "design",
+  "number": 12,
+  "name": "Practice props and room organization",
+  "covers": "Build practice props, test schedule, inventory",
+  "work": "room",
+  "depends_on": [],
+  "tags": [
+   "room-inventory"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "supporting": "Supporting: no points of its own, but every design uses the props, schedule and parts"
+ },
+ {
+  "id": "row-t1-1-collect",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Draft the All-Stars: collect seagrass",
+  "points": 5,
+  "designs": [
+   3,
+   6
+  ],
+  "success": "The healthy seagrass sample (a painted PVC tee with pipe cleaners) from its 30 cm green square is taken out of the pool and onto the deck.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "healthy seagrass bed"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-1-transect",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Run the Sideline: survey along the transect",
+  "points": 10,
+  "designs": [
+   6,
+   7
+  ],
+  "success": "Drive along the 8 m rope and show the judge all ten numbers (0 to 9) on a camera. Seeing 4 to 9 numbers earns 5.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "ten 2-inch numbers"
+   }
+  ],
+  "points_detail": "10 for all ten numbers, 5 for 4 to 9"
+ },
+ {
+  "id": "row-t1-1-plant",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Plant the Starting Line Up: plant seedlings",
+  "points": 10,
+  "designs": [
+   3,
+   6
+  ],
+  "success": "Two seedlings completely inside each of two black 30 cm squares, and they stay there for the whole run. 5 per square.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "plant two seagrass seedlings in each"
+   }
+  ],
+  "points_detail": "5 per square, 10 total"
+ },
+ {
+  "id": "row-t1-1-compare",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Instant Replay Review: compare grid images",
+  "points": 5,
+  "designs": [
+   9,
+   6
+  ],
+  "success": "Tell the judge the net change in green squares between last year's 10 by 10 grid and the laminated grid on the bottom.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "10x10 grid"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "62 green squares"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-1-cover",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Check the Playing Conditions: remove the cover",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "The turbidity cover (a 3 inch end cap with a rope) is under the ROV's control and off the 2 inch pipe.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "successfully removing the cover is defined"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-1-turbidity",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Check the Playing Conditions: determine turbidity",
+  "points": 5,
+  "designs": [
+   8
+  ],
+  "success": "Report the sample's turbidity in NTU and its level, matching the real level. Measure in place or on the surface.",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "in situ"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "Nephelometric Turbidity Units"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-1-trap-in",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Into the Net: deploy the new crab trap",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "The trap is upright, completely inside the 40 cm yellow square, no longer touching the ROV, and stays there.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "completely inside the yellow"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-1-trap-out",
+  "kind": "row",
+  "task": "1.1",
+  "step": "Into the Net: return the old crab trap",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "The old trap is taken out of the water and placed on the pool deck.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "placing it on the pool"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-2-program",
+  "kind": "row",
+  "task": "1.2",
+  "step": "Mid-water Play by Play: develop the program",
+  "points": 5,
+  "designs": [
+   9
+  ],
+  "success": "Submit an explanation of your species program before the event and bring a printed copy to the station.",
+  "tags": [
+   "imaging",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "explanation of program"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-2-identify",
+  "kind": "row",
+  "task": "1.2",
+  "step": "You Make the Call: identify species",
+  "points": 20,
+  "designs": [
+   9
+  ],
+  "success": "Mark every species of interest in the 45 second video and make a table with first and last time seen. Autonomous program 20, manual spreadsheet 10.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "annotated table"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Autonomously – 20 points"
+   }
+  ],
+  "points_detail": "20 autonomous, 10 manual"
+ },
+ {
+  "id": "row-t1-3-node",
+  "kind": "row",
+  "task": "1.3",
+  "step": "Anchor the Starting Block: install the primary node",
+  "points": 10,
+  "designs": [
+   3
+  ],
+  "success": "The milk crate node is completely inside the orange 35 cm square, not touching the ROV, not resting on the pipe, and stays there.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "35 cm x 35 cm"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-3-cover",
+  "kind": "row",
+  "task": "1.3",
+  "step": "Power Play: remove the generator cover",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "The cover is off the generator port and no longer touching the ROV.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "removing the cover"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-3-power",
+  "kind": "row",
+  "task": "1.3",
+  "step": "Power Play: install the power connector",
+  "points": 5,
+  "designs": [
+   3,
+   6
+  ],
+  "success": "The node's 2 inch connector is inside the generator's 3 inch port, no longer touching the ROV, and stays in.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2-inch connector no longer in contact"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-3-sensor",
+  "kind": "row",
+  "task": "1.3",
+  "step": "Sensor, Set, Match: install the pressure and tilt sensor",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "All three legs are completely inside the red 50 cm square and stay there.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "three legs of the sensor"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-3-connect",
+  "kind": "row",
+  "task": "1.3",
+  "step": "Sensor, Set, Match: connect to the node",
+  "points": 5,
+  "designs": [
+   3,
+   6
+  ],
+  "success": "The sensor's connector is no longer touching the ROV and its two half inch pipes are inside the node's two 1 and a half inch pipes.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "1 ½-"
+   }
+  ]
+ },
+ {
+  "id": "row-t1-3-level",
+  "kind": "row",
+  "task": "1.3",
+  "step": "Sensor, Set, Match: level the sensor",
+  "points": 15,
+  "designs": [
+   4,
+   6
+  ],
+  "success": "On the bottom, turn the leg tees until the bubble is completely inside the 2 degree circle, and show the judge.",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2o circle"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "bottom of the pool"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-identify",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Debris on the Track: identify the damaged area",
+  "points": 5,
+  "designs": [
+   6
+  ],
+  "success": "Show the judge the black tape (3 cm by 0.5 cm) on a video screen.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "3 cm x 0.5 cm"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-breaker-off",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Raise the Red Flag: disengage the breaker",
+  "points": 5,
+  "designs": [
+   4
+  ],
+  "success": "Rotate the handle 90 degrees so the blue LED goes off, and show the judge.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "rotate a handle 90"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-unplug",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Raise the Red Flag: disconnect main power",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "Pull the 2 inch plug from the 3 inch socket so the green LED goes off, and show the judge.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "remove the power plug from the socket"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-remove",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Enter the Pits: remove the damaged panel",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "The damaged panel is on the pool deck. It has a #386 U-bolt to carry.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "#386 U-bolt"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-install",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Enter the Pits: install the new panel",
+  "points": 15,
+  "designs": [
+   3,
+   6
+  ],
+  "success": "The new panel is between the two parallel half inch pipes, about 3.5 cm apart, with its 2 inch pipe touching both, and no longer touching the ROV.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "approximately 3.5 cm apart"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-plug",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Wave the Green Flag: reconnect main power",
+  "points": 5,
+  "designs": [
+   3
+  ],
+  "success": "Plug the 2 inch plug into the socket so the green LED comes on, and show the judge.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "reconnect main power"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-1-breaker-on",
+  "kind": "row",
+  "task": "2.1",
+  "step": "Wave the Green Flag: re-engage the breaker",
+  "points": 5,
+  "designs": [
+   4
+  ],
+  "success": "Rotate the handle back 90 degrees so the blue LED comes on. Both LEDs must stay on for the rest of the run.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "reengage the breaker"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-2-locate",
+  "kind": "row",
+  "task": "2.2",
+  "step": "Locate: move to the blue square",
+  "points": 5,
+  "designs": [
+   7,
+   1
+  ],
+  "success": "The ROV is on the bottom with at least one part inside the 1 m blue square, and the judge sees it.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "1 meter x 1 meter square"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-2-secure",
+  "kind": "row",
+  "task": "2.2",
+  "step": "Secure: recover the tool",
+  "points": 15,
+  "designs": [
+   5,
+   6
+  ],
+  "success": "After the judge confirms, a teammate throws the tool in and the ROV catches it. Before it touches bottom or a prop is 15, after is 5.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "before any part of the tool"
+   }
+  ],
+  "points_detail": "15 before the tool hits bottom, 5 after"
+ },
+ {
+  "id": "row-t2-2-return",
+  "kind": "row",
+  "task": "2.2",
+  "step": "Protect and Advance: return the tool",
+  "points": 5,
+  "designs": [
+   5,
+   3
+  ],
+  "success": "The tool is on the pool deck.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "placing the tool on the pool deck"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-3-eye",
+  "kind": "row",
+  "task": "2.3",
+  "step": "Video Assistant Referee: find the hurricane eye",
+  "points": 5,
+  "designs": [
+   9
+  ],
+  "success": "Report the eye's latitude and longitude in degrees, minutes and seconds, within 5 arcminutes, on your only try.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.3 Video Review",
+    "find": "5 arcminutes"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-3-plot",
+  "kind": "row",
+  "task": "2.3",
+  "step": "Use the Telestrator: plot eight data points",
+  "points": 5,
+  "designs": [
+   9
+  ],
+  "success": "Show the judge all eight points on mapping software on a display.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 38,
+    "section": "Task 2.3 Video Review",
+    "find": "Google Earth, ArcGIS Earth"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-3-track",
+  "kind": "row",
+  "task": "2.3",
+  "step": "Use the Telestrator: detailed track",
+  "points": 5,
+  "designs": [
+   9
+  ],
+  "success": "An image where each point shows its wind speed and a Saffir-Simpson key is included. It may be combined with the plot.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 39,
+    "section": "Task 2.3 Video Review",
+    "find": "Saffir-Simpson"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 40,
+    "section": "Task 2.3 Video Review",
+    "find": "may combine the plotting"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-3-ai",
+  "kind": "row",
+  "task": "2.3",
+  "step": "Expert Analysis: AI predicted path graphic",
+  "points": 5,
+  "designs": [
+   9
+  ],
+  "success": "Use the data to write a prompt that makes a graphic of the predicted path with at least four estimated points past the last data point, and show the judge.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.3 Video Review",
+    "find": "four estimated points"
+   }
+  ],
+  "flag": "Uses AI to make the predicted-path graphic. Check school policy before the class does this step."
+ },
+ {
+  "id": "row-t2-4-dock",
+  "kind": "row",
+  "task": "2.4",
+  "step": "1st Down Completion: dock the cargo payload",
+  "points": 20,
+  "designs": [
+   3,
+   7,
+   6
+  ],
+  "success": "Carry the payload by its U-bolt and insert its 2 inch pipe in the docking bay port. Autonomous from the surface with no pilot input is 20, manual is 10.",
+  "tags": [
+   "imaging",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "hands-off"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Maneuver Cargo Payload"
+   }
+  ],
+  "points_detail": "20 autonomous, 10 manual"
+ },
+ {
+  "id": "row-t2-5-sgant",
+  "kind": "row",
+  "task": "2.5",
+  "step": "Call in the Play: install the SGANT",
+  "points": 10,
+  "designs": [
+   3
+  ],
+  "success": "Both sections of the SGANT base go through the slot and sit below it, no longer touching the ROV, and stay in.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "Install the new SGANT"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-5-link",
+  "kind": "row",
+  "task": "2.5",
+  "step": "Call in the Play: connect the power and communications link",
+  "points": 5,
+  "designs": [
+   3,
+   6
+  ],
+  "success": "The link's half inch pipe is inside the 1 and a quarter inch port, no longer touching the ROV, and stays in.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "1 ¼-"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-6-protocol",
+  "kind": "row",
+  "task": "2.6",
+  "step": "The Crew is Working: describe the loss of communication protocol",
+  "points": 5,
+  "designs": [
+   7
+  ],
+  "success": "Submit the protocol document early (by May 20) and show it at the mission station.",
+  "tags": [
+   "documentation",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "should include the"
+   }
+  ]
+ },
+ {
+  "id": "row-t2-6-surface",
+  "kind": "row",
+  "task": "2.6",
+  "step": "Trying our Best to Restore Systems: surface after communications are cut",
+  "points": 20,
+  "designs": [
+   7,
+   1
+  ],
+  "success": "From the blue square on the bottom, cut communications (not power) and be hands-free until the ROV breaks the surface. Fully autonomous 20, a timed program started first 10, buoyancy alone 5.",
+  "tags": [
+   "rov-sensors",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Fully Autonomous"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Buoyancy: Companies"
+   }
+  ],
+  "points_detail": "20 autonomous, 10 initiate program, 5 buoyancy"
+ },
+ {
+  "id": "row-t2-6-signal",
+  "kind": "row",
+  "task": "2.6",
+  "step": "Back on the Air: signal to the mission station",
+  "points": 5,
+  "designs": [
+   7
+  ],
+  "success": "After surfacing, give the signal named in your documentation. It may not start before the ROV surfaces.",
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "signal to the shore side station"
+   }
+  ]
+ },
+ {
+  "id": "row-t3-plan",
+  "kind": "row",
+  "task": "3",
+  "step": "Game Plan: design and build a float",
+  "points": 5,
+  "designs": [
+   10,
+   11
+  ],
+  "success": "Submit a non-ROV device document that meets DOC-004 and bring the float to the station. The manual's wording may require a buoyancy engine for these points.",
+  "tags": [
+   "float-em",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 47,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Companies will receive 5 points for"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004"
+   }
+  ],
+  "flag": "The manual words this as a document that shows a buoyancy engine. Ask MATE how a float without one is scored."
+ },
+ {
+  "id": "row-t3-checkin",
+  "kind": "row",
+  "task": "3",
+  "step": "Mic'd Up: the float talks to the station before diving",
+  "points": 5,
+  "designs": [
+   11
+  ],
+  "success": "At least one defined data packet appears on the station display after deployment and before the first profile.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Successfully transmitting the information"
+   }
+  ]
+ },
+ {
+  "id": "row-t3-profile",
+  "kind": "row",
+  "task": "3",
+  "step": "Execute: complete a vertical profile (per profile, up to two)",
+  "points": 10,
+  "designs": [
+   10
+  ],
+  "success": "Start on the surface, go down to 4.0 m or more, come back up and break the surface. Buoyancy engine 10, other mechanism 5, for each of two profiles.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "breaking the surface once again"
+   }
+  ],
+  "per_profile": true,
+  "points_detail": "10 with a buoyancy engine, 5 with another mechanism, per profile"
+ },
+ {
+  "id": "row-t3-send",
+  "kind": "row",
+  "task": "3",
+  "step": "Execute: send the profile data (per profile)",
+  "points": 5,
+  "designs": [
+   11
+  ],
+  "success": "Show at least 10 data packets from the profile on a screen.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "at least 10 data packets"
+   }
+  ],
+  "per_profile": true,
+  "points_detail": "5 per profile"
+ },
+ {
+  "id": "row-t3-hold",
+  "kind": "row",
+  "task": "3",
+  "step": "Execute: hold 2.0 m for 30 seconds (per profile)",
+  "points": 5,
+  "designs": [
+   10,
+   11
+  ],
+  "success": "Seven sequential packets, 5 seconds apart, with the top of the float between 1.67 and 2.33 m.",
+  "tags": [
+   "float-em",
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "2.33 meters"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "entirely new 30 second period"
+   }
+  ],
+  "per_profile": true,
+  "points_detail": "5 per profile"
+ },
+ {
+  "id": "row-t3-readings",
+  "kind": "row",
+  "task": "3",
+  "step": "Execute: temperature and light at each depth (per profile)",
+  "points": 5,
+  "designs": [
+   11
+  ],
+  "success": "Nine packets, one at each of 4.0 down to 0.0 m in 0.5 m steps within 20 cm, each with temperature within 2.0 C and a light reading.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "within 2.0"
+   }
+  ],
+  "per_profile": true,
+  "points_detail": "5 per profile"
+ },
+ {
+  "id": "row-t3-graph-temp",
+  "kind": "row",
+  "task": "3",
+  "step": "Review the Play: graph temperature against depth",
+  "points": 5,
+  "designs": [
+   11
+  ],
+  "success": "Made on a computer with temperature across the bottom and depth up the side, from one profile's data, and finished inside the 15 minute run.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "depth on the Y axis"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Graphing of data must occur"
+   }
+  ]
+ },
+ {
+  "id": "row-t3-graph-light",
+  "kind": "row",
+  "task": "3",
+  "step": "Review the Play: graph light against depth",
+  "points": 5,
+  "designs": [
+   11
+  ],
+  "success": "Made on a computer with light across the bottom and depth up the side, from float data that covers every required depth.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "graph light"
+   }
+  ]
+ },
+ {
+  "id": "row-size",
+  "kind": "row",
+  "task": "Size and weight",
+  "step": "Size: total of length, width and height under 100 cm",
+  "points": 30,
+  "designs": [
+   1
+  ],
+  "success": "Measured with everything attached, before each run at the World Championship. Tether, topside box, float and removable independent sensors are left out of the weight.",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions",
+    "find": "100.1 to 130 cm"
+   }
+  ]
+ },
+ {
+  "id": "row-weight",
+  "kind": "row",
+  "task": "Size and weight",
+  "step": "Weight: under 6 kg",
+  "points": 30,
+  "designs": [
+   1
+  ],
+  "success": "Measured with everything attached, before each run at the World Championship. Tether, topside box, float and removable independent sensors are left out of the weight.",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions",
+    "find": "6.01 - 10 kg"
+   }
+  ]
+ },
+ {
+  "id": "prop-seagrass",
+  "kind": "prop",
+  "prop": "Healthy seagrass sample",
+  "carry": "A half-inch PVC tee painted brown with green pipe cleaners. No handle is described.",
+  "weight": "Not stated",
+  "placement": "From a 30 cm green square on the bottom to the pool deck",
+  "designs": [
+   3,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "healthy seagrass bed"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "painted brown"
+   }
+  ]
+ },
+ {
+  "id": "prop-seedlings",
+  "kind": "prop",
+  "prop": "Seagrass seedlings (four)",
+  "carry": "A half-inch PVC tee painted green with green pipe cleaners. They wait at the pool side.",
+  "weight": "Not stated",
+  "placement": "Two in each of two black 30 cm squares on the transect rope. The base tee must be completely inside the black pipe and stay there",
+  "designs": [
+   3,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "Four seedlings"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "completely inside the black pipe"
+   }
+  ]
+ },
+ {
+  "id": "prop-transect",
+  "kind": "prop",
+  "prop": "Transect rope and numbers",
+  "carry": "An 8 m rope with ten 2 inch numbers (0 to 9) on corrugated plastic. Numbers face up or sideways, never down.",
+  "weight": "Not applicable (survey by camera)",
+  "placement": "The judge must read each number on one of your cameras",
+  "designs": [
+   6,
+   7
+  ],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "ten 2-inch numbers"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "face down against the bottom"
+   }
+  ]
+ },
+ {
+  "id": "prop-grid",
+  "kind": "prop",
+  "prop": "Seagrass grid images",
+  "carry": "A 10 by 10 grid of green and white squares. Last year's image is at the station, this year's is a laminated sheet on the bottom.",
+  "weight": "Not applicable",
+  "placement": "Report the net change in green squares",
+  "designs": [
+   9,
+   6
+  ],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "10x10 grid"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "62 green squares"
+   }
+  ]
+ },
+ {
+  "id": "prop-turbidity",
+  "kind": "prop",
+  "prop": "Turbidity cover and sample",
+  "carry": "Cover: a 3 inch PVC end cap with a rope as the carrying handle. Sample: water with salt and milk in a 2 inch pipe on a half-inch base.",
+  "weight": "Not stated",
+  "placement": "Remove the cover (it need not come to the surface), then measure in place or bring a sample up",
+  "designs": [
+   3,
+   8
+  ],
+  "tags": [
+   "rov-sensors",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "3-inch PVC end cap"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "mixed with salt"
+   }
+  ]
+ },
+ {
+  "id": "prop-crab",
+  "kind": "prop",
+  "prop": "Crab traps (old and new)",
+  "carry": "#386 U-bolt at top center. Half-inch PVC frame with green plastic mesh.",
+  "weight": "Under 15 N in water",
+  "placement": "New trap upright and completely inside a 40 cm by 40 cm yellow square, staying there. Old trap to the pool deck",
+  "designs": [
+   3
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "#386 U-bolt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "less than 15 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "prop-mid-water",
+  "kind": "prop",
+  "prop": "Mid-water video",
+  "carry": "A 45 second mp4 on a USB type A thumb drive, given at the start of the run.",
+  "weight": "Not applicable",
+  "placement": "Run the program, show boxes on the whole video and the spreadsheet before time ends",
+  "designs": [
+   9
+  ],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "45 second .mp4"
+   }
+  ]
+ },
+ {
+  "id": "prop-node",
+  "kind": "prop",
+  "prop": "Primary node",
+  "carry": "A milk crate with a half-inch PVC pipe handle. Starts at the pool side.",
+  "weight": "Under 20 N in water",
+  "placement": "Completely inside the 35 cm orange square, not resting on the pipe, staying there",
+  "designs": [
+   3
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "35 cm x 35 cm"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "less than 20 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "prop-generator",
+  "kind": "prop",
+  "prop": "Generator port and cover",
+  "carry": "Cover: corrugated plastic with a half-inch PVC handle, tied to the port by a rope. Port: a 3 inch pipe on a half-inch PVC frame.",
+  "weight": "Not stated",
+  "placement": "On the bottom within 1 m of the node's square. Remove the cover, then insert the node's connector",
+  "designs": [
+   3
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "within 1 meter of the primary node"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "removing the cover is defined"
+   }
+  ]
+ },
+ {
+  "id": "prop-node-connector",
+  "kind": "prop",
+  "prop": "Node power connector",
+  "carry": "A 2 inch PVC pipe.",
+  "weight": "Not stated",
+  "placement": "Inside the generator's 3 inch port, no longer touching the ROV, staying there",
+  "designs": [
+   3,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2-inch connector no longer in contact"
+   }
+  ]
+ },
+ {
+  "id": "prop-sensor",
+  "kind": "prop",
+  "prop": "Pressure and tilt sensor",
+  "carry": "Rope carry handle. Half-inch and 1 inch PVC. Starts on a platform on the bottom.",
+  "weight": "Under 30 N in water",
+  "placement": "All three legs completely inside the 50 cm red square, staying there",
+  "designs": [
+   3,
+   4
+  ],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "less than 30 Newtons"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "50 cm x 50 cm"
+   }
+  ]
+ },
+ {
+  "id": "prop-sensor-legs",
+  "kind": "prop",
+  "prop": "Sensor leveling legs",
+  "carry": "Each leg has a 3/8 by 5 and a half inch hex bolt in a nut. Turning the tee at the top of a leg raises or lowers it. A bubble level sits on top.",
+  "weight": "Not applicable",
+  "placement": "Level on the bottom, never on the surface. Bubble completely inside the 2 degree circle, shown to the judge",
+  "designs": [
+   4,
+   6
+  ],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "Rotating a tee at the"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2o circle"
+   }
+  ]
+ },
+ {
+  "id": "prop-sensor-link",
+  "kind": "prop",
+  "prop": "Sensor connector",
+  "carry": "A half-inch PVC connector in a 1 inch holder, on a 2 m rope. The node's port is two 1 and a half inch pipes.",
+  "weight": "Not stated",
+  "placement": "The connector's two half-inch pipes inside the node's two 1 and a half inch pipes. The red square is within 1 m of the orange square",
+  "designs": [
+   3,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2 meters of"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "within 1 meter of the designated"
+   }
+  ]
+ },
+ {
+  "id": "prop-solar",
+  "kind": "prop",
+  "prop": "Solar panel (damaged and new)",
+  "carry": "#386 U-bolt on the 2 inch pipe at the top.",
+  "weight": "Under 10 N in water",
+  "placement": "New panel between two parallel half-inch pipes about 3.5 cm apart, its 2 inch pipe touching both",
+  "designs": [
+   3,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "#386 U-bolt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "approximately 3.5 cm apart"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "less than 10 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "prop-breaker",
+  "kind": "prop",
+  "prop": "Breaker handle",
+  "carry": "A half-inch PVC handle. Rotate 90 degrees: a blue LED goes off, then on.",
+  "weight": "Not applicable",
+  "placement": "Show the judge the LED. Some regionals skip the LED and use the 90 degree turn",
+  "designs": [
+   4
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "rotate a handle 90"
+   }
+  ]
+ },
+ {
+  "id": "prop-plug",
+  "kind": "prop",
+  "prop": "Main power plug",
+  "carry": "A 2 inch PVC plug in a 3 inch socket. A green LED goes off when unplugged and on when plugged in.",
+  "weight": "Not stated",
+  "placement": "Plug no longer touching the ROV and inserted, LED on, for the rest of the run",
+  "designs": [
+   3
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "remove the power plug from the socket"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "reconnect main power"
+   }
+  ]
+ },
+ {
+  "id": "prop-tool",
+  "kind": "prop",
+  "prop": "Dropped tool",
+  "carry": "Half-inch PVC and corrugated plastic, negatively buoyant. Thrown in by a teammate after the judge confirms.",
+  "weight": "Not stated",
+  "placement": "The ROV waits on the bottom inside a 1 m blue square until the tool hits the water. Catch before it touches the bottom or a prop for 15 points",
+  "designs": [
+   5,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "negatively buoyant"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "company member may throw the tool"
+   }
+  ]
+ },
+ {
+  "id": "prop-cargo",
+  "kind": "prop",
+  "prop": "Cargo payload",
+  "carry": "A #386 U-bolt on a 5 gallon bucket. It may be carried only by that U-bolt. An AprilTag is on the end of the insert pipe. Extra corrugated plastic may hide the bay from the ROV.",
+  "weight": "Under 10 N in water",
+  "placement": "The insert pipe goes into a docking bay port built from 4 inch PVC on a half-inch base, and stays there",
+  "designs": [
+   3,
+   7
+  ],
+  "tags": [
+   "frame",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "5-gallon bucket"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "less than 10 Newtons"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "4-inch PVC"
+   }
+  ],
+  "flag": "The manual gives the insert pipe as 2 inch on p. 41 and as 1 inch on p. 42. See the open questions."
+ },
+ {
+  "id": "prop-sgant",
+  "kind": "prop",
+  "prop": "SGANT antenna",
+  "carry": "Half-inch PVC, 1 inch pipe, corrugated plastic and a 5 gallon bucket lid. A power and communications link on a 1 m cable.",
+  "weight": "Under 10 N in water",
+  "placement": "Two half-inch base pipes through the slot and below it. The link's half-inch pipe goes into a 1 and a quarter inch port. Both stay in",
+  "designs": [
+   3,
+   6
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "SGANT will weigh less than 10"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "1 ¼-"
+   }
+  ]
+ },
+ {
+  "id": "out-techdoc",
+  "kind": "outside",
+  "name": "Technical documentation",
+  "points": 100,
+  "note": "25 pages including the SID. Judged by professionals.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Technical documentation"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.2 Technical Documentation",
+    "find": "limited to 25 pages"
+   }
+  ]
+ },
+ {
+  "id": "out-presentation",
+  "kind": "outside",
+  "name": "Engineering presentation",
+  "points": 100,
+  "note": "15 minutes plus up to 15 minutes of questions. No slide shows.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Engineering presentations"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.3 Engineering Presentation",
+    "find": "15 minutes to deliver"
+   }
+  ]
+ },
+ {
+  "id": "out-marketing",
+  "kind": "outside",
+  "name": "Marketing display",
+  "points": 60,
+  "note": "Digital copy due May 20, printed display at most 36 by 48 inches.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "submit a digital copy"
+   }
+  ]
+ },
+ {
+  "id": "out-spec",
+  "kind": "outside",
+  "name": "Company spec sheet",
+  "points": 20,
+  "note": "One page.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Company Spec Sheet"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "4.1 Company Spec Sheet",
+    "find": "Total student-hours"
+   }
+  ]
+ },
+ {
+  "id": "out-csr",
+  "kind": "outside",
+  "name": "Corporate responsibility",
+  "points": 20,
+  "note": "Optional outreach document.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Corporate Responsibility"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.5 Corporate Responsibility",
+    "find": "up to 20 points"
+   }
+  ]
+ },
+ {
+  "id": "out-review",
+  "kind": "outside",
+  "name": "Initial safety and documentation review",
+  "points": 20,
+  "note": "Documents sent before the event.",
+  "tags": [
+   "safety",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Initial Safety and Documentation Review"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "This inspection will be worth 20"
+   }
+  ]
+ },
+ {
+  "id": "out-workmanship",
+  "kind": "outside",
+  "name": "Safety and workmanship inspection",
+  "points": 50,
+  "note": "Workmanship is one inspection, 5 to 10 points lost per issue. Safety is pass or fail.",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Safety and Workmanship Inspection"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "5 to 10 points per issue"
+   }
+  ]
+ },
+ {
+  "id": "out-jsea",
+  "kind": "outside",
+  "name": "JSEA",
+  "points": 15,
+  "note": "5 points when shown at the station and 10 for the JSEA review. Without one you cannot run.",
+  "tags": [
+   "safety",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Jobsite Safety and Environment Analysis"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "5 points on their product demonstration"
+   }
+  ]
+ },
+ {
+  "id": "out-org",
+  "kind": "outside",
+  "name": "Organizational and operational effectiveness",
+  "points": 10,
+  "note": "Teamwork, communication, project management, problem solving and system design and control.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Product Demonstration",
+    "find": "posted by March 1, 2027"
+   }
+  ]
+ },
+ {
+  "id": "del-video",
+  "kind": "deliverable",
+  "name": "Video demonstration (spec video and a complete, uncut product demonstration)",
+  "due": "2027-05-15",
+  "note": "Links that anyone can open, showing company ID, school, company name and 2027. A company that cannot show it meets the specs is not eligible for the World Championship.",
+  "optional": false,
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-014"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-015"
+   }
+  ]
+ },
+ {
+  "id": "del-techdoc",
+  "kind": "deliverable",
+  "name": "Technical documentation",
+  "due": "2027-05-20",
+  "note": "25 pages including the SID and appendices. Original content, no AI writing it.",
+  "optional": false,
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.2 Technical Documentation",
+    "find": "limited to 25 pages"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-011"
+   }
+  ]
+ },
+ {
+  "id": "del-spec",
+  "kind": "deliverable",
+  "name": "Company spec sheet",
+  "due": "2027-05-20",
+  "note": "One page.",
+  "optional": false,
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "4.1 Company Spec Sheet",
+    "find": "Total student-hours"
+   }
+  ]
+ },
+ {
+  "id": "del-sid",
+  "kind": "deliverable",
+  "name": "Electrical SID (and a SID for the float and for each independent sensor)",
+  "due": "2027-05-20",
+  "note": "One page each, CAD only, with the in-water FLA and fuse size.",
+  "optional": false,
+  "tags": [
+   "wiring-sid",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 61,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-003"
+   }
+  ]
+ },
+ {
+  "id": "del-float-doc",
+  "kind": "deliverable",
+  "name": "Float design document (DOC-004)",
+  "due": "2027-05-20",
+  "note": "Two pages plus a one page SID, with photos of the battery, fuse and meter readings.",
+  "optional": false,
+  "tags": [
+   "float-em",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004"
+   }
+  ]
+ },
+ {
+  "id": "del-safety-review",
+  "kind": "deliverable",
+  "name": "Company safety review (DOC-005)",
+  "due": "2027-05-20",
+  "note": "Photos showing how the ROV meets each safety rule.",
+  "optional": false,
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 63,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-005"
+   }
+  ]
+ },
+ {
+  "id": "del-jsea",
+  "kind": "deliverable",
+  "name": "JSEA for deck and dive operations",
+  "due": "2027-05-20",
+  "note": "Without one a company cannot run the product demonstration.",
+  "optional": false,
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "without a JSEA will not be allowed"
+   }
+  ]
+ },
+ {
+  "id": "del-marketing",
+  "kind": "deliverable",
+  "name": "Marketing display (digital copy, then a printed display at the event)",
+  "due": "2027-05-20",
+  "note": "Printed display fits in 36 by 48 inches.",
+  "optional": false,
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "submit a digital copy"
+   }
+  ]
+ },
+ {
+  "id": "del-csr",
+  "kind": "deliverable",
+  "name": "Corporate responsibility document",
+  "due": "2027-05-20",
+  "note": "Optional. Worth up to 20 points.",
+  "optional": true,
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.5 Corporate Responsibility",
+    "find": "up to 20 points"
+   }
+  ]
+ },
+ {
+  "id": "del-species-doc",
+  "kind": "deliverable",
+  "name": "Explanation of the species program (Task 1.2)",
+  "due": "2027-05-20",
+  "note": "Optional to send early, but a printed copy goes to the mission station. Worth 5 points.",
+  "optional": true,
+  "tags": [
+   "imaging",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "explanation of program"
+   }
+  ]
+ },
+ {
+  "id": "del-comms-doc",
+  "kind": "deliverable",
+  "name": "Loss of communications protocol document (Task 2.6)",
+  "due": "2027-05-20",
+  "note": "Worth 5 points.",
+  "optional": true,
+  "tags": [
+   "rov-sensors",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "should include the"
+   }
+  ]
+ },
+ {
+  "id": "del-quiz",
+  "kind": "deliverable",
+  "name": "Fluid power quiz (only if hydraulics or pneumatics are used)",
+  "due": "2027-04-30",
+  "note": "Pass at 100 percent. Up to 5 tries.",
+  "optional": true,
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.8 Fluid Power Quiz",
+    "rule": "FLUID-013"
+   }
+  ]
+ },
+ {
+  "id": "del-presentation",
+  "kind": "deliverable",
+  "name": "Engineering presentation: 15 minutes plus questions, every student ready",
+  "due": "2027-06-22",
+  "note": "At the event. No slide shows.",
+  "optional": false,
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.3 Engineering Presentation",
+    "find": "15 minutes to deliver"
+   }
+  ]
+ },
+ {
+  "id": "del-inspection",
+  "kind": "deliverable",
+  "name": "Pass the safety inspection before opening ceremonies",
+  "due": "2027-06-22",
+  "note": "First inspection on June 22 or 23, 2027. Three tries.",
+  "optional": false,
+  "tags": [
+   "safety"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 65,
+    "section": "2.3 Onsite Safety Inspection",
+    "find": "prior to opening ceremonies"
+   }
+  ]
+ },
+ {
+  "id": "event-people",
+  "kind": "event",
+  "name": "People on the pool deck at the World Championship",
+  "min_rov": 3,
+  "max_rov": 6,
+  "float": 2,
+  "max_total": 8,
+  "note": "At least 3 and at most 6 operate the ROV, and 2 more operate the float at a separate station. No more than 8 on the deck.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.3 Service Requirements",
+    "rule": "OPER-007"
+   }
+  ]
+ },
+ {
+  "id": "roles",
+  "kind": "roles",
+  "name": "Roles the manual suggests a company think about",
+  "roles": [
+   "CEO",
+   "CFO",
+   "Government and regulatory affairs (knows the rules)",
+   "Research and development",
+   "Systems engineering, integration, testing and operations",
+   "Fundraising, marketing and media outreach",
+   "ESG research and engagement analyst"
+  ],
+  "note": "One person may fill several roles, or several people may share one.",
+  "tags": [
+   "documentation"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 3,
+    "section": "Think of Yourselves as Entrepreneurs",
+    "find": "CFO"
+   }
+  ]
+ },
+ {
+  "id": "q-task1",
+  "kind": "question",
+  "title": "Task 1 adds to 120, but the manual states 125",
+  "text": "The manual gives Task 1 a total of 125 points. Its listed steps add to 120 (Task 1.1 is 50, Task 1.2 is 25, Task 1.3 is 45). The three task totals add to the stated 350, so one step may be listed 5 points low. No step in the text shows a missing 5. Ask MATE on the forum.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Total points = 125"
+   }
+  ]
+ },
+ {
+  "id": "q-cargo",
+  "kind": "question",
+  "title": "Cargo payload pipe: 2 inch or 1 inch",
+  "text": "The manual calls the cargo payload's insert pipe 2 inch on p. 41 (and says the 2 inch pipe carries the AprilTag), then calls it the 1 inch pipe on p. 42 when describing a successful insertion. The docking port is 4 inch PVC. Treat the size as unconfirmed and ask MATE before cutting a plug.",
+  "tags": [
+   "frame",
+   "imaging"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "pipe will be located within"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "1-inch PVC pipe of the cargo"
+   }
+  ]
+ },
+ {
+  "id": "q-props",
+  "kind": "question",
+  "title": "Prop building instructions are separate",
+  "text": "The manual says the prop building instructions and photos are released separately from the competition manual. Until then, the task text above gives pipe sizes and dimensions for most props, but not every weight or handle.",
+  "tags": [
+   "room-inventory",
+   "frame"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 55,
+    "section": "Product Demonstration Prop Building Instructions & Photos",
+    "find": "released separate"
+   }
+  ]
+ },
+ {
+  "id": "q-seagrass",
+  "kind": "question",
+  "title": "Seagrass collection and transect: how they work",
+  "text": "Collect: take the healthy seagrass tee from its 30 cm green square to the pool deck (5 points). Transect: drive along the 8 m rope so the judge can read all ten numbers on one of your cameras (10 points). Four to nine numbers earns 5. Numbers face up or sideways.",
+  "tags": [
+   "imaging",
+   "frame"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "Companies that successfully survey"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "removed from the pool"
+   }
+  ]
+ }
+]
