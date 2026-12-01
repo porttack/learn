@@ -33,6 +33,8 @@ for (const d of sources) {
   if (diffs.size !== 1) throw new Error(`${d.id}: printed/pdf page offset is not constant: ${[...diffs]}`);
   offsets[d.id] = [...diffs][0];
 }
+// the plan reads the scored items in tasks.json by id
+data.plan = rd("data/content/plans/plan-b.json");
 data.docs = Object.fromEntries(sources.map((d) => [d.id, { title: d.title, short: d.short, year: d.year, kind: d.kind, url: pdfs[d.id] && pdfs[d.id] !== "TODO" ? pdfs[d.id] : null, offset: offsets[d.id] ?? 0 }]));
 
 // section titles (headings we cite), one entry per doc + section, earliest cited page

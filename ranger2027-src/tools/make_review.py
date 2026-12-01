@@ -35,7 +35,8 @@ L += ["", "## 2. Possible errors in MATE's manual (worth a forum question)", "",
  "1. **Task 1 points.** Stated total is 125. Listed items: 1.1 adds to 50, 1.2 to 25, 1.3 to 45, which is 120. Tasks 2 and 3 add up. The three task totals sum to the stated 350, so one Task 1 step may be listed 5 points low. See 2027 RANGER Competition Manual, p. 25, TASK 1: Zone Defense: Protecting the Pacific.",
  "2. **Marketing display points.** 60 on the scoring overview (p. 6, Scoring Overview), but the display section says each judge scores up to 50 (p. 99, §4.4 Marketing Display). 2026 had 50 and a 745 total, 2027 has 805, which fits 60.",
  "3. **Float 'Game Plan' points.** See item `qa-182` above. 2027 MATE Floats Preview Mission (RANGER/PIONEER), p. 3, Task 3.",
- "4. **Floats Preview is older than the manual in places.** For example the GO-BGC float count differs (457 in the preview, 484 in the manual). I cited the manual wherever both say the same thing.", ""]
+ "4. **Cargo payload insert pipe: 2 inch or 1 inch.** The manual calls it 2 inch on p. 41 (the pipe in the 5 gallon bucket, and the pipe that carries the AprilTag) and 1 inch on p. 42 ('Once the 1-inch PVC pipe ... is successfully inserted'). The docking port is 4 inch PVC. Shown on the plan pages as an open question. See 2027 RANGER Competition Manual, p. 41 and p. 42, Task 2.4 Catch the Pass: Cargo Payload Docking.",
+ "5. **Floats Preview is older than the manual in places.** For example the GO-BGC float count differs (457 in the preview, 484 in the manual). I cited the manual wherever both say the same thing.", ""]
 
 # changes: the judgment calls
 wording = [e for e in changes if e["kind"] == "rule" and e["status"] == "unchanged" and e.get("note")]
@@ -49,30 +50,28 @@ L += ["", "**Rules where I called a change 'changed' but the manual's own rule t
  "**Task themes** are compared at a high level only, as agreed. Prop sizes and weights are not compared year to year.", ""]
 
 
-# team breakdown (Option A)
-bd = ld("breakdown.json")
-brows = [e for e in bd if e["kind"] == "row"]; bprops = [e for e in bd if e["kind"] == "prop"]; bout = [e for e in bd if e["kind"] == "outside"]
-L += ["## 4. Plan the work, at `#/plan`", "",
- "**What it is for.** The teacher wants the team to find out for themselves how much work there is compared with how many people they have, not to be told. So the page is a planner, not a plan: the students enter their own team size and weekly hours, give each item a person and their own hour estimate, and the page shows the arithmetic. It never says 'you need more help'. It has no default team size, hours or estimates, shows no verdict colors, and ends with open questions for the team to talk through. Nothing is stored; the numbers live in the page address so a team can bookmark or share a plan.", "",
- "**Facts the page puts in front of them (all from the manual, cited):** the work list (12 designs with the points their steps carry, and 14 deliverables with real due dates: video May 15, documents May 20, fluid quiz April 30 if used, first inspection June 22); that the manual puts at least 3 people at the ROV station and 2 at the float at the World Championship (OPER-007), so at least 5 on deck; and the roles the manual suggests a company think about (p. 3).", "",
- "**Judgment calls to look at:** the six 'questions to talk about' are mine and are meant to be open. The hour estimates are the students' alone, because the manual gives no hours, so I did not make any up. 'Weeks you really have' defaults to the calendar and the students can lower it for breaks and tests. Which design a step belongs to is a suggestion (the grouping into 12 designs came from another Claude's plan that the teacher pasted).", "",
- "**Tested:** typed values give exactly 5 people x 3 h x 10 weeks = 150 h, estimates of 40 + 30 + 20 = 90 h, 60 percent, three items claimed, per-person hours of 20 and 70; a smaller team drops people who no longer exist; the address restores the plan after a reload; nothing is written to the browser; phone and Chromebook widths have no sideways scroll.", "",
- "The work list underneath was built from another Claude's plan, re-checked against the manuals:", "",
- f"Built from another Claude's plan, with every number re-checked against the manuals. {len(brows)} steps, {len(bprops)} props, {len(bout)} other scored components, all cited with printed pages and machine-checked. Step totals: Task 1 adds to 120 (manual states 125), Task 2 to 155, Task 3 to 70, size and weight to 60.", "",
- "**Differences from the plan I was given**", "",
- "- **Task 1 gap (120 vs 125): not resolved.** I re-added every step and read Task 1's text for a missing item. No step is missing or mis-valued in the text. The other task totals and the 805 total only work with 125, so the manual itself is probably off by 5 somewhere. Listed as an open question on the page. See 2027 RANGER Competition Manual, p. 25, TASK 1: Zone Defense: Protecting the Pacific.",
- "- **Cargo payload pipe: both sizes are in the manual.** 2 inch on p. 41 (the pipe that goes in the 5 gallon bucket, and the pipe carrying the AprilTag), 1 inch on p. 42 (the 'Once the 1-inch PVC pipe ... is successfully inserted' sentence). The docking port is 4 inch PVC. The page flags it on the prop and as an open question.",
- "- **Seagrass collection and transect mechanics** were not in the plan. Extracted from 2027 RANGER Competition Manual, p. 26, Task 1.1 The Seagrass Field Championship, and added as props and a note.",
- "- **'Plot 8 points + track' (10 points)** is two separate 5 point steps in the manual (plot the points, then the labeled track). I kept them separate; the total is the same.",
- "- **Design 12 'build practice props from the manual's descriptions':** the manual says the prop building instructions and photos are released separately (p. 55). The task text gives many sizes but not every weight or handle, so the page says so.",
- f"- **Props table:** the plan's props list was cut off after the solar panel. I rebuilt all {len(bprops)} props from the task text. Weights in water are stated only for the crab traps (under 15 N), primary node (under 20 N), pressure and tilt sensor (under 30 N), solar panels, cargo payload and SGANT (under 10 N each). The page says 'Not stated' for the rest.",
- "- **Task 3 steps** were extracted from the manual and the Floats Preview and added. Float steps scored per vertical profile (complete, send, hold, readings) are counted for two profiles, which is how the Task 3 total reaches 70.", "",
- "**My own judgment, not manual facts (please look)**", "",
- "- **Which design handles which step** is a suggestion. I used the plan's mapping unchanged, and assigned the Task 3 steps (designs 10 and 11) myself. The page now calls the designs a grouping to start from, not an option.",
- "- **Designs 2 and 12 have no steps mapped to them.** The page shows them as 'Supporting' rather than 0 points. Design 2's SID and FLA do feed the 20 point initial safety review, which is listed outside the designs.",
- "- **'Laptop', 'room' and 'both'** labels and the **'needs' lists** are the plan's. I only checked that the needs lists have no loops.",
- f"- **The 300 engineering and communication points, the JSEA, the inspections and the organizational score are not in any of the 12 designs.** The planner lists the documents as deliverables with their due dates, and the reference tables list the points ({sum(o['points'] for o in bout)}), so the team meets them when they assign people. Whether they become designs or team jobs is the team's decision.",
- "- Task 2.3 uses AI (the predicted-path graphic). The page flags it for the school's policy, as the plan asked.", ""]
+# Plan B and the planner
+tk = ld("tasks.json"); items = [e for e in tk if e["kind"] == "item" and e.get("counts", True)]
+P = lambda e: e["points"] * (2 if e.get("per_profile") else 1)
+total = sum(P(e) for e in items)
+pb = json.loads((C / "plans" / "plan-b.json").read_text())
+asg = {e["item"] for e in pb if e["kind"] == "assignment"}
+left = [e for e in items if e["id"] not in asg]; mapped = total - sum(P(e) for e in left)
+nev = sum(1 for e in pb if e["kind"] == "evidence"); ngap = sum(1 for e in pb if e["kind"] == "gap")
+L += ["## 4. Plan B (the teacher's plan) and Plan the work", "",
+ "**What it is.** One page, `#/plans/b`, presenting the teacher's 13 designs the way the teacher sees the work, with the manual's numbers behind it. It is for thinking and presenting, not for comparing: the earlier Plan A (12 designs) and the Plan A vs Plan B page were removed on request, and `#/plans` and `#/plans/a` now redirect to Plan B. The 12-design version is still in git history (commits `27ff553` and `4875236`). The scored items live once in `tasks.json`; `plans/plan-b.json` only says which design is primary and which support each item.", "",
+ f"**The data that backs it.** {nev} lines of manual evidence, at least three per design, each with a citation checked against the page; a points-by-design bar chart; a points-priority list of the 14 biggest steps; and a props table. {mapped} of {total} itemized points sit with a first-listed design ({round(100*mapped/total)} percent). The itemized points add to {total} against the manual's stated 805; every other component reconciles, so the whole 5 point gap is Task 1 (steps add to 120, stated 125).", "",
+ f"**What it leaves out** (listed on the page, {ngap} cited items, as a list to think with and not a verdict): the {', '.join(e['name'] + ' (' + str(P(e)) + ')' for e in left)}; the two items you named as unassigned (room organization and inventory, practice props); the fluid power quiz if fluid power is used; the people and jobs on the pool deck (at least 3 at the ROV station and 2 at the float); practice time and the simulator; the rubrics not yet posted; and regional differences.", "",
+ "**What I took as given:** the 13 designs, your summaries as written (typos only; B1 to B13 are shown exactly as you gave them), the scope text, 'work' left to be decided except B11 (laptop), the task mapping you listed, and the two unassigned items.", "",
+ "**What I inferred (please check):**", "",
+ "- `JSEA presented at the station` (5) and `JSEA review` (10) go to B10, because the JSEA is in B10's scope. Your mapping did not list them.",
+ "- The 2.4 docking item is B2 primary (the manual docking is 10 points), with B8 and B4 supporting. You put the autonomous increment with B4, but an item has one primary, so B4 is listed as supporting and the note says it earns the extra 10.",
+ "- The 2.6 surfacing item is B4 primary, B1 supporting (B1 sets the net buoyancy for the 5 point option). The protocol document is B4 with B10 supporting (B4 writes it, B10 submits it).",
+ "- Float: Game Plan is B5 primary with B6 and B10 supporting; hold depth and the nine readings are B7 primary with B5 supporting. You gave 'profiles B5; FLA and fuse B6; packets, hold proof, readings, graphs B7'.",
+ "- **The evidence lines are mine.** I wrote what the manual says about each design from the manual's text. They are facts with citations, not arguments, but choosing which facts to show is a judgment. For example B13 has no scored steps of its own (the connection steps are scored under B2), and the page says so rather than hiding it.",
+ "- B6 (float electrical) and B13 (connections) have no first-listed points, so the bar chart shows 'support'. That is how your mapping works out, not a mistake.", "",
+ "**Planner (`#/plan`).** Unchanged in purpose: no default numbers, no verdict wording, nothing stored, the manual's own people count at the event, open questions at the end. It now uses Plan B's 13 designs (no plan switch). Tested: 5 people x 3 h x 10 weeks = 150 h, estimates of 40 + 30 + 20 = 90 h, 60 percent, three items claimed, per-person hours 20 and 70; state restored from the address; nothing written to the browser.", "",
+ "**Other changes this made:** `#/tasks` now lists the scoring outside the three tasks in full (12 rows, including the 300 engineering and communication points, the safety scoring and size and weight as 30 and 30) because the plan shares that list. The questions to talk about in the planner are mine and meant to be open.", ""]
 
 # extraction notes
 L += ["## 5. Extraction notes", "",

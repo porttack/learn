@@ -2,16 +2,12 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import data from "./data/data.json";
 import { Cites, PageTitle } from "./components.jsx";
-import { Reference } from "./breakdown.jsx";
+import { M, PLAN } from "./planlib.js";
 
 const B = data.breakdown;
-const designs = B.filter((e) => e.kind === "design");
-const rows = B.filter((e) => e.kind === "row");
 const delivs = B.filter((e) => e.kind === "deliverable");
 const event = B.find((e) => e.kind === "event");
 const roles = B.find((e) => e.kind === "roles");
-const maxPts = (r) => r.points * (r.per_profile ? 2 : 1);
-const pointsOf = (n) => rows.filter((r) => r.designs[0] === n).reduce((a, r) => a + maxPts(r), 0);
 const DATES = [
   ["2027-05-15", "May 15, 2027: video due"],
   ["2027-05-20", "May 20, 2027: documents due"],
@@ -21,9 +17,9 @@ const DATES = [
 const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const num = (v) => { const x = parseFloat(v); return Number.isFinite(x) && x >= 0 ? x : 0; };
 
-// the work list: designs, then deliverables
+// the work list: Plan B's designs, then the deliverables
 const WORK = [
-  ...designs.map((d) => ({ id: d.id, group: "Designs", name: `${d.number}. ${d.name}`, sub: d.covers, points: pointsOf(d.number) })),
+  ...M.designs.map((d) => ({ id: d.id, group: "Designs", name: `${d.code}. ${d.name}`, sub: d.scope, points: M.stats.find((x) => x.id === d.id).primary })),
   ...delivs.map((d) => ({ id: d.id, group: "Documents and other deliverables", name: d.name, sub: d.note, due: d.due, optional: d.optional, cite: d.cite })),
 ];
 
@@ -111,7 +107,7 @@ export function PlanPage() {
       {["Designs", "Documents and other deliverables"].map((g) => (
         <section key={g}>
           <h2>{g}</h2>
-          {g === "Designs" && <p className="small">One way to group the tool and system work, from the tasks and rules. Group it your own way if you like. Points are what the design's steps can earn, counted once under the first design listed.</p>}
+          {g === "Designs" && <p className="small">{PLAN.short} groups the tool and system work one way; group it your own way if you like. Points are what the design's steps can earn, counted once under the first design listed. <Link to="/plans/b">Open {PLAN.short}</Link>.</p>}
           {g !== "Designs" && <p className="small">Dates come from the manual. Optional items are marked, but check what your regional requires.</p>}
           <div className="table-wrap"><table className="plan-table">
             <thead><tr><th>Item</th>{g === "Designs" ? <th>Points</th> : <th>Due</th>}<th>Person</th><th>Your hours</th></tr></thead>
@@ -140,11 +136,7 @@ export function PlanPage() {
         {event && <p className="small">At the event: {event.note} <Cites cite={event.cite} /></p>}
       </section>
 
-      <details className="reference">
-        <summary><strong>Reference:</strong> the steps, points and props behind the designs</summary>
-        <Reference />
-      </details>
-      <p className="small">See also <Link to="/projects">Pair projects</Link> and <Link to="/tasks">Tasks and points</Link>.</p>
+      <p className="small">See also <Link to="/plans/b">Plan B</Link>, <Link to="/projects">Pair projects</Link> and <Link to="/tasks">Tasks and points</Link>.</p>
     </>
   );
 }

@@ -230,3 +230,14 @@ tr.focus td { background: var(--accent-soft); }
 details.reference { margin: 22px 0; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; background: var(--surface); }
 details.reference > summary { cursor: pointer; }
 @media (max-width: 560px) { .plan-summary .bars li { grid-template-columns: 1fr 5ch; } .plan-summary .bars .bn { display: none; } }
+
+/* plans A and B */
+.design-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 8px 0; }
+.design-card { margin: 0; } .design-card.focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.design-card .card-title { display: flex; gap: 8px; align-items: center; }
+details.matrix { margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; background: var(--surface); }
+details.matrix summary { cursor: pointer; }
+.matrix-table { font-size: .82rem; } .matrix-table th, .matrix-table td { padding: 4px 6px; } .matrix-table td.mx { text-align: center; color: var(--accent); }
+.unassigned { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 4px 16px 10px; }
+ul.evidence { padding-left: 18px; font-size: .92rem; } ul.evidence li { margin: 6px 0; }
+.design-card details { margin-top: 6px; }

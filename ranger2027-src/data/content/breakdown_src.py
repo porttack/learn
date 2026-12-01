@@ -8,59 +8,13 @@ TBL = {e["id"]: e for e in json.loads((HERE / "tables.json").read_text())}
 B = []
 LAP, ROOM, BOTH = "laptop", "room", "both"
 
-# ---------------- the 12 designs ----------------
-DESIGNS = [
- (1,"Vehicle architecture","Frame, thruster layout, buoyancy, mass and volume budget, positive buoyancy for loss-of-communications surfacing",LAP,[],["frame","scoring"],"rov"),
- (2,"Power and control electronics","Topside box, fuse and FLA, tether, connectors, onboard electronics, SID",BOTH,[1],["wiring-sid","connectors-tether"],"rov"),
- (3,"Primary manipulator","Grab, carry, release, insert: U-bolts, PVC handles, ropes, PVC plugs into sockets",ROOM,[1,2,6],["frame"],"rov"),
- (4,"Rotary tool","Breaker handle 90 degrees (off and on) and the three leveling tees on the pressure and tilt sensor",ROOM,[1,3,6],["frame","rov-sensors"],"rov"),
- (5,"Catch tool","Leave the bottom fast, catch a sinking tool in midwater, return it",ROOM,[1,6,7],["frame"],"rov"),
- (6,"Vision system","Cameras, lights, video path, HDMI split, inspection and survey views",ROOM,[1,2],["imaging"],"rov"),
- (7,"Control software and autonomy","Pilot interface, depth and heading hold, loss-of-communications protocol, autonomous docking (AprilTag)",BOTH,[2,6],["wiring-sid","rov-sensors"],"rov"),
- (8,"Turbidity sensor","NTU measurement and calibration, onboard versus independent sensor",ROOM,[2],["rov-sensors"],"rov"),
- (9,"Dry-land analysis software","Species identification program, hurricane latitude and longitude and mapping, seagrass grid comparison",LAP,[],["imaging","scoring"],"team"),
- (10,"Float hull and buoyancy engine","Hull, engine, batteries, pressure relief, depth hold",ROOM,[],["float-em"],"float"),
- (11,"Float electronics and data","Sensors, packets, radio, graphing",BOTH,[10],["float-sensors"],"float"),
- (12,"Practice props and room organization","Build practice props, test schedule, inventory",ROOM,[],["room-inventory"],"team"),
-]
-for n, name, covers, work, dep, tags, veh in DESIGNS:
-    e = {"id": f"design-{n}", "kind": "design", "number": n, "name": name, "covers": covers, "work": work, "depends_on": dep,
-         "tags": tags, "vehicle": veh, "no_cite": True}
-    if n == 2: e["supporting"] = "Supporting: no step is scored on it alone, but every powered step depends on it"
-    if n == 12: e["supporting"] = "Supporting: no points of its own, but every design uses the props, schedule and parts"
-    B.append(e)
-
-# ---------------- steps -> designs (first = primary) ----------------
-MAP = {
- "t1-1-collect":[3,6], "t1-1-transect":[6,7], "t1-1-plant":[3,6], "t1-1-compare":[9,6], "t1-1-cover":[3], "t1-1-turbidity":[8], "t1-1-trap-in":[3], "t1-1-trap-out":[3],
- "t1-2-program":[9], "t1-2-identify":[9],
- "t1-3-node":[3], "t1-3-cover":[3], "t1-3-power":[3,6], "t1-3-sensor":[3], "t1-3-connect":[3,6], "t1-3-level":[4,6],
- "t2-1-identify":[6], "t2-1-breaker-off":[4], "t2-1-unplug":[3], "t2-1-remove":[3], "t2-1-install":[3,6], "t2-1-plug":[3], "t2-1-breaker-on":[4],
- "t2-2-locate":[7,1], "t2-2-secure":[5,6], "t2-2-return":[5,3],
- "t2-3-eye":[9], "t2-3-plot":[9], "t2-3-track":[9], "t2-3-ai":[9],
- "t2-4-dock":[3,7,6], "t2-5-sgant":[3], "t2-5-link":[3,6],
- "t2-6-protocol":[7], "t2-6-surface":[7,1], "t2-6-signal":[7],
- "t3-plan":[10,11], "t3-checkin":[11], "t3-profile":[10], "t3-send":[11], "t3-hold":[10,11], "t3-readings":[11], "t3-graph-temp":[11], "t3-graph-light":[11],
-}
-PER_PROFILE = {"t3-profile", "t3-send", "t3-hold", "t3-readings"}   # scored once per vertical profile, two profiles
-FLAGS = {"t2-3-ai": "Uses AI to make the predicted-path graphic. Check school policy before the class does this step.",
-         "t3-plan": "The manual words this as a document that shows a buoyancy engine. Ask MATE how a float without one is scored."}
-for iid, ds in MAP.items():
-    t = TASKS[iid]
-    row = {"id": f"row-{iid}", "kind": "row", "task": t["task"], "step": t["name"], "points": t["points"], "designs": ds,
-           "success": t["success"], "tags": t["tags"], "vehicle": t["vehicle"], "cite": copy.deepcopy(t["cite"])}
-    if iid in PER_PROFILE: row["per_profile"] = True
-    if iid in FLAGS: row["flag"] = FLAGS[iid]
-    if t.get("points_detail"): row["points_detail"] = t["points_detail"]
-    B.append(row)
-for rid, name, pts_, tid, ds, txt in [("size", "Size: total of length, width and height under 100 cm", 30, "tbl-size", [1], None), ("weight", "Weight: under 6 kg", 30, "tbl-weight", [1], None)]:
-    B.append({"id": f"row-{rid}", "kind": "row", "task": "Size and weight", "step": name, "points": pts_, "designs": ds, "success": "Measured with everything attached, before each run at the World Championship. Tether, topside box, float and removable independent sensors are left out of the weight.",
-              "tags": ["frame", "scoring"], "vehicle": "rov", "cite": copy.deepcopy(TBL[tid]["cite"])})
-
 # ---------------- props: what each tool must handle ----------------
 S1, S2 = "Task 1.1 The Seagrass Field Championship", "Task 1.3 Deep Sea Relay"
+PB = {"seagrass":["B2","B8"],"seedlings":["B2","B8"],"transect":["B8"],"grid":["B11","B8"],"turbidity":["B2","B1"],"crab":["B2"],"mid-water":["B11"],"node":["B2"],"generator":["B2"],"node-connector":["B2"],
+      "sensor":["B2","B12"],"sensor-legs":["B12","B8"],"sensor-link":["B2","B13"],"solar":["B2"],"breaker":["B12"],"plug":["B2"],"tool":["B12","B8"],"cargo":["B2","B4"],"sgant":["B2"]}
 def prop(id, name, carry, weight, placement, ds, cites, tags, flag=None, vehicle="rov"):
-    e = {"id": f"prop-{id}", "kind": "prop", "prop": name, "carry": carry, "weight": weight, "placement": placement, "designs": ds, "tags": tags, "vehicle": vehicle, "cite": cites}
+    e = {"id": f"prop-{id}", "kind": "prop", "prop": name, "carry": carry, "weight": weight, "placement": placement,
+         "designs": PB[id], "tags": tags, "vehicle": vehicle, "cite": cites}
     if flag: e["flag"] = flag
     B.append(e)
 prop("seagrass","Healthy seagrass sample","A half-inch PVC tee painted brown with green pipe cleaners. No handle is described.","Not stated","From a 30 cm green square on the bottom to the pool deck",[3,6],[c(26,S1,find="healthy seagrass bed"),c(26,S1,find="painted brown")],["frame"])
@@ -83,20 +37,6 @@ prop("tool","Dropped tool","Half-inch PVC and corrugated plastic, negatively buo
 prop("cargo","Cargo payload","A #386 U-bolt on a 5 gallon bucket. It may be carried only by that U-bolt. An AprilTag is on the end of the insert pipe. Extra corrugated plastic may hide the bay from the ROV.","Under 10 N in water","The insert pipe goes into a docking bay port built from 4 inch PVC on a half-inch base, and stays there",[3,7],[c(41,"Task 2.4 Catch the Pass: Cargo Payload Docking",find="5-gallon bucket"),c(43,"Task 2.4 Catch the Pass: Cargo Payload Docking",find="less than 10 Newtons"),c(41,"Task 2.4 Catch the Pass: Cargo Payload Docking",find="4-inch PVC")],["frame","imaging"],
      flag="The manual gives the insert pipe as 2 inch on p. 41 and as 1 inch on p. 42. See the open questions.")
 prop("sgant","SGANT antenna","Half-inch PVC, 1 inch pipe, corrugated plastic and a 5 gallon bucket lid. A power and communications link on a 1 m cable.","Under 10 N in water","Two half-inch base pipes through the slot and below it. The link's half-inch pipe goes into a 1 and a quarter inch port. Both stay in",[3,6],[c(43,"Task 2.5 Call in the Play",find="SGANT will weigh less than 10"),c(43,"Task 2.5 Call in the Play",find="1 ¼-")],["frame"])
-
-# ---------------- scored outside the designs ----------------
-def outside(id, name, points, note, cites, tags=["documentation","scoring"]):
-    B.append({"id": f"out-{id}", "kind": "outside", "name": name, "points": points, "note": note, "tags": tags, "vehicle": "team", "cite": cites})
-SO = "Scoring Overview"
-outside("techdoc","Technical documentation",100,"25 pages including the SID. Judged by professionals.",[c(6,SO,find="Technical documentation"),c(96,"4.2 Technical Documentation",find="limited to 25 pages")])
-outside("presentation","Engineering presentation",100,"15 minutes plus up to 15 minutes of questions. No slide shows.",[c(6,SO,find="Engineering presentations"),c(96,"4.3 Engineering Presentation",find="15 minutes to deliver")])
-outside("marketing","Marketing display",60,"Digital copy due May 20, printed display at most 36 by 48 inches.",[c(6,SO,find="Marketing displays"),c(99,"4.4 Marketing Display",find="submit a digital copy")])
-outside("spec","Company spec sheet",20,"One page.",[c(6,SO,find="Company Spec Sheet"),c(94,"4.1 Company Spec Sheet",find="Total student-hours")])
-outside("csr","Corporate responsibility",20,"Optional outreach document.",[c(6,SO,find="Corporate Responsibility"),c(100,"4.5 Corporate Responsibility",find="up to 20 points")])
-outside("review","Initial safety and documentation review",20,"Documents sent before the event.",[c(6,SO,find="Initial Safety and Documentation Review"),c(60,"2.2 Safety Pre-Inspection",find="This inspection will be worth 20")],["safety","documentation","scoring"])
-outside("workmanship","Safety and workmanship inspection",50,"Workmanship is one inspection, 5 to 10 points lost per issue. Safety is pass or fail.",[c(6,SO,find="Safety and Workmanship Inspection"),c(66,"2.3.2 Safety Inspection Points",find="5 to 10 points per issue")],["safety","scoring"])
-outside("jsea","JSEA",15,"5 points when shown at the station and 10 for the JSEA review. Without one you cannot run.",[c(6,SO,find="Jobsite Safety and Environment Analysis"),c(57,"2.1 Jobsite Safety and Environment Analysis",find="5 points on their product demonstration")],["safety","documentation","scoring"])
-outside("org","Organizational and operational effectiveness",10,"Teamwork, communication, project management, problem solving and system design and control.",[c(24,"Product Demonstration",find="posted by March 1, 2027")])
 
 # ---------------- deliverables with due dates (what the manual asks a company to hand in or do) ----------------
 def deliverable(id, name, due, note, cites, optional=False, tags=["documentation"]):
@@ -135,11 +75,3 @@ question("cargo","Cargo payload pipe: 2 inch or 1 inch","The manual calls the ca
 question("props","Prop building instructions are separate","The manual says the prop building instructions and photos are released separately from the competition manual. Until then, the task text above gives pipe sizes and dimensions for most props, but not every weight or handle.",[c(55,"Product Demonstration Prop Building Instructions & Photos",find="released separate")],["room-inventory","frame"])
 question("seagrass","Seagrass collection and transect: how they work","Collect: take the healthy seagrass tee from its 30 cm green square to the pool deck (5 points). Transect: drive along the 8 m rope so the judge can read all ten numbers on one of your cameras (10 points). Four to nine numbers earns 5. Numbers face up or sideways.",[c(26,"Task 1.1 The Seagrass Field Championship",find="Companies that successfully survey"),c(26,"Task 1.1 The Seagrass Field Championship",find="removed from the pool")],["imaging","frame"])
 write("breakdown.json", B)
-# self-check: step points add up to what the manual lists for Tasks 2 and 3, and to 120 for Task 1
-def total(prefix):
-    s = 0
-    for e in B:
-        if e["kind"] != "row": continue
-        if str(e["task"]).startswith(prefix): s += e["points"] * (2 if e.get("per_profile") else 1)
-    return s
-print("task 1 steps:", total("1."), "(manual states 125)"); print("task 2 steps:", total("2."), "(manual 155)"); print("task 3 steps:", total("3"), "(manual 70)")

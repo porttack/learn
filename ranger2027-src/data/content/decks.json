@@ -3910,5 +3910,2060 @@
     ]
    }
   ]
+ },
+ {
+  "id": "planb",
+  "title": "Plan B: the work in 13 designs",
+  "description": "How the work divides, what the manual says about each design, and what the plan leaves out.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "slides": [
+   {
+    "id": "planb-1",
+    "kind": "title",
+    "title": "Plan B: the work in 13 designs",
+    "notes": "One view of the work, for thinking and presenting. The points, weights and sizes come from the 2027 manual. How the steps are grouped into designs is a judgment, not a rule of the manual. Press the down arrow on a design to see what the manual says about it.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     }
+    ],
+    "sub": "How the work divides, and what the manual says about each part"
+   },
+   {
+    "id": "planb-2",
+    "kind": "bullets",
+    "title": "At a glance",
+    "notes": "The itemized points add to 800 against the manual's stated 805. The whole 5 point gap is in Task 1, whose steps add to 120 against a stated 125. The 70 points with no design are the workmanship inspection (50) and corporate responsibility (20).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 66,
+      "section": "2.3.2 Safety Inspection Points",
+      "find": "5 to 10 points per issue"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 100,
+      "section": "4.5 Corporate Responsibility",
+      "find": "up to 20 points"
+     }
+    ],
+    "bullets": [
+     "13 designs",
+     "730 of 800 itemized points sit with a first-listed design",
+     "300 of 805 points are engineering and communication",
+     "70 points have no design yet"
+    ]
+   },
+   {
+    "id": "planb-3",
+    "kind": "bullets",
+    "title": "The shape of it",
+    "notes": "Plan B splits the ROV and the float each into physical, electrical and software designs, then adds designs for vision, specialty tools and connections, and three that cover the team side: tactics, company and marketing, and dry-land analysis.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R",
+      "find": "14.8 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001",
+      "find": "12 VDC maximum"
+     }
+    ],
+    "bullets": [
+     "ROV: physical, electrical, software",
+     "Float: physical, electrical, software",
+     "Cameras, tools and connections",
+     "Tactics, company and marketing, dry-land analysis"
+    ]
+   },
+   {
+    "id": "planb-4",
+    "kind": "section",
+    "title": "The ROV",
+    "notes": "Physical design and BOM, the primary manipulator, electrical design, and software.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R",
+      "find": "14.8 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001",
+      "find": "12 VDC maximum"
+     }
+    ],
+    "sub": "B1 to B4"
+   },
+   {
+    "id": "planb-5",
+    "kind": "bullets",
+    "title": "B1 ROV physical design",
+    "notes": "Summary: All components enumerated with rough sketches, including thrusters, cameras, computers, sensors, watertight hulls, and physical cables identified and located. General idea about the claw. What decisions are not yet made? BOM.\nScope: Owns the master BOM and the mass and volume budget. Selects and mounts ROV sensors (turbidity, depth, IMU) with B3. Sets net buoyancy so the ROV floats up when comms are cut.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Size and Weight Restrictions",
+      "find": "100.1 to 130 cm"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "65 points first-listed, in 3 steps",
+     "30: Size score",
+     "30: Weight score",
+     "5: determine turbidity"
+    ],
+    "down": [
+     {
+      "id": "planb-d83",
+      "kind": "bullets",
+      "title": "B1: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 24,
+        "section": "Size and Weight Restrictions",
+        "find": "100.1 to 130 cm"
+       }
+      ],
+      "bullets": [
+       "Size and weight are worth 60 points: 30 for a total of length, width and height under 100 cm, and 30 for under 6 kg."
+      ]
+     },
+     {
+      "id": "planb-d84",
+      "kind": "bullets",
+      "title": "B1: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.2 Size and Weight",
+        "rule": "MECH-002"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.1 Materials",
+        "rule": "MECH-001"
+       }
+      ],
+      "bullets": [
+       "Hard limits: 90 cm on any one side and 22 kg. Every electronics housing must work to 6 m."
+      ]
+     },
+     {
+      "id": "planb-d85",
+      "kind": "bullets",
+      "title": "B1: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 44,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Fully Autonomous"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 45,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Buoyancy: Companies"
+       }
+      ],
+      "bullets": [
+       "Floating up on its own buoyancy when communications are cut is the 5 point option in Task 2.6."
+      ]
+     },
+     {
+      "id": "planb-d86",
+      "kind": "bullets",
+      "title": "B1: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 27,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "in situ"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 22,
+        "section": "Size and Weight Restrictions",
+        "find": "Any independent sensors if removable"
+       }
+      ],
+      "bullets": [
+       "Turbidity can be measured in place or from a sample brought up, and a removable independent sensor is left out of the weight."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-6",
+    "kind": "bullets",
+    "title": "B2 Primary manipulator",
+    "notes": "Summary: Design and alternatives described, with pros and cons. BOM.\nScope: Designed against a prop table of every grip point (#386 U-bolts, 1/2-in PVC handles, rope), weight in water (up to 30 N), and insertion fit (2-in into 3-in, 1/2-in into 1-1/4 to 1-1/2-in).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 42,
+      "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+      "find": "hands-off"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+      "find": "Maneuver Cargo Payload"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 35,
+      "section": "Task 2.1 Solar Panel Pit Stop",
+      "find": "approximately 3.5 cm apart"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "125 points first-listed, in 17 steps",
+     "20: dock the cargo payload",
+     "15: install the new panel",
+     "10: plant seedlings"
+    ],
+    "down": [
+     {
+      "id": "planb-d87",
+      "kind": "bullets",
+      "title": "B2: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 26,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "plant two seagrass seedlings in each"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 31,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "35 cm x 35 cm"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 35,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "approximately 3.5 cm apart"
+       }
+      ],
+      "bullets": [
+       "17 grab, carry, release and insert steps are first-listed here, worth 125 points, more than any other design that builds hardware."
+      ]
+     },
+     {
+      "id": "planb-d88",
+      "kind": "bullets",
+      "title": "B2: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 28,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "#386 U-bolt"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 35,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "#386 U-bolt"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 41,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "they cannot attach to any other"
+       }
+      ],
+      "bullets": [
+       "Crab traps, solar panels and the cargo payload are all carried by a #386 U-bolt, and the cargo payload may be carried by nothing else."
+      ]
+     },
+     {
+      "id": "planb-d89",
+      "kind": "bullets",
+      "title": "B2: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 32,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "less than 30 Newtons"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 31,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "less than 20 Newtons"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 28,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "less than 15 Newtons"
+       }
+      ],
+      "bullets": [
+       "The heaviest prop is the pressure and tilt sensor, under 30 N in water. The node is under 20 N, and crab traps are under 15 N."
+      ]
+     },
+     {
+      "id": "planb-d90",
+      "kind": "bullets",
+      "title": "B2: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 32,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "2-inch connector no longer in contact"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 43,
+        "section": "Task 2.5 Call in the Play",
+        "find": "1 ¼-"
+       }
+      ],
+      "bullets": [
+       "The inserts are fixed sizes: the node's power connector is 2 inch into a 3 inch port, and the sensor and antenna links are half inch pipes into 1 and a half and 1 and a quarter inch ports."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-7",
+    "kind": "bullets",
+    "title": "B3 ROV electrical design",
+    "notes": "Summary: Must align with the physical design BOM.\nScope: Power path from the Anderson plug to every load, fuse and FLA, topside control box, onboard electronics, wiring for ROV sensors and cameras, one-page SID.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "Initial Safety and Documentation Review"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 60,
+      "section": "2.2 Safety Pre-Inspection",
+      "find": "This inspection will be worth 20"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "20 points first-listed, in 1 step",
+     "20: Initial safety and documentation review"
+    ],
+    "down": [
+     {
+      "id": "planb-d91",
+      "kind": "bullets",
+      "title": "B3: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.3 Electrical",
+        "rule": "ELEC-002R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 75,
+        "section": "3.3.3 Current",
+        "rule": "ELEC-008R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 76,
+        "section": "3.3.3 Current",
+        "rule": "ELEC-009R"
+       }
+      ],
+      "bullets": [
+       "There are 25 ROV electrical rules (ELEC-001R to ELEC-025R), the largest group in the manual: 12 V from MATE (up to 14.8 V), 25 A, and one fuse within 30 cm of the plug."
+      ]
+     },
+     {
+      "id": "planb-d92",
+      "kind": "bullets",
+      "title": "B3: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 60,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-001"
+       }
+      ],
+      "bullets": [
+       "The SID must be one page, CAD, and show the measured in-water FLA and fuse size."
+      ]
+     },
+     {
+      "id": "planb-d93",
+      "kind": "bullets",
+      "title": "B3: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "Initial Safety and Documentation Review"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 60,
+        "section": "2.2 Safety Pre-Inspection",
+        "find": "This inspection will be worth 20"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 66,
+        "section": "2.3.2 Safety Inspection Points",
+        "find": "5 to 10 points per issue"
+       }
+      ],
+      "bullets": [
+       "The initial safety and documentation review is worth 20 points, and the safety and workmanship inspection is worth 50."
+      ]
+     },
+     {
+      "id": "planb-d94",
+      "kind": "bullets",
+      "title": "B3: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 79,
+        "section": "3.5 Power Shutdown",
+        "rule": "ELEC-020R"
+       }
+      ],
+      "bullets": [
+       "Everything must stop within 5 seconds of losing the surface supply."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-8",
+    "kind": "bullets",
+    "title": "B4 ROV software design",
+    "notes": "Scope: Pilot controls and display, depth and heading hold, comms-loss detection and auto-surfacing, signaling the station, autonomous docking (AprilTag).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 44,
+      "section": "Task 2.6 Technical Difficulties",
+      "find": "Fully Autonomous"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 45,
+      "section": "Task 2.6 Technical Difficulties",
+      "find": "Buoyancy: Companies"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 36,
+      "section": "Task 2.2 Orbital Fumble Recovery",
+      "find": "1 meter x 1 meter square"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "35 points first-listed, in 4 steps",
+     "20: surface after communications are cut",
+     "5: move to the blue square",
+     "5: describe the loss of communication protocol"
+    ],
+    "down": [
+     {
+      "id": "planb-d95",
+      "kind": "bullets",
+      "title": "B4: what the manual says (1 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 36,
+        "section": "Task 2.2 Orbital Fumble Recovery",
+        "find": "1 meter x 1 meter square"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 44,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Fully Autonomous"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 45,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Buoyancy: Companies"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 42,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "hands-off"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 34,
+        "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+        "find": "Maneuver Cargo Payload"
+       }
+      ],
+      "bullets": [
+       "Software decides 35 points by itself (reaching the blue square 5, surfacing after losing communications 20, the protocol 5, the signal 5), plus the extra 10 for autonomous docking."
+      ]
+     },
+     {
+      "id": "planb-d96",
+      "kind": "bullets",
+      "title": "B4: what the manual says (2 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 44,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "recognize that communications have been lost"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 45,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "completely hands free"
+       }
+      ],
+      "bullets": [
+       "For the 20 point surfacing the vehicle's own program must notice that communications are lost, and the crew is hands-free until it surfaces."
+      ]
+     },
+     {
+      "id": "planb-d97",
+      "kind": "bullets",
+      "title": "B4: what the manual says (3 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 42,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "hands-off"
+       }
+      ],
+      "bullets": [
+       "Autonomous docking starts at the surface, and after the start the pilot must be hands-off."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-9",
+    "kind": "section",
+    "title": "The float",
+    "notes": "Physical, electrical and software, feeding one float document.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Total points = 70"
+     }
+    ],
+    "sub": "B5 to B7"
+   },
+   {
+    "id": "planb-10",
+    "kind": "bullets",
+    "title": "B5 Float physical design",
+    "notes": "Summary: Includes all sensors.\nScope: Hull under 60 cm tall (antenna included) and 18 cm wide, buoyancy engine, pressure relief, sensor selection and mounting (depth, temperature, light).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 49,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "breaking the surface once again"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 47,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Companies will receive 5 points for"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 62,
+      "section": "2.2.1 Safety documentation requirements",
+      "rule": "DOC-004"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "25 points first-listed, in 2 steps",
+     "20: complete a vertical profile (per profile, up to two)",
+     "5: design and build a float"
+    ],
+    "down": [
+     {
+      "id": "planb-d98",
+      "kind": "bullets",
+      "title": "B5: what the manual says (1 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 46,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "Total points = 70"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 49,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "breaking the surface once again"
+       }
+      ],
+      "bullets": [
+       "Task 3 is 70 points: two vertical profiles, and a buoyancy engine earns 10 per profile against 5 for another mechanism."
+      ]
+     },
+     {
+      "id": "planb-d99",
+      "kind": "bullets",
+      "title": "B5: what the manual says (2 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 53,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "less than 18 cm"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 54,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "operate independently"
+       }
+      ],
+      "bullets": [
+       "The hull is under 60 cm tall including the antenna and under 18 cm wide, with no tether, rope or airline."
+      ]
+     },
+     {
+      "id": "planb-d100",
+      "kind": "bullets",
+      "title": "B5: what the manual says (3 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 73,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-006"
+       }
+      ],
+      "bullets": [
+       "Pressure relief is required: a pop-off cap with a seal of at least 2.5 cm, or an approved 15 PSI valve."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-11",
+    "kind": "bullets",
+    "title": "B6 Float electrical design",
+    "notes": "Scope: Battery pack (12 V, 5 A max), single fuse, FLA in waiting and buoyancy-change modes, internal wiring, float SID.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 72,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-004"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "Supports other designs; no steps of its own"
+    ],
+    "down": [
+     {
+      "id": "planb-d101",
+      "kind": "bullets",
+      "title": "B6: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 71,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-001"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 72,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-004"
+       }
+      ],
+      "bullets": [
+       "The float has its own 7 electrical rules (ELEC-NRD-001 to -007), separate from the ROV's 25: onboard batteries only, 12 V and 5 A at most, through one fuse."
+      ]
+     },
+     {
+      "id": "planb-d102",
+      "kind": "bullets",
+      "title": "B6: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 71,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-003"
+       }
+      ],
+      "bullets": [
+       "Only NiMH or AGM batteries are allowed, each type with its own maximum fuse."
+      ]
+     },
+     {
+      "id": "planb-d103",
+      "kind": "bullets",
+      "title": "B6: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 73,
+        "section": "3.3.1 Non-ROV Device Power Specifications",
+        "rule": "ELEC-NRD-005"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 62,
+        "section": "2.2.1 Safety documentation requirements",
+        "find": "buoyancy change mode"
+       }
+      ],
+      "bullets": [
+       "FLA is measured in waiting mode and in buoyancy-change mode, with a photo of the meter reading in the float document."
+      ]
+     },
+     {
+      "id": "planb-d104",
+      "kind": "bullets",
+      "title": "B6: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 62,
+        "section": "2.2.1 Safety documentation requirements",
+        "rule": "DOC-004"
+       }
+      ],
+      "bullets": [
+       "The float design document is 2 pages plus a one page SID."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-12",
+    "kind": "bullets",
+    "title": "B7 Float software design",
+    "notes": "Scope: Depth control loop, readings every 0.5 m on ascent, data packets, radio to shore, graphing script.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 49,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "at least 10 data packets"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 50,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "entirely new 30 second period"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "45 points first-listed, in 6 steps",
+     "10: send the profile data (per profile)",
+     "10: hold 2.0 m for 30 seconds (per profile)",
+     "10: temperature and light at each depth (per profile)"
+    ],
+    "down": [
+     {
+      "id": "planb-d105",
+      "kind": "bullets",
+      "title": "B7: what the manual says (1 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 48,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "Successfully transmitting the information"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 49,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "at least 10 data packets"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 50,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "entirely new 30 second period"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 53,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "depth on the Y axis"
+       }
+      ],
+      "bullets": [
+       "Float data steps are first-listed here, worth 45 points: the check-in 5, then per profile the packets 5, the depth hold 5 and the readings 5, plus two graphs at 5 each."
+      ]
+     },
+     {
+      "id": "planb-d106",
+      "kind": "bullets",
+      "title": "B7: what the manual says (2 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 50,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "MATE will supply a temperature readout"
+       }
+      ],
+      "bullets": [
+       "Readings are taken every 0.5 m from 4.0 m to the surface, within 20 cm of each depth, with temperature within 2.0 C."
+      ]
+     },
+     {
+      "id": "planb-d107",
+      "kind": "bullets",
+      "title": "B7: what the manual says (3 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 53,
+        "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+        "find": "depth on the Y axis"
+       }
+      ],
+      "bullets": [
+       "Graphs must be made on a computer, with depth on the Y axis, inside the 15 minute run."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-13",
+    "kind": "section",
+    "title": "Cameras, tools and connections",
+    "notes": "The pieces the ROV designs keep needing: what the cameras can show, the tools for the breaker, the leveling tees and the dropped tool, and every connection.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 70,
+      "section": "3.3 Electrical",
+      "rule": "ELEC-002R",
+      "find": "14.8 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 75,
+      "section": "3.3.3 Current",
+      "rule": "ELEC-008R",
+      "find": "25 amps at 12 volts"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 71,
+      "section": "3.3.1 Non-ROV Device Power Specifications",
+      "rule": "ELEC-NRD-001",
+      "find": "12 VDC maximum"
+     }
+    ],
+    "sub": "B8, B12, B13"
+   },
+   {
+    "id": "planb-14",
+    "kind": "bullets",
+    "title": "B8 Vision/camera hardware and software",
+    "notes": "Scope: Cameras, mounts, lights, video path, HDMI splitter, camera-to-task matrix. Docking bay camera if built (independent sensor).",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 26,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "ten 2-inch numbers"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "Task 2.1 Solar Panel Pit Stop",
+      "find": "3 cm x 0.5 cm"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "15 points first-listed, in 2 steps",
+     "10: survey along the transect",
+     "5: identify the damaged area"
+    ],
+    "down": [
+     {
+      "id": "planb-d108",
+      "kind": "bullets",
+      "title": "B8: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.8.2 Cameras",
+        "rule": "CCC-004R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 85,
+        "section": "3.8.3 Displays",
+        "rule": "CCC-005R"
+       }
+      ],
+      "bullets": [
+       "Cameras are required, and pilots lose points for looking at the pool. At most three live screens, plus three for data."
+      ]
+     },
+     {
+      "id": "planb-d109",
+      "kind": "bullets",
+      "title": "B8: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 26,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "ten 2-inch numbers"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 34,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "3 cm x 0.5 cm"
+       }
+      ],
+      "bullets": [
+       "Two scored steps depend on what the cameras can show the judge: the transect numbers (10) and the damaged panel (5)."
+      ]
+     },
+     {
+      "id": "planb-d110",
+      "kind": "bullets",
+      "title": "B8: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 42,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "inside a pipe 4-inches"
+       }
+      ],
+      "bullets": [
+       "A company-built docking bay camera counts as an independent sensor with its own SID."
+      ]
+     },
+     {
+      "id": "planb-d111",
+      "kind": "bullets",
+      "title": "B8: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 77,
+        "section": "3.3.5 Tether Voltages",
+        "rule": "ELEC-016R"
+       }
+      ],
+      "bullets": [
+       "An HDMI splitter at the station feeds the livestream without interrupting your own feed."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-15",
+    "kind": "bullets",
+    "title": "B12 Specialty tools",
+    "notes": "Scope: Rotary tool for the breaker handle and the three leveling tees; midwater catch tool for the dropped tool.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 33,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "2o circle"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 32,
+      "section": "Task 1.3 Deep Sea Relay",
+      "find": "bottom of the pool"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 37,
+      "section": "Task 2.2 Orbital Fumble Recovery",
+      "find": "before any part of the tool"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "45 points first-listed, in 5 steps",
+     "15: level the sensor",
+     "15: recover the tool",
+     "5: disengage the breaker"
+    ],
+    "down": [
+     {
+      "id": "planb-d112",
+      "kind": "bullets",
+      "title": "B12: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 33,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "2o circle"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 32,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "bottom of the pool"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 35,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "rotate a handle 90"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 37,
+        "section": "Task 2.2 Orbital Fumble Recovery",
+        "find": "before any part of the tool"
+       }
+      ],
+      "bullets": [
+       "Three tool jobs are worth 45 points: leveling the sensor 15, the breaker off and on 10, and catching and returning the dropped tool 20."
+      ]
+     },
+     {
+      "id": "planb-d113",
+      "kind": "bullets",
+      "title": "B12: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 32,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "bottom of the pool"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 33,
+        "section": "Task 1.3 Deep Sea Relay",
+        "find": "2o circle"
+       }
+      ],
+      "bullets": [
+       "Leveling turns the tee on each of three legs, on the bottom, until the bubble is inside the 2 degree circle."
+      ]
+     },
+     {
+      "id": "planb-d114",
+      "kind": "bullets",
+      "title": "B12: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 35,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "rotate a handle 90"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 36,
+        "section": "Task 2.1 Solar Panel Pit Stop",
+        "find": "must remain on for the entire"
+       }
+      ],
+      "bullets": [
+       "The breaker handle rotates 90 degrees, and the plug and breaker must stay as set for the rest of the run."
+      ]
+     },
+     {
+      "id": "planb-d115",
+      "kind": "bullets",
+      "title": "B12: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 37,
+        "section": "Task 2.2 Orbital Fumble Recovery",
+        "find": "company member may throw the tool"
+       }
+      ],
+      "bullets": [
+       "The ROV waits on the bottom until the thrown tool hits the water. Catching it before it touches the bottom is 15 points, after is 5."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-16",
+    "kind": "bullets",
+    "title": "B13 Connections and tether",
+    "notes": "Summary: Takes on things the other designs keep getting distracted by.\nScope: Connector schedule (every connection, both halves, wet or dry, rating), penetrators, tether build and length (14.1 m before slack), strain relief, labels.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 78,
+      "section": "3.3.6 Exposed Connections and Disposable Motors",
+      "rule": "ELEC-017R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 83,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-024R"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 84,
+      "section": "3.7 Control Systems",
+      "rule": "ELEC-025R"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "Supports other designs; no steps of its own"
+    ],
+    "down": [
+     {
+      "id": "planb-d116",
+      "kind": "bullets",
+      "title": "B13: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 78,
+        "section": "3.3.6 Exposed Connections and Disposable Motors",
+        "rule": "ELEC-017R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 83,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-024R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-025R"
+       }
+      ],
+      "bullets": [
+       "14 rules in the manual are about connectors, sealing, strain relief and the tether. This design owns them, and has no steps of its own because the connection steps are scored under B2."
+      ]
+     },
+     {
+      "id": "planb-d117",
+      "kind": "bullets",
+      "title": "B13: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 78,
+        "section": "3.3.6 Exposed Connections and Disposable Motors",
+        "rule": "ELEC-017R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 83,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-024R"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 84,
+        "section": "3.7 Control Systems",
+        "rule": "ELEC-025R"
+       }
+      ],
+      "bullets": [
+       "Wet connections must be truly sealed (tape alone fails), strain relief is needed at both ends, and connectors must be DC rated."
+      ]
+     },
+     {
+      "id": "planb-d118",
+      "kind": "bullets",
+      "title": "B13: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 68,
+        "section": "3.2.3 Tether Length",
+        "rule": "MECH-003R"
+       }
+      ],
+      "bullets": [
+       "The tether must reach: 3 m to the pool edge, 3.1 m deep and 8 m to the farthest prop is 14.1 m before slack."
+      ]
+     },
+     {
+      "id": "planb-d119",
+      "kind": "bullets",
+      "title": "B13: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.2.7 Wire Connections to the Control Box",
+        "rule": "MECH-009"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 70,
+        "section": "3.2.7 Wire Connections to the Control Box",
+        "rule": "MECH-010"
+       }
+      ],
+      "bullets": [
+       "Wires through the control box need strain and abrasion relief, and the lid must stay open if wires cross it."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-17",
+    "kind": "section",
+    "title": "The team side",
+    "notes": "Tactics, company and marketing, and the dry-land analysis software.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     }
+    ],
+    "sub": "B9 to B11"
+   },
+   {
+    "id": "planb-18",
+    "kind": "bullets",
+    "title": "B9 Tactics",
+    "notes": "Summary: Help prioritize everything. Address last year's weaknesses, both technical and teamwork, and areas for improvement.\nScope: Keeps the points-priority list and scores practice runs against the rubric.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 24,
+      "section": "Product Demonstration",
+      "find": "posted by March 1, 2027"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "10 points first-listed, in 1 step",
+     "10: Organizational and operational effectiveness"
+    ],
+    "down": [
+     {
+      "id": "planb-d120",
+      "kind": "bullets",
+      "title": "B9: what the manual says (1 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "350 points (max)"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 5,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "two attempts at the"
+       }
+      ],
+      "bullets": [
+       "One demonstration holds 350 points across three tasks, in 15 minutes, and the best of two attempts counts."
+      ]
+     },
+     {
+      "id": "planb-d121",
+      "kind": "bullets",
+      "title": "B9: what the manual says (2 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 30,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "annotated table"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 25,
+        "section": "TASK 1: Zone Defense: Protecting the Pacific",
+        "find": "Autonomously – 20 points"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 42,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "hands-off"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 34,
+        "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+        "find": "Maneuver Cargo Payload"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 44,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Fully Autonomous"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 45,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Buoyancy: Companies"
+       }
+      ],
+      "bullets": [
+       "Doing the work autonomously doubles three scores: species identification 20 against 10, cargo docking 20 against 10, and surfacing after losing communications up to 20."
+      ]
+     },
+     {
+      "id": "planb-d122",
+      "kind": "bullets",
+      "title": "B9: what the manual says (3 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 24,
+        "section": "Product Demonstration",
+        "find": "posted by March 1, 2027"
+       }
+      ],
+      "bullets": [
+       "The 10 point organizational and operational effectiveness score covers teamwork, communication, project management and problem solving."
+      ]
+     },
+     {
+      "id": "planb-d123",
+      "kind": "bullets",
+      "title": "B9: what the manual says (4 of 4)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 30,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "annotated table"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 25,
+        "section": "TASK 1: Zone Defense: Protecting the Pacific",
+        "find": "Autonomously – 20 points"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 42,
+        "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+        "find": "hands-off"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 34,
+        "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+        "find": "Maneuver Cargo Payload"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 44,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Fully Autonomous"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 45,
+        "section": "Task 2.6 Technical Difficulties",
+        "find": "Buoyancy: Companies"
+       }
+      ],
+      "bullets": [
+       "The biggest single steps are worth 20 points (the autonomous versions of species identification, docking and surfacing), then 15 (installing the solar panel, leveling the sensor, catching the tool before it touches the bottom)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-19",
+    "kind": "bullets",
+    "title": "B10 Company and marketing",
+    "notes": "Summary: Treasurer and outreach, including funding. Plan scrimmages. Plan practice presentations. Plan, plan, plan.\nScope: Owns all competition documents and their deadlines: technical documentation, spec sheet, company safety review, JSEA, SID submissions, DOC-004, comms-loss protocol, species-program explanation.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "Technical documentation"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 96,
+      "section": "4.2 Technical Documentation",
+      "find": "limited to 25 pages"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "295 points first-listed, in 6 steps",
+     "100: Technical documentation",
+     "100: Engineering presentation",
+     "60: Marketing display"
+    ],
+    "down": [
+     {
+      "id": "planb-d124",
+      "kind": "bullets",
+      "title": "B10: what the manual says (1 of 5)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "Marketing displays"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 104,
+        "section": "Part 4: Engineering & Communication",
+        "find": "40% of a company"
+       }
+      ],
+      "bullets": [
+       "Engineering and communication is 300 of the 805 points (37 percent). The manual itself says these parts are 40 percent of the overall score."
+      ]
+     },
+     {
+      "id": "planb-d125",
+      "kind": "bullets",
+      "title": "B10: what the manual says (2 of 5)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "Technical documentation"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 96,
+        "section": "4.2 Technical Documentation",
+        "find": "limited to 25 pages"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 99,
+        "section": "4.4 Marketing Display",
+        "find": "submit a digital copy"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 94,
+        "section": "4.1 Company Spec Sheet",
+        "find": "Total student-hours"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 57,
+        "section": "2.1 Jobsite Safety and Environment Analysis",
+        "find": "5 points on their product demonstration"
+       }
+      ],
+      "bullets": [
+       "Documents and the presentation carry 295 first-listed points here: technical documentation 100, engineering presentation 100, marketing display 60, spec sheet 20, and the JSEA 15."
+      ]
+     },
+     {
+      "id": "planb-d126",
+      "kind": "bullets",
+      "title": "B10: what the manual says (3 of 5)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 57,
+        "section": "2.1 Jobsite Safety and Environment Analysis",
+        "find": "without a JSEA will not be allowed"
+       }
+      ],
+      "bullets": [
+       "Without a JSEA a company cannot run the product demonstration."
+      ]
+     },
+     {
+      "id": "planb-d127",
+      "kind": "bullets",
+      "title": "B10: what the manual says (4 of 5)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 94,
+        "section": "Part 4: Engineering & Communication",
+        "find": "must not use AI to write"
+       }
+      ],
+      "bullets": [
+       "The technical documentation and presentation must be the team's own work, with no AI writing them."
+      ]
+     },
+     {
+      "id": "planb-d128",
+      "kind": "bullets",
+      "title": "B10: what the manual says (5 of 5)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 106,
+        "section": "5.1 Documentation",
+        "rule": "DOC-011"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 107,
+        "section": "5.1.1 Video Demonstration Requirements",
+        "rule": "DOC-014"
+       }
+      ],
+      "bullets": [
+       "Documents are due May 20, 2027 and the video May 15, 2027. The planner lists every deliverable with its date."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-20",
+    "kind": "bullets",
+    "title": "B11 Dry-land analysis",
+    "notes": "Summary: Interesting vision software. Takes focus, but not difficult. Good learning.\nScope: Species-ID program, hurricane lat/long and mapping, seagrass grid comparison. Runs at the station during the demo.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 30,
+      "section": "Task 1.2 Mid-water play by play",
+      "find": "annotated table"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Autonomously – 20 points"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 26,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "10x10 grid"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 27,
+      "section": "Task 1.1 The Seagrass Field Championship",
+      "find": "62 green squares"
+     }
+    ],
+    "sub": "Plan B",
+    "bullets": [
+     "50 points first-listed, in 7 steps",
+     "20: identify species",
+     "5: compare grid images",
+     "5: develop the program"
+    ],
+    "down": [
+     {
+      "id": "planb-d129",
+      "kind": "bullets",
+      "title": "B11: what the manual says (1 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 30,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "annotated table"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 25,
+        "section": "TASK 1: Zone Defense: Protecting the Pacific",
+        "find": "Autonomously – 20 points"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 37,
+        "section": "Task 2.3 Video Review",
+        "find": "5 arcminutes"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 26,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "10x10 grid"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 27,
+        "section": "Task 1.1 The Seagrass Field Championship",
+        "find": "62 green squares"
+       }
+      ],
+      "bullets": [
+       "Dry-land analysis is 50 points: species identification 25, the hurricane tasks 20, and the seagrass grid comparison 5."
+      ]
+     },
+     {
+      "id": "planb-d130",
+      "kind": "bullets",
+      "title": "B11: what the manual says (2 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 29,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "45 second .mp4"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 30,
+        "section": "Task 1.2 Mid-water play by play",
+        "find": "running on the entire video"
+       }
+      ],
+      "bullets": [
+       "The species program runs on a 45 second video MATE hands over at the start, and must be shown running on the whole video before time ends."
+      ]
+     },
+     {
+      "id": "planb-d131",
+      "kind": "bullets",
+      "title": "B11: what the manual says (3 of 3)",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 38,
+        "section": "Task 2.3 Video Review",
+        "find": "Google Earth, ArcGIS Earth"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 41,
+        "section": "Task 2.3 Video Review",
+        "find": "four estimated points"
+       }
+      ],
+      "bullets": [
+       "The hurricane track is built on a computer with mapping software from eight data points, and includes an AI generated predicted path."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-21",
+    "kind": "bullets",
+    "title": "Where the points fall",
+    "notes": "Counts each step once, under the design listed first. B6 and B13 have no steps of their own, because the float battery work is scored under B5 and B7, and the connection steps are scored under B2. B10 295; B2 125; B1 65; B11 50; B7 45; B12 45; B4 35; B5 25; B3 20; B8 15; B9 10; B6 0; B13 0",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "TOTAL POINTS = 805"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 96,
+      "section": "4.2 Technical Documentation",
+      "find": "limited to 25 pages"
+     }
+    ],
+    "sub": "First-listed points by design",
+    "bullets": [
+     "295: B10 Company and marketing",
+     "125: B2 Primary manipulator",
+     "65: B1 ROV physical design",
+     "50: B11 Dry-land analysis",
+     "45: B7 Float software design",
+     "45: B12 Specialty tools",
+     "The rest are smaller, or support others"
+    ]
+   },
+   {
+    "id": "planb-22",
+    "kind": "bullets",
+    "title": "The biggest steps",
+    "notes": "Autonomy doubles three of these: species identification, cargo docking and surfacing after losing communications are worth 20 when the program does the work and 10 or less when done by hand.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "Engineering presentations"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 96,
+      "section": "4.3 Engineering Presentation",
+      "find": "15 minutes to deliver"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 99,
+      "section": "4.4 Marketing Display",
+      "find": "submit a digital copy"
+     }
+    ],
+    "sub": "From the manual's own point values",
+    "bullets": [
+     "100: Engineering presentation",
+     "100: Technical documentation",
+     "60: Marketing display",
+     "50: Safety and workmanship inspection",
+     "30: Size score",
+     "30: Weight score"
+    ]
+   },
+   {
+    "id": "planb-23",
+    "kind": "bullets",
+    "title": "What this plan leaves out",
+    "notes": "Safety and workmanship inspection: Not in any design. One workmanship inspection, 5 to 10 points lost per issue. B3 is the likely home.; Corporate responsibility: Not in any design. An optional outreach document, so it may belong with B10.; Fluid power quiz: Only if hydraulics or pneumatics are used. It must be passed at 100 percent by April 30, 2027, or fluid power is not allowed.; People and jobs on the pool deck: At least 3 people run the ROV station and 2 run the float, with at most 8 on the deck. The ROV and float go in by hand. No design names these jobs.; Practice time and the simulator: MATE says a simulator of the 2027 tasks will be released in late winter or early spring 2027. Practice props and pool time are named only as unassigned.; Scoring rubrics not yet posted: The rubrics for the technical documentation, presentation, marketing display and organizational score are due to be posted by March 1, 2027. Until then the previous year's rubrics are the guide.; Regional differences: The manual says again and again that regional events can change tasks, timing, attempts, documents and equipment. No design checks the regional's own rules.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 6,
+      "section": "Scoring Overview",
+      "find": "Safety and Workmanship Inspection"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 66,
+      "section": "2.3.2 Safety Inspection Points",
+      "find": "5 to 10 points per issue"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 100,
+      "section": "4.5 Corporate Responsibility",
+      "find": "up to 20 points"
+     }
+    ],
+    "sub": "A list to think with",
+    "bullets": [
+     "Workmanship inspection: 50 points",
+     "Corporate responsibility: 20 points",
+     "Room organization and practice props",
+     "Fluid power quiz, deck jobs, simulator, rubrics, regional rules"
+    ],
+    "down": [
+     {
+      "id": "planb-d132",
+      "kind": "bullets",
+      "title": "Safety and workmanship inspection",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "Safety and Workmanship Inspection"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 66,
+        "section": "2.3.2 Safety Inspection Points",
+        "find": "5 to 10 points per issue"
+       }
+      ],
+      "bullets": [
+       "Not in any design. One workmanship inspection, 5 to 10 points lost per issue. B3 is the likely home."
+      ]
+     },
+     {
+      "id": "planb-d133",
+      "kind": "bullets",
+      "title": "Corporate responsibility",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 6,
+        "section": "Scoring Overview",
+        "find": "Corporate Responsibility"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 100,
+        "section": "4.5 Corporate Responsibility",
+        "find": "up to 20 points"
+       }
+      ],
+      "bullets": [
+       "Not in any design. An optional outreach document, so it may belong with B10."
+      ]
+     },
+     {
+      "id": "planb-d134",
+      "kind": "bullets",
+      "title": "Fluid power quiz",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 82,
+        "section": "3.6.8 Fluid Power Quiz",
+        "rule": "FLUID-013"
+       }
+      ],
+      "bullets": [
+       "Only if hydraulics or pneumatics are used. It must be passed at 100 percent by April 30, 2027, or fluid power is not allowed."
+      ]
+     },
+     {
+      "id": "planb-d135",
+      "kind": "bullets",
+      "title": "People and jobs on the pool deck",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 67,
+        "section": "3.1.3 Service Requirements",
+        "rule": "OPER-007"
+       },
+       {
+        "doc": "m2027",
+        "printed_page": 69,
+        "section": "3.2.4 Vehicle Deployment and Recovery",
+        "rule": "MECH-004"
+       }
+      ],
+      "bullets": [
+       "At least 3 people run the ROV station and 2 run the float, with at most 8 on the deck. The ROV and float go in by hand. No design names these jobs."
+      ]
+     },
+     {
+      "id": "planb-d136",
+      "kind": "bullets",
+      "title": "Practice time and the simulator",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 54,
+        "section": "Product Demonstration Resources",
+        "find": "PaleBlue simulator access link"
+       }
+      ],
+      "bullets": [
+       "MATE says a simulator of the 2027 tasks will be released in late winter or early spring 2027. Practice props and pool time are named only as unassigned."
+      ]
+     },
+     {
+      "id": "planb-d137",
+      "kind": "bullets",
+      "title": "Scoring rubrics not yet posted",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 24,
+        "section": "Product Demonstration",
+        "find": "posted by March 1, 2027"
+       }
+      ],
+      "bullets": [
+       "The rubrics for the technical documentation, presentation, marketing display and organizational score are due to be posted by March 1, 2027. Until then the previous year's rubrics are the guide."
+      ]
+     },
+     {
+      "id": "planb-d138",
+      "kind": "bullets",
+      "title": "Regional differences",
+      "notes": "",
+      "cite": [
+       {
+        "doc": "m2027",
+        "printed_page": 5,
+        "section": "Part 1: Product Demonstration, Overview",
+        "find": "Regional competitions may not include all three tasks"
+       }
+      ],
+      "bullets": [
+       "The manual says again and again that regional events can change tasks, timing, attempts, documents and equipment. No design checks the regional's own rules."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "planb-24",
+    "kind": "bullets",
+    "title": "Try it with your numbers",
+    "notes": "The planner takes the team's own size and hours and the students' own estimates. Nothing is saved, and the plan lives in the page address.",
+    "cite": [
+     {
+      "doc": "m2027",
+      "printed_page": 25,
+      "section": "TASK 1: Zone Defense: Protecting the Pacific",
+      "find": "Total points = 125"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 34,
+      "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+      "find": "Total points = 155"
+     },
+     {
+      "doc": "m2027",
+      "printed_page": 46,
+      "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+      "find": "Total points = 70"
+     }
+    ],
+    "bullets": [
+     {
+      "text": "Plan the work: people, hours, who does what",
+      "to": "/plan"
+     },
+     {
+      "text": "Plan B in full",
+      "to": "/plans/b"
+     },
+     {
+      "text": "Tasks and points",
+      "to": "/tasks"
+     }
+    ]
+   }
+  ]
  }
 ]

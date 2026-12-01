@@ -1,0 +1,2618 @@
+[
+ {
+  "id": "B1",
+  "kind": "design",
+  "plan": "b",
+  "code": "B1",
+  "name": "ROV physical design",
+  "scope": "Owns the master BOM and the mass and volume budget. Selects and mounts ROV sensors (turbidity, depth, IMU) with B3. Sets net buoyancy so the ROV floats up when comms are cut.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "frame",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "summary": "All components enumerated with rough sketches, including thrusters, cameras, computers, sensors, watertight hulls, and physical cables identified and located. General idea about the claw. What decisions are not yet made? BOM."
+ },
+ {
+  "id": "B2",
+  "kind": "design",
+  "plan": "b",
+  "code": "B2",
+  "name": "Primary manipulator",
+  "scope": "Designed against a prop table of every grip point (#386 U-bolts, 1/2-in PVC handles, rope), weight in water (up to 30 N), and insertion fit (2-in into 3-in, 1/2-in into 1-1/4 to 1-1/2-in).",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "summary": "Design and alternatives described, with pros and cons. BOM."
+ },
+ {
+  "id": "B3",
+  "kind": "design",
+  "plan": "b",
+  "code": "B3",
+  "name": "ROV electrical design",
+  "scope": "Power path from the Anderson plug to every load, fuse and FLA, topside control box, onboard electronics, wiring for ROV sensors and cameras, one-page SID.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "summary": "Must align with the physical design BOM."
+ },
+ {
+  "id": "B4",
+  "kind": "design",
+  "plan": "b",
+  "code": "B4",
+  "name": "ROV software design",
+  "scope": "Pilot controls and display, depth and heading hold, comms-loss detection and auto-surfacing, signaling the station, autonomous docking (AprilTag).",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "B5",
+  "kind": "design",
+  "plan": "b",
+  "code": "B5",
+  "name": "Float physical design",
+  "scope": "Hull under 60 cm tall (antenna included) and 18 cm wide, buoyancy engine, pressure relief, sensor selection and mounting (depth, temperature, light).",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "no_cite": true,
+  "summary": "Includes all sensors."
+ },
+ {
+  "id": "B6",
+  "kind": "design",
+  "plan": "b",
+  "code": "B6",
+  "name": "Float electrical design",
+  "scope": "Battery pack (12 V, 5 A max), single fuse, FLA in waiting and buoyancy-change modes, internal wiring, float SID.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "B7",
+  "kind": "design",
+  "plan": "b",
+  "code": "B7",
+  "name": "Float software design",
+  "scope": "Depth control loop, readings every 0.5 m on ascent, data packets, radio to shore, graphing script.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "B8",
+  "kind": "design",
+  "plan": "b",
+  "code": "B8",
+  "name": "Vision/camera hardware and software",
+  "scope": "Cameras, mounts, lights, video path, HDMI splitter, camera-to-task matrix. Docking bay camera if built (independent sensor).",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "B9",
+  "kind": "design",
+  "plan": "b",
+  "code": "B9",
+  "name": "Tactics",
+  "scope": "Keeps the points-priority list and scores practice runs against the rubric.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "summary": "Help prioritize everything. Address last year's weaknesses, both technical and teamwork, and areas for improvement."
+ },
+ {
+  "id": "B10",
+  "kind": "design",
+  "plan": "b",
+  "code": "B10",
+  "name": "Company and marketing",
+  "scope": "Owns all competition documents and their deadlines: technical documentation, spec sheet, company safety review, JSEA, SID submissions, DOC-004, comms-loss protocol, species-program explanation.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "summary": "Treasurer and outreach, including funding. Plan scrimmages. Plan practice presentations. Plan, plan, plan."
+ },
+ {
+  "id": "B11",
+  "kind": "design",
+  "plan": "b",
+  "code": "B11",
+  "name": "Dry-land analysis",
+  "scope": "Species-ID program, hurricane lat/long and mapping, seagrass grid comparison. Runs at the station during the demo.",
+  "work": "laptop",
+  "depends_on": [],
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "summary": "Interesting vision software. Takes focus, but not difficult. Good learning."
+ },
+ {
+  "id": "B12",
+  "kind": "design",
+  "plan": "b",
+  "code": "B12",
+  "name": "Specialty tools",
+  "scope": "Rotary tool for the breaker handle and the three leveling tees; midwater catch tool for the dropped tool.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "B13",
+  "kind": "design",
+  "plan": "b",
+  "code": "B13",
+  "name": "Connections and tether",
+  "scope": "Connector schedule (every connection, both halves, wet or dry, rating), penetrators, tether build and length (14.1 m before slack), strain relief, labels.",
+  "work": "tbd",
+  "depends_on": [],
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "summary": "Takes on things the other designs keep getting distracted by."
+ },
+ {
+  "id": "as-b-t1-1-collect",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-collect",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-plant",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-plant",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-cover",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-cover",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-trap-in",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-trap-in",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-trap-out",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-trap-out",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-3-node",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-3-node",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-3-cover",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-3-cover",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-3-power",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-3-power",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-3-sensor",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-3-sensor",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-3-connect",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-3-connect",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-unplug",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-unplug",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-remove",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-remove",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-install",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-install",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-plug",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-plug",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-4-dock",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-4-dock",
+  "primary": "B2",
+  "supporting": [
+   "B8",
+   "B4"
+  ],
+  "tags": [
+   "imaging",
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "note": "B2 for the manual docking (10 points). B4 for the extra 10 points when docking is autonomous."
+ },
+ {
+  "id": "as-b-t2-5-sgant",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-5-sgant",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-5-link",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-5-link",
+  "primary": "B2",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-turbidity",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-turbidity",
+  "primary": "B1",
+  "supporting": [
+   "B3"
+  ],
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "note": "B1 selects and mounts the sensor; B3 wires it."
+ },
+ {
+  "id": "as-b-t1-3-level",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-3-level",
+  "primary": "B12",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-breaker-off",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-breaker-off",
+  "primary": "B12",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-breaker-on",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-breaker-on",
+  "primary": "B12",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-2-secure",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-2-secure",
+  "primary": "B12",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-2-return",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-2-return",
+  "primary": "B12",
+  "supporting": [
+   "B8"
+  ],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-transect",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-transect",
+  "primary": "B8",
+  "supporting": [],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-1-identify",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-1-identify",
+  "primary": "B8",
+  "supporting": [],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-6-protocol",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-6-protocol",
+  "primary": "B4",
+  "supporting": [
+   "B10"
+  ],
+  "tags": [
+   "documentation",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "note": "B4 writes it; B10 submits it."
+ },
+ {
+  "id": "as-b-t2-6-surface",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-6-surface",
+  "primary": "B4",
+  "supporting": [
+   "B1"
+  ],
+  "tags": [
+   "rov-sensors",
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "note": "B1 sets the net buoyancy for the 5 point option; B4 writes the programs for 10 and 20 points."
+ },
+ {
+  "id": "as-b-t2-6-signal",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-6-signal",
+  "primary": "B4",
+  "supporting": [],
+  "tags": [
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-2-locate",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-2-locate",
+  "primary": "B4",
+  "supporting": [],
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-1-compare",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-1-compare",
+  "primary": "B11",
+  "supporting": [],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t1-2-program",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-2-program",
+  "primary": "B11",
+  "supporting": [
+   "B10"
+  ],
+  "tags": [
+   "imaging",
+   "documentation"
+  ],
+  "vehicle": "rov",
+  "no_cite": true,
+  "note": "B10 submits the early explanation."
+ },
+ {
+  "id": "as-b-t1-2-identify",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t1-2-identify",
+  "primary": "B11",
+  "supporting": [],
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-3-eye",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-3-eye",
+  "primary": "B11",
+  "supporting": [],
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-3-plot",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-3-plot",
+  "primary": "B11",
+  "supporting": [],
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-3-track",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-3-track",
+  "primary": "B11",
+  "supporting": [],
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t2-3-ai",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t2-3-ai",
+  "primary": "B11",
+  "supporting": [],
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-plan",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-plan",
+  "primary": "B5",
+  "supporting": [
+   "B6",
+   "B10"
+  ],
+  "tags": [
+   "float-em",
+   "documentation"
+  ],
+  "vehicle": "float",
+  "no_cite": true,
+  "note": "B5 designs and builds; B6 supplies the FLA and fuse; B10 submits DOC-004."
+ },
+ {
+  "id": "as-b-t3-checkin",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-checkin",
+  "primary": "B7",
+  "supporting": [],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-profile",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-profile",
+  "primary": "B5",
+  "supporting": [],
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-send",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-send",
+  "primary": "B7",
+  "supporting": [],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-hold",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-hold",
+  "primary": "B7",
+  "supporting": [
+   "B5"
+  ],
+  "tags": [
+   "float-em",
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-readings",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-readings",
+  "primary": "B7",
+  "supporting": [
+   "B5"
+  ],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-graph-temp",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-graph-temp",
+  "primary": "B7",
+  "supporting": [],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-t3-graph-light",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "t3-graph-light",
+  "primary": "B7",
+  "supporting": [],
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-size",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-size",
+  "primary": "B1",
+  "supporting": [],
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-weight",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-weight",
+  "primary": "B1",
+  "supporting": [],
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-org",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-org",
+  "primary": "B9",
+  "supporting": [],
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-review",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-review",
+  "primary": "B3",
+  "supporting": [
+   "B10"
+  ],
+  "tags": [
+   "safety",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "note": "B3 passes the inspection items; B10 owns the submissions."
+ },
+ {
+  "id": "as-b-x-tech",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-tech",
+  "primary": "B10",
+  "supporting": [],
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-pres",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-pres",
+  "primary": "B10",
+  "supporting": [],
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-market",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-market",
+  "primary": "B10",
+  "supporting": [],
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-spec",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-spec",
+  "primary": "B10",
+  "supporting": [],
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "as-b-x-jsea",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-jsea",
+  "primary": "B10",
+  "supporting": [],
+  "tags": [
+   "safety",
+   "documentation"
+  ],
+  "vehicle": "team",
+  "no_cite": true,
+  "note": "B10 owns the JSEA (listed in its scope)."
+ },
+ {
+  "id": "as-b-x-jsea-review",
+  "kind": "assignment",
+  "plan": "b",
+  "item": "x-jsea-review",
+  "primary": "B10",
+  "supporting": [],
+  "tags": [
+   "safety",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "un-b-1",
+  "kind": "unassigned",
+  "plan": "b",
+  "name": "Room organization and inventory",
+  "note": "Not assigned to a design in this plan.",
+  "tags": [
+   "room-inventory"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "un-b-2",
+  "kind": "unassigned",
+  "plan": "b",
+  "name": "Practice props",
+  "note": "Needed to test B2 and B12. Not assigned to a design in this plan.",
+  "tags": [
+   "room-inventory"
+  ],
+  "vehicle": "team",
+  "no_cite": true
+ },
+ {
+  "id": "ev-B1-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B1",
+  "text": "Size and weight are worth 60 points: 30 for a total of length, width and height under 100 cm, and 30 for under 6 kg.",
+  "tags": [
+   "frame",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions",
+    "find": "100.1 to 130 cm"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions",
+    "find": "6.01 - 10 kg"
+   }
+  ]
+ },
+ {
+  "id": "ev-B1-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B1",
+  "text": "Hard limits: 90 cm on any one side and 22 kg. Every electronics housing must work to 6 m.",
+  "tags": [
+   "frame",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.2 Size and Weight",
+    "rule": "MECH-002"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.1 Materials",
+    "rule": "MECH-001"
+   }
+  ]
+ },
+ {
+  "id": "ev-B1-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B1",
+  "text": "Floating up on its own buoyancy when communications are cut is the 5 point option in Task 2.6.",
+  "tags": [
+   "frame",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Fully Autonomous"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Buoyancy: Companies"
+   }
+  ]
+ },
+ {
+  "id": "ev-B1-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B1",
+  "text": "Turbidity can be measured in place or from a sample brought up, and a removable independent sensor is left out of the weight.",
+  "tags": [
+   "frame",
+   "rov-sensors",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "in situ"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 22,
+    "section": "Size and Weight Restrictions",
+    "find": "Any independent sensors if removable"
+   }
+  ]
+ },
+ {
+  "id": "ev-B2-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B2",
+  "text": "17 grab, carry, release and insert steps are first-listed here, worth 125 points, more than any other design that builds hardware.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "plant two seagrass seedlings in each"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "35 cm x 35 cm"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "approximately 3.5 cm apart"
+   }
+  ]
+ },
+ {
+  "id": "ev-B2-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B2",
+  "text": "Crab traps, solar panels and the cargo payload are all carried by a #386 U-bolt, and the cargo payload may be carried by nothing else.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "#386 U-bolt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "#386 U-bolt"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "they cannot attach to any other"
+   }
+  ]
+ },
+ {
+  "id": "ev-B2-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B2",
+  "text": "The heaviest prop is the pressure and tilt sensor, under 30 N in water. The node is under 20 N, and crab traps are under 15 N.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "less than 30 Newtons"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 31,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "less than 20 Newtons"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 28,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "less than 15 Newtons"
+   }
+  ]
+ },
+ {
+  "id": "ev-B2-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B2",
+  "text": "The inserts are fixed sizes: the node's power connector is 2 inch into a 3 inch port, and the sensor and antenna links are half inch pipes into 1 and a half and 1 and a quarter inch ports.",
+  "tags": [
+   "frame"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2-inch connector no longer in contact"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2 meters of"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 43,
+    "section": "Task 2.5 Call in the Play",
+    "find": "1 ¼-"
+   }
+  ]
+ },
+ {
+  "id": "ev-B3-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B3",
+  "text": "There are 25 ROV electrical rules (ELEC-001R to ELEC-025R), the largest group in the manual: 12 V from MATE (up to 14.8 V), 25 A, and one fuse within 30 cm of the plug.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.3 Electrical",
+    "rule": "ELEC-002R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 75,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-008R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 76,
+    "section": "3.3.3 Current",
+    "rule": "ELEC-009R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B3-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B3",
+  "text": "The SID must be one page, CAD, and show the measured in-water FLA and fuse size.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-001"
+   }
+  ]
+ },
+ {
+  "id": "ev-B3-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B3",
+  "text": "The initial safety and documentation review is worth 20 points, and the safety and workmanship inspection is worth 50.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Initial Safety and Documentation Review"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "This inspection will be worth 20"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Safety and Workmanship Inspection"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "5 to 10 points per issue"
+   }
+  ]
+ },
+ {
+  "id": "ev-B3-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B3",
+  "text": "Everything must stop within 5 seconds of losing the surface supply.",
+  "tags": [
+   "wiring-sid",
+   "safety"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 79,
+    "section": "3.5 Power Shutdown",
+    "rule": "ELEC-020R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B4-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B4",
+  "text": "Software decides 35 points by itself (reaching the blue square 5, surfacing after losing communications 20, the protocol 5, the signal 5), plus the extra 10 for autonomous docking.",
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "1 meter x 1 meter square"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Fully Autonomous"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Buoyancy: Companies"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "signal to the shore side station"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "hands-off"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Maneuver Cargo Payload"
+   }
+  ]
+ },
+ {
+  "id": "ev-B4-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B4",
+  "text": "For the 20 point surfacing the vehicle's own program must notice that communications are lost, and the crew is hands-free until it surfaces.",
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "recognize that communications have been lost"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "completely hands free"
+   }
+  ]
+ },
+ {
+  "id": "ev-B4-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B4",
+  "text": "Autonomous docking starts at the surface, and after the start the pilot must be hands-off.",
+  "tags": [
+   "wiring-sid",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "hands-off"
+   }
+  ]
+ },
+ {
+  "id": "ev-B5-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B5",
+  "text": "Task 3 is 70 points: two vertical profiles, and a buoyancy engine earns 10 per profile against 5 for another mechanism.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 46,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Total points = 70"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "breaking the surface once again"
+   }
+  ]
+ },
+ {
+  "id": "ev-B5-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B5",
+  "text": "The hull is under 60 cm tall including the antenna and under 18 cm wide, with no tether, rope or airline.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "less than 18 cm"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 54,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "operate independently"
+   }
+  ]
+ },
+ {
+  "id": "ev-B5-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B5",
+  "text": "Pressure relief is required: a pop-off cap with a seal of at least 2.5 cm, or an approved 15 PSI valve.",
+  "tags": [
+   "float-em"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-006"
+   }
+  ]
+ },
+ {
+  "id": "ev-B6-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B6",
+  "text": "The float has its own 7 electrical rules (ELEC-NRD-001 to -007), separate from the ROV's 25: onboard batteries only, 12 V and 5 A at most, through one fuse.",
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-001"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 72,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-004"
+   }
+  ]
+ },
+ {
+  "id": "ev-B6-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B6",
+  "text": "Only NiMH or AGM batteries are allowed, each type with its own maximum fuse.",
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 71,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-003"
+   }
+  ]
+ },
+ {
+  "id": "ev-B6-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B6",
+  "text": "FLA is measured in waiting mode and in buoyancy-change mode, with a photo of the meter reading in the float document.",
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 73,
+    "section": "3.3.1 Non-ROV Device Power Specifications",
+    "rule": "ELEC-NRD-005"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "find": "buoyancy change mode"
+   }
+  ]
+ },
+ {
+  "id": "ev-B6-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B6",
+  "text": "The float design document is 2 pages plus a one page SID.",
+  "tags": [
+   "float-em",
+   "wiring-sid"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 62,
+    "section": "2.2.1 Safety documentation requirements",
+    "rule": "DOC-004"
+   }
+  ]
+ },
+ {
+  "id": "ev-B7-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B7",
+  "text": "Float data steps are first-listed here, worth 45 points: the check-in 5, then per profile the packets 5, the depth hold 5 and the readings 5, plus two graphs at 5 each.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 48,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Successfully transmitting the information"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "at least 10 data packets"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 49,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "2.33 meters"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "entirely new 30 second period"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "depth on the Y axis"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Graphing of data must occur"
+   }
+  ]
+ },
+ {
+  "id": "ev-B7-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B7",
+  "text": "Readings are taken every 0.5 m from 4.0 m to the surface, within 20 cm of each depth, with temperature within 2.0 C.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 50,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "MATE will supply a temperature readout"
+   }
+  ]
+ },
+ {
+  "id": "ev-B7-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B7",
+  "text": "Graphs must be made on a computer, with depth on the Y axis, inside the 15 minute run.",
+  "tags": [
+   "float-sensors"
+  ],
+  "vehicle": "float",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "depth on the Y axis"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 53,
+    "section": "TASK 3: The Vertical Game: MATE Floats! 2027",
+    "find": "Graphing of data must occur"
+   }
+  ]
+ },
+ {
+  "id": "ev-B8-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B8",
+  "text": "Cameras are required, and pilots lose points for looking at the pool. At most three live screens, plus three for data.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.8.2 Cameras",
+    "rule": "CCC-004R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 85,
+    "section": "3.8.3 Displays",
+    "rule": "CCC-005R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B8-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B8",
+  "text": "Two scored steps depend on what the cameras can show the judge: the transect numbers (10) and the damaged panel (5).",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "ten 2-inch numbers"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "3 cm x 0.5 cm"
+   }
+  ]
+ },
+ {
+  "id": "ev-B8-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B8",
+  "text": "A company-built docking bay camera counts as an independent sensor with its own SID.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "inside a pipe 4-inches"
+   }
+  ]
+ },
+ {
+  "id": "ev-B8-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B8",
+  "text": "An HDMI splitter at the station feeds the livestream without interrupting your own feed.",
+  "tags": [
+   "imaging"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 77,
+    "section": "3.3.5 Tether Voltages",
+    "rule": "ELEC-016R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B9-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B9",
+  "text": "One demonstration holds 350 points across three tasks, in 15 minutes, and the best of two attempts counts.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "350 points (max)"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Time",
+    "find": "5 minutes to set up"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "two attempts at the"
+   }
+  ]
+ },
+ {
+  "id": "ev-B9-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B9",
+  "text": "Doing the work autonomously doubles three scores: species identification 20 against 10, cargo docking 20 against 10, and surfacing after losing communications up to 20.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "annotated table"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Autonomously – 20 points"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "hands-off"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Maneuver Cargo Payload"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Fully Autonomous"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Buoyancy: Companies"
+   }
+  ]
+ },
+ {
+  "id": "ev-B9-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B9",
+  "text": "The 10 point organizational and operational effectiveness score covers teamwork, communication, project management and problem solving.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Product Demonstration",
+    "find": "posted by March 1, 2027"
+   }
+  ]
+ },
+ {
+  "id": "ev-B9-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B9",
+  "text": "The biggest single steps are worth 20 points (the autonomous versions of species identification, docking and surfacing), then 15 (installing the solar panel, leveling the sensor, catching the tool before it touches the bottom).",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "annotated table"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Autonomously – 20 points"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 42,
+    "section": "Task 2.4 Catch the Pass: Cargo Payload Docking",
+    "find": "hands-off"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 34,
+    "section": "TASK 2: Zero-G Training Camp: From Sea to Space",
+    "find": "Maneuver Cargo Payload"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 44,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Fully Autonomous"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 45,
+    "section": "Task 2.6 Technical Difficulties",
+    "find": "Buoyancy: Companies"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "approximately 3.5 cm apart"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2o circle"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "bottom of the pool"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "before any part of the tool"
+   }
+  ]
+ },
+ {
+  "id": "ev-B10-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B10",
+  "text": "Engineering and communication is 300 of the 805 points (37 percent). The manual itself says these parts are 40 percent of the overall score.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 104,
+    "section": "Part 4: Engineering & Communication",
+    "find": "40% of a company"
+   }
+  ]
+ },
+ {
+  "id": "ev-B10-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B10",
+  "text": "Documents and the presentation carry 295 first-listed points here: technical documentation 100, engineering presentation 100, marketing display 60, spec sheet 20, and the JSEA 15.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Technical documentation"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.2 Technical Documentation",
+    "find": "limited to 25 pages"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Engineering presentations"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.3 Engineering Presentation",
+    "find": "15 minutes to deliver"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "submit a digital copy"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Company Spec Sheet"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "4.1 Company Spec Sheet",
+    "find": "Total student-hours"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "5 points on their product demonstration"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Jobsite Safety and Environment Analysis"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "describes job tasks"
+   }
+  ]
+ },
+ {
+  "id": "ev-B10-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B10",
+  "text": "Without a JSEA a company cannot run the product demonstration.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "without a JSEA will not be allowed"
+   }
+  ]
+ },
+ {
+  "id": "ev-B10-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B10",
+  "text": "The technical documentation and presentation must be the team's own work, with no AI writing them.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "Part 4: Engineering & Communication",
+    "find": "must not use AI to write"
+   }
+  ]
+ },
+ {
+  "id": "ev-B10-5",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B10",
+  "text": "Documents are due May 20, 2027 and the video May 15, 2027. The planner lists every deliverable with its date.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 106,
+    "section": "5.1 Documentation",
+    "rule": "DOC-011"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 107,
+    "section": "5.1.1 Video Demonstration Requirements",
+    "rule": "DOC-014"
+   }
+  ]
+ },
+ {
+  "id": "ev-B11-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B11",
+  "text": "Dry-land analysis is 50 points: species identification 25, the hurricane tasks 20, and the seagrass grid comparison 5.",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "annotated table"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 25,
+    "section": "TASK 1: Zone Defense: Protecting the Pacific",
+    "find": "Autonomously – 20 points"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.3 Video Review",
+    "find": "5 arcminutes"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 26,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "10x10 grid"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 27,
+    "section": "Task 1.1 The Seagrass Field Championship",
+    "find": "62 green squares"
+   }
+  ]
+ },
+ {
+  "id": "ev-B11-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B11",
+  "text": "The species program runs on a 45 second video MATE hands over at the start, and must be shown running on the whole video before time ends.",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 29,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "45 second .mp4"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 30,
+    "section": "Task 1.2 Mid-water play by play",
+    "find": "running on the entire video"
+   }
+  ]
+ },
+ {
+  "id": "ev-B11-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B11",
+  "text": "The hurricane track is built on a computer with mapping software from eight data points, and includes an AI generated predicted path.",
+  "tags": [
+   "imaging",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 38,
+    "section": "Task 2.3 Video Review",
+    "find": "Google Earth, ArcGIS Earth"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 41,
+    "section": "Task 2.3 Video Review",
+    "find": "four estimated points"
+   }
+  ]
+ },
+ {
+  "id": "ev-B12-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B12",
+  "text": "Three tool jobs are worth 45 points: leveling the sensor 15, the breaker off and on 10, and catching and returning the dropped tool 20.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2o circle"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "bottom of the pool"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "rotate a handle 90"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "before any part of the tool"
+   }
+  ]
+ },
+ {
+  "id": "ev-B12-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B12",
+  "text": "Leveling turns the tee on each of three legs, on the bottom, until the bubble is inside the 2 degree circle.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 32,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "bottom of the pool"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 33,
+    "section": "Task 1.3 Deep Sea Relay",
+    "find": "2o circle"
+   }
+  ]
+ },
+ {
+  "id": "ev-B12-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B12",
+  "text": "The breaker handle rotates 90 degrees, and the plug and breaker must stay as set for the rest of the run.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 35,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "rotate a handle 90"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 36,
+    "section": "Task 2.1 Solar Panel Pit Stop",
+    "find": "must remain on for the entire"
+   }
+  ]
+ },
+ {
+  "id": "ev-B12-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B12",
+  "text": "The ROV waits on the bottom until the thrown tool hits the water. Catching it before it touches the bottom is 15 points, after is 5.",
+  "tags": [
+   "frame",
+   "rov-sensors"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 37,
+    "section": "Task 2.2 Orbital Fumble Recovery",
+    "find": "company member may throw the tool"
+   }
+  ]
+ },
+ {
+  "id": "ev-B13-1",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B13",
+  "text": "14 rules in the manual are about connectors, sealing, strain relief and the tether. This design owns them, and has no steps of its own because the connection steps are scored under B2.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-017R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-025R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B13-2",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B13",
+  "text": "Wet connections must be truly sealed (tape alone fails), strain relief is needed at both ends, and connectors must be DC rated.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 78,
+    "section": "3.3.6 Exposed Connections and Disposable Motors",
+    "rule": "ELEC-017R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 83,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-024R"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 84,
+    "section": "3.7 Control Systems",
+    "rule": "ELEC-025R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B13-3",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B13",
+  "text": "The tether must reach: 3 m to the pool edge, 3.1 m deep and 8 m to the farthest prop is 14.1 m before slack.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 68,
+    "section": "3.2.3 Tether Length",
+    "rule": "MECH-003R"
+   }
+  ]
+ },
+ {
+  "id": "ev-B13-4",
+  "kind": "evidence",
+  "plan": "b",
+  "design": "B13",
+  "text": "Wires through the control box need strain and abrasion relief, and the lid must stay open if wires cross it.",
+  "tags": [
+   "connectors-tether"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-009"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 70,
+    "section": "3.2.7 Wire Connections to the Control Box",
+    "rule": "MECH-010"
+   }
+  ]
+ },
+ {
+  "id": "gap-workmanship",
+  "kind": "gap",
+  "plan": "b",
+  "name": "Safety and workmanship inspection",
+  "note": "Not in any design. One workmanship inspection, 5 to 10 points lost per issue. B3 is the likely home.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Safety and Workmanship Inspection"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "5 to 10 points per issue"
+   }
+  ],
+  "points": 50
+ },
+ {
+  "id": "gap-csr",
+  "kind": "gap",
+  "plan": "b",
+  "name": "Corporate responsibility",
+  "note": "Not in any design. An optional outreach document, so it may belong with B10.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Corporate Responsibility"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.5 Corporate Responsibility",
+    "find": "up to 20 points"
+   }
+  ],
+  "points": 20
+ },
+ {
+  "id": "gap-fluid",
+  "kind": "gap",
+  "plan": "b",
+  "name": "Fluid power quiz",
+  "note": "Only if hydraulics or pneumatics are used. It must be passed at 100 percent by April 30, 2027, or fluid power is not allowed.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 82,
+    "section": "3.6.8 Fluid Power Quiz",
+    "rule": "FLUID-013"
+   }
+  ]
+ },
+ {
+  "id": "gap-deck",
+  "kind": "gap",
+  "plan": "b",
+  "name": "People and jobs on the pool deck",
+  "note": "At least 3 people run the ROV station and 2 run the float, with at most 8 on the deck. The ROV and float go in by hand. No design names these jobs.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 67,
+    "section": "3.1.3 Service Requirements",
+    "rule": "OPER-007"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 69,
+    "section": "3.2.4 Vehicle Deployment and Recovery",
+    "rule": "MECH-004"
+   }
+  ]
+ },
+ {
+  "id": "gap-practice",
+  "kind": "gap",
+  "plan": "b",
+  "name": "Practice time and the simulator",
+  "note": "MATE says a simulator of the 2027 tasks will be released in late winter or early spring 2027. Practice props and pool time are named only as unassigned.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 54,
+    "section": "Product Demonstration Resources",
+    "find": "PaleBlue simulator access link"
+   }
+  ]
+ },
+ {
+  "id": "gap-rubrics",
+  "kind": "gap",
+  "plan": "b",
+  "name": "Scoring rubrics not yet posted",
+  "note": "The rubrics for the technical documentation, presentation, marketing display and organizational score are due to be posted by March 1, 2027. Until then the previous year's rubrics are the guide.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Product Demonstration",
+    "find": "posted by March 1, 2027"
+   }
+  ]
+ },
+ {
+  "id": "gap-regional",
+  "kind": "gap",
+  "plan": "b",
+  "name": "Regional differences",
+  "note": "The manual says again and again that regional events can change tasks, timing, attempts, documents and equipment. No design checks the regional's own rules.",
+  "tags": [
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 5,
+    "section": "Part 1: Product Demonstration, Overview",
+    "find": "Regional competitions may not include all three tasks"
+   }
+  ]
+ }
+]

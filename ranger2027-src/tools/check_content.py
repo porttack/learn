@@ -58,7 +58,7 @@ def all_cites(o):
         for v in o: yield from all_cites(v)
 
 errors, warns, seen = [], [], set()
-files = [Path(a) for a in sys.argv[1:]] or sorted((ROOT / "data" / "content").glob("*.json"))
+files = [Path(a) for a in sys.argv[1:]] or sorted((ROOT / "data" / "content").glob("*.json")) + sorted((ROOT / "data" / "content" / "plans").glob("*.json"))
 for f in files:
     data = json.loads(f.read_text())
     for e in data:
@@ -105,6 +105,35 @@ for f in files:
                 if " ".join(w[i:i + OVERLAP_WORDS]) in grams:
                     errors.append(f"{f.name} {ident}: {OVERLAP_WORDS} word run copied from a manual: {' '.join(w[i:i+OVERLAP_WORDS])!r}"); break
         if e.get("confidence") == "low": warns.append(f"{f.name} {ident}: low confidence")
+# plans: both plans read the same scored items in tasks.json by id
+_tasks = {e["id"]: e for e in json.loads((ROOT / "data/content/tasks.json").read_text()) if e.get("kind") == "item"}
+for f in files:
+    if f.parent.name != "plans": continue
+    data = json.loads(f.read_text())
+    if not any(e["kind"] == "design" for e in data): continue
+    dids = {e["id"] for e in data if e["kind"] == "design"}
+    once = set()
+    for e in data:
+        if e["kind"] != "assignment": continue
+        if e["item"] not in _tasks: errors.append(f"{f.name} {e['id']}: unknown task item {e['item']}")
+        if e["item"] in once: errors.append(f"{f.name}: item {e['item']} assigned twice")
+        once.add(e["item"])
+        if e["primary"] not in dids or any(x not in dids for x in e["supporting"]): errors.append(f"{f.name} {e['id']}: unknown design")
+        if e["primary"] in e["supporting"]: errors.append(f"{f.name} {e['id']}: primary also listed as supporting")
+    for e in data:
+        if e["kind"] == "design" and any(x not in dids for x in e.get("depends_on", [])): errors.append(f"{f.name} {e['id']}: unknown dependency")
+    # dependency loops
+    st = {}
+    deps = {e["id"]: e.get("depends_on", []) for e in data if e["kind"] == "design"}
+    def visit(n):
+        if st.get(n) == 1: errors.append(f"{f.name}: dependency loop at {n}"); return
+        if st.get(n): return
+        st[n] = 1
+        for m in deps.get(n, []): visit(m)
+        st[n] = 2
+    for n in deps: visit(n)
+    counted = [i for i, e in _tasks.items() if e.get("counts", True)]
+    print(f"{f.name}: {len(once)} of {len(counted)} scored items have a primary design")
 print(f"checked {len(seen)} items in {len(files)} file(s)")
 for w in warns: print("WARN", w)
 for x in errors: print("ERROR", x)

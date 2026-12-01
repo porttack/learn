@@ -35,17 +35,20 @@ npm run build                                       # builds into ../ranger2027 
 
 Then commit `ranger2027/` and the source. Pushing publishes it.
 
-## Plan the work
+## Plan B and Plan the work
 
-`#/plan`, from `data/content/breakdown_src.py` (the file keeps its old name). A planner, not a plan: students enter their own team size, weekly hours, a person and an hour estimate per item, and see the arithmetic. It has no default numbers and never says what to conclude, because the teacher wants the team to find out for themselves how much work there is. The 12 designs, the 14 deliverables with due dates, and the steps and props behind them are all cited like everything else. Nothing is stored; the plan lives in the page address. `REVIEW.md` says what was verified and what is judgment.
+- `#/plans/b`: Plan B, the teacher's plan (13 designs, B1 to B13), presented the way the teacher sees the work, with the manual's evidence behind each design (cited), points by design, a points-priority list, steps by design, props, and a "what this plan leaves out" list. It is for thinking and presenting, not for comparing. (An earlier Plan A and a comparison page were removed on request; they are in git history, commits 27ff553 and 4875236.)
+- `#/plan`: a planner, not a plan. Students enter their own team size, weekly hours, a person and an hour estimate per item, and see the arithmetic. No default numbers, no verdict wording, nothing stored (the plan lives in the page address).
+- **Data:** the scored items live once in `data/content/tasks.json`. `data/content/plans/plan-b.json` (from `plans_src.py`) only references item ids, and holds the designs, the evidence lines and the gaps. Props, deliverables with due dates, the event people count and open questions are in `breakdown_src.py`. The checker fails on an unknown item or design, an item assigned twice, an evidence line or gap without a citation, or a dependency loop.
+- The grouping of steps into designs is a judgment, not a rule of the manual. `REVIEW.md` lists what was given and what was inferred.
 
 ## Slide decks
 
-Three decks at `#/slides/tasks`, `#/slides/subsystems` and `#/slides/changes`. They are built from the reviewed content by `data/content/decks_src.py` (edit that file, run it, then run the checker). Every slide and every detail slide must cite a page, and the checker fails if one does not.
+Four decks at `#/slides/tasks`, `#/slides/subsystems`, `#/slides/changes` and `#/slides/planb` (Plan B, for presenting). They are built from the reviewed content by `data/content/decks_src.py` (edit that file, run it, then run the checker). Every slide and every detail slide must cite a page, and the checker fails if one does not.
 
 - Keys: left and right move between slides, down and up open and close the detail slides, N shows speaker notes (hidden by default), A switches 16:9 and 4:3, F is full screen, O is the printable outline.
 - Deep links: `#/slides/tasks?slide=3&extra=2` opens slide 3, detail slide 2. Add `&outline=1` for the outline.
-- The pair-projects deck is not built yet. It waits for the review of `PROJECTS-REVIEW.md`.
+- A pair-projects deck for the 8-project structure is not built; the user is presenting Plan B instead.
 
 ## Add or fix a Q&A
 

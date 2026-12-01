@@ -79,7 +79,25 @@ item("t3-graph-temp","3","Review the Play: graph temperature against depth",5,"M
 item("t3-graph-light","3","Review the Play: graph light against depth",5,"Made on a computer with light across the bottom and depth up the side, from float data that covers every required depth.",["float-sensors"],"float",[c(53,T3,find="graph light")])
 item("t3-fallback","3","Fallback: graph MATE's data instead",10,"If there is no float or it fails to communicate, ask for MATE data and graph both for 5 points each. You forfeit the points for sending packets, taking readings and graphing your own data.",["float-sensors"],"float",[c(53,T3,find="forfeit the opportunity")],detail="5 for each graph")
 # ---- outside the three tasks
-item("x-size","extra","Size and weight score",60,"Up to 30 for total size under 100 cm and 30 for weight under 6 kg. Measured before each run at the World Championship.",["frame","scoring"],"rov",[c(24,"Size and Weight Restrictions",find="100.1 to 130 cm")],detail="30 size plus 30 weight")
+item("x-size","extra","Size score",30,"Total of length, width and height with everything attached. Under 100 cm earns 30, then 10, 5, 0. Measured before each run at the World Championship.",["frame","scoring"],"rov",[c(24,"Size and Weight Restrictions",find="100.1 to 130 cm")],detail="30 under 100 cm total")
+item("x-weight","extra","Weight score",30,"Weight in air of the ROV with all tools. Under 6 kg earns 30, then 10, 5, 0. The tether, topside box, float and removable independent sensors are left out.",["frame","scoring"],"rov",[c(24,"Size and Weight Restrictions",find="6.01 - 10 kg")],detail="30 under 6 kg")
 item("x-org","extra","Organizational and operational effectiveness",10,"Teamwork, communication, project management, problem solving and system design and control, scored on a rubric posted by March 1, 2027.",["scoring"],"team",[c(24,"Product Demonstration",find="posted by March 1, 2027")])
 item("x-jsea","extra","JSEA presented at the station",5,"Give the product demonstration judges your JSEA before setup. No JSEA means no run.",["safety","documentation"],"team",[c(57,"2.1 Jobsite Safety and Environment Analysis",find="5 points on their product demonstration")])
+
+SO = "Scoring Overview"
+item("x-review","extra","Initial safety and documentation review",20,"Safety inspectors review the documents sent before the event, and violations must be answered.",["safety","documentation","scoring"],"team",[c(6,SO,find="Initial Safety and Documentation Review"),c(60,"2.2 Safety Pre-Inspection",find="This inspection will be worth 20")])
+item("x-workmanship","extra","Safety and workmanship inspection",50,"One workmanship inspection, 5 to 10 points lost per issue. Safety is pass or fail with three tries.",["safety","scoring"],"team",[c(6,SO,find="Safety and Workmanship Inspection"),c(66,"2.3.2 Safety Inspection Points",find="5 to 10 points per issue")])
+item("x-jsea-review","extra","JSEA review",10,"The JSEA is reviewed as part of the safety scoring.",["safety","documentation","scoring"],"team",[c(6,SO,find="Jobsite Safety and Environment Analysis"),c(57,"2.1 Jobsite Safety and Environment Analysis",find="describes job tasks")])
+item("x-tech","extra","Technical documentation",100,"25 pages including the SID. Judged by professionals. No AI writing it.",["documentation","scoring"],"team",[c(6,SO,find="Technical documentation"),c(96,"4.2 Technical Documentation",find="limited to 25 pages")])
+item("x-pres","extra","Engineering presentation",100,"15 minutes plus up to 15 minutes of questions, every student ready. No slide shows.",["documentation","scoring"],"team",[c(6,SO,find="Engineering presentations"),c(96,"4.3 Engineering Presentation",find="15 minutes to deliver")])
+item("x-market","extra","Marketing display",60,"Digital copy due May 20, then a printed display of at most 36 by 48 inches at the event.",["documentation","scoring"],"team",[c(6,SO,find="Marketing displays"),c(99,"4.4 Marketing Display",find="submit a digital copy")])
+item("x-spec","extra","Company spec sheet",20,"One page snapshot of the company and the ROV.",["documentation","scoring"],"team",[c(6,SO,find="Company Spec Sheet"),c(94,"4.1 Company Spec Sheet",find="Total student-hours")])
+item("x-csr","extra","Corporate responsibility",20,"Optional outreach document: education, community, environment, knowledge sharing.",["documentation","scoring"],"team",[c(6,SO,find="Corporate Responsibility"),c(100,"4.5 Corporate Responsibility",find="up to 20 points")])
+
+# fields the plans need: per-profile float steps count twice, penalties and fallbacks are not points to win, and flags
+for e in K:
+    if e["id"] in ("t3-profile","t3-send","t3-hold","t3-readings"): e["per_profile"] = True
+    if e["id"] in ("t3-bottom","t3-fallback"): e["counts"] = False
+    if e["id"] == "t2-3-ai": e["flag"] = "Uses AI to make the predicted-path graphic. Check school policy before the class does this step."
+    if e["id"] == "t3-plan": e["flag"] = "The manual words this as a document that shows a buoyancy engine. Ask MATE how a float without one is scored."
 write("tasks.json", K)

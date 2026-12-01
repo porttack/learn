@@ -209,4 +209,54 @@ d3.slide("bullets", "Careful with 'Note for 2027'", bullets=["MATE labels carrie
          cite=kc("chg-ELEC-009R") + kc("chg-ELEC-022R"))
 d3.slide("bullets", "See every change", bullets=[{"text": "What changed, rule by rule", "to": "/changes"}, {"text": "The tasks deck", "to": "/slides/tasks"}, {"text": "The subsystems deck", "to": "/slides/subsystems"}], notes="The What Changed page lists every rule ID with its status.", cite=kc("chg-total"))
 DECKS.append(d3.d)
+
+# =========================================================================== DECK 4: Plan B (the teacher's plan), built from plans/plan-b.json
+PB = json.loads((HERE / "plans" / "plan-b.json").read_text())
+PBD = [e for e in PB if e["kind"] == "design"]; ic4 = lambda *ids: sum((ic(x) for x in ids), [])
+PBA = {e["item"]: e for e in PB if e["kind"] == "assignment"}; PBE = [e for e in PB if e["kind"] == "evidence"]; PBG = [e for e in PB if e["kind"] == "gap"]
+d4 = Deck("planb", "Plan B: the work in 13 designs", "How the work divides, what the manual says about each design, and what the plan leaves out.")
+ITEMS4 = [e for e in TASKS.values() if e["kind"] == "item" and e.get("counts", True)]
+P4 = lambda e: e["points"] * (2 if e.get("per_profile") else 1)
+TOTAL4 = sum(P4(e) for e in ITEMS4)
+def prim(code): return [e for e in ITEMS4 if PBA.get(e["id"], {}).get("primary") == code]
+PTS = {d["code"]: sum(P4(e) for e in prim(d["code"])) for d in PBD}
+MAPPED4 = sum(PTS.values()); ENG = sum(P4(TASKS[i]) for i in ("x-tech", "x-pres", "x-market", "x-spec", "x-csr"))
+assert (TOTAL4, MAPPED4, ENG) == (800, 730, 300), (TOTAL4, MAPPED4, ENG)
+def design_slide(code):
+    d = next(x for x in PBD if x["code"] == code); steps = sorted(prim(code), key=lambda e: -P4(e)); ev = [e for e in PBE if e["design"] == code]
+    bullets = [f"{PTS[code]} points first-listed, in {len(steps)} step{'s' if len(steps) != 1 else ''}" if steps else "Supports other designs; no steps of its own"]
+    bullets += [f'{P4(e)}: {e["name"].split(": ", 1)[-1]}' for e in steps[:3]]
+    notes = (("Summary: " + d["summary"] + "\n") if d.get("summary") else "") + "Scope: " + d["scope"]
+    cites = sum((copy.deepcopy(e["cite"]) for e in steps[:2]), []) or copy.deepcopy(ev[0]["cite"])
+    down = [dn(d4, "bullets", f'{code}: what the manual says ({i + 1} of {len(ev)})', bullets=[e["text"]], cite=copy.deepcopy(e["cite"])) for i, e in enumerate(ev)]
+    d4.slide("bullets", f'{code} {d["name"]}', sub="Plan B", bullets=bullets, notes=notes, cite=cites, down=down)
+d4.slide("title", "Plan B: the work in 13 designs", sub="How the work divides, and what the manual says about each part", cite=tc("tbl-points"),
+         notes="One view of the work, for thinking and presenting. The points, weights and sizes come from the 2027 manual. How the steps are grouped into designs is a judgment, not a rule of the manual. Press the down arrow on a design to see what the manual says about it.")
+d4.slide("bullets", "At a glance", bullets=["13 designs", f"{MAPPED4} of {TOTAL4} itemized points sit with a first-listed design", f"{ENG} of 805 points are engineering and communication", "70 points have no design yet"],
+         notes="The itemized points add to 800 against the manual's stated 805. The whole 5 point gap is in Task 1, whose steps add to 120 against a stated 125. The 70 points with no design are the workmanship inspection (50) and corporate responsibility (20).",
+         cite=tc("tbl-points") + ic4("x-workmanship", "x-csr"))
+d4.slide("bullets", "The shape of it", bullets=["ROV: physical, electrical, software", "Float: physical, electrical, software", "Cameras, tools and connections", "Tactics, company and marketing, dry-land analysis"],
+         notes="Plan B splits the ROV and the float each into physical, electrical and software designs, then adds designs for vision, specialty tools and connections, and three that cover the team side: tactics, company and marketing, and dry-land analysis.",
+         cite=tc("tbl-stations"))
+d4.slide("section", "The ROV", sub="B1 to B4", notes="Physical design and BOM, the primary manipulator, electrical design, and software.", cite=tc("tbl-stations"))
+for code in ("B1", "B2", "B3", "B4"): design_slide(code)
+d4.slide("section", "The float", sub="B5 to B7", notes="Physical, electrical and software, feeding one float document.", cite=ic4("task-3"))
+for code in ("B5", "B6", "B7"): design_slide(code)
+d4.slide("section", "Cameras, tools and connections", sub="B8, B12, B13", notes="The pieces the ROV designs keep needing: what the cameras can show, the tools for the breaker, the leveling tees and the dropped tool, and every connection.", cite=tc("tbl-stations"))
+for code in ("B8", "B12", "B13"): design_slide(code)
+d4.slide("section", "The team side", sub="B9 to B11", notes="Tactics, company and marketing, and the dry-land analysis software.", cite=tc("tbl-points"))
+for code in ("B9", "B10", "B11"): design_slide(code)
+bars = sorted(PBD, key=lambda x: -PTS[x["code"]])
+d4.slide("bullets", "Where the points fall", sub="First-listed points by design", bullets=[f'{PTS[x["code"]]}: {x["code"]} {x["name"]}' for x in bars[:6]] + ["The rest are smaller, or support others"],
+         notes="Counts each step once, under the design listed first. B6 and B13 have no steps of their own, because the float battery work is scored under B5 and B7, and the connection steps are scored under B2. " + "; ".join(f'{x["code"]} {PTS[x["code"]]}' for x in bars),
+         cite=tc("tbl-points") + ic4("x-tech", "x-pres"))
+top = sorted(ITEMS4, key=lambda e: (-P4(e), e["name"]))[:6]
+d4.slide("bullets", "The biggest steps", sub="From the manual's own point values", bullets=[f'{P4(e)}: {e["name"].split(": ", 1)[-1]}' for e in top],
+         notes="Autonomy doubles three of these: species identification, cargo docking and surfacing after losing communications are worth 20 when the program does the work and 10 or less when done by hand.", cite=sum((copy.deepcopy(e["cite"]) for e in top[:3]), []))
+d4.slide("bullets", "What this plan leaves out", sub="A list to think with", bullets=["Workmanship inspection: 50 points", "Corporate responsibility: 20 points", "Room organization and practice props", "Fluid power quiz, deck jobs, simulator, rubrics, regional rules"],
+         notes="; ".join(g["name"] + ": " + g["note"] for g in PBG), cite=copy.deepcopy(PBG[0]["cite"]) + copy.deepcopy(PBG[1]["cite"]),
+         down=[dn(d4, "bullets", g["name"], bullets=[g["note"]], cite=copy.deepcopy(g["cite"])) for g in PBG])
+d4.slide("bullets", "Try it with your numbers", bullets=[{"text": "Plan the work: people, hours, who does what", "to": "/plan"}, {"text": "Plan B in full", "to": "/plans/b"}, {"text": "Tasks and points", "to": "/tasks"}],
+         notes="The planner takes the team's own size and hours and the students' own estimates. Nothing is saved, and the plan lives in the page address.", cite=tc("tbl-task-points"))
+DECKS.append(d4.d)
 write("decks.json", DECKS)

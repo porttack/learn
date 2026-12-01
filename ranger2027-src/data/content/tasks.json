@@ -704,7 +704,8 @@
     "section": "Task 2.3 Video Review",
     "find": "four estimated points"
    }
-  ]
+  ],
+  "flag": "Uses AI to make the predicted-path graphic. Check school policy before the class does this step."
  },
  {
   "id": "t2-4-dock",
@@ -871,7 +872,8 @@
     "rule": "DOC-004"
    }
   ],
-  "confidence": "low"
+  "confidence": "low",
+  "flag": "The manual words this as a document that shows a buoyancy engine. Ask MATE how a float without one is scored."
  },
  {
   "id": "t3-checkin",
@@ -912,7 +914,8 @@
     "find": "breaking the surface once again"
    }
   ],
-  "points_detail": "10 with a buoyancy engine, 5 with another mechanism, per profile"
+  "points_detail": "10 with a buoyancy engine, 5 with another mechanism, per profile",
+  "per_profile": true
  },
  {
   "id": "t3-send",
@@ -933,7 +936,8 @@
     "find": "at least 10 data packets"
    }
   ],
-  "points_detail": "5 per profile"
+  "points_detail": "5 per profile",
+  "per_profile": true
  },
  {
   "id": "t3-hold",
@@ -961,7 +965,8 @@
     "find": "entirely new 30 second period"
    }
   ],
-  "points_detail": "5 per profile"
+  "points_detail": "5 per profile",
+  "per_profile": true
  },
  {
   "id": "t3-readings",
@@ -982,7 +987,8 @@
     "find": "within 2.0"
    }
   ],
-  "points_detail": "5 per profile"
+  "points_detail": "5 per profile",
+  "per_profile": true
  },
  {
   "id": "t3-bottom",
@@ -1003,7 +1009,8 @@
     "find": "Companies can only get one penalty"
    }
   ],
-  "points_detail": "-5 per profile"
+  "points_detail": "-5 per profile",
+  "counts": false
  },
  {
   "id": "t3-graph-temp",
@@ -1070,15 +1077,16 @@
     "find": "forfeit the opportunity"
    }
   ],
-  "points_detail": "5 for each graph"
+  "points_detail": "5 for each graph",
+  "counts": false
  },
  {
   "id": "x-size",
   "kind": "item",
   "task": "extra",
-  "name": "Size and weight score",
-  "points": 60,
-  "success": "Up to 30 for total size under 100 cm and 30 for weight under 6 kg. Measured before each run at the World Championship.",
+  "name": "Size score",
+  "points": 30,
+  "success": "Total of length, width and height with everything attached. Under 100 cm earns 30, then 10, 5, 0. Measured before each run at the World Championship.",
   "tags": [
    "frame",
    "scoring"
@@ -1092,7 +1100,29 @@
     "find": "100.1 to 130 cm"
    }
   ],
-  "points_detail": "30 size plus 30 weight"
+  "points_detail": "30 under 100 cm total"
+ },
+ {
+  "id": "x-weight",
+  "kind": "item",
+  "task": "extra",
+  "name": "Weight score",
+  "points": 30,
+  "success": "Weight in air of the ROV with all tools. Under 6 kg earns 30, then 10, 5, 0. The tether, topside box, float and removable independent sensors are left out.",
+  "tags": [
+   "frame",
+   "scoring"
+  ],
+  "vehicle": "rov",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 24,
+    "section": "Size and Weight Restrictions",
+    "find": "6.01 - 10 kg"
+   }
+  ],
+  "points_detail": "30 under 6 kg"
  },
  {
   "id": "x-org",
@@ -1132,6 +1162,224 @@
     "printed_page": 57,
     "section": "2.1 Jobsite Safety and Environment Analysis",
     "find": "5 points on their product demonstration"
+   }
+  ]
+ },
+ {
+  "id": "x-review",
+  "kind": "item",
+  "task": "extra",
+  "name": "Initial safety and documentation review",
+  "points": 20,
+  "success": "Safety inspectors review the documents sent before the event, and violations must be answered.",
+  "tags": [
+   "safety",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Initial Safety and Documentation Review"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 60,
+    "section": "2.2 Safety Pre-Inspection",
+    "find": "This inspection will be worth 20"
+   }
+  ]
+ },
+ {
+  "id": "x-workmanship",
+  "kind": "item",
+  "task": "extra",
+  "name": "Safety and workmanship inspection",
+  "points": 50,
+  "success": "One workmanship inspection, 5 to 10 points lost per issue. Safety is pass or fail with three tries.",
+  "tags": [
+   "safety",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Safety and Workmanship Inspection"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 66,
+    "section": "2.3.2 Safety Inspection Points",
+    "find": "5 to 10 points per issue"
+   }
+  ]
+ },
+ {
+  "id": "x-jsea-review",
+  "kind": "item",
+  "task": "extra",
+  "name": "JSEA review",
+  "points": 10,
+  "success": "The JSEA is reviewed as part of the safety scoring.",
+  "tags": [
+   "safety",
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Jobsite Safety and Environment Analysis"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 57,
+    "section": "2.1 Jobsite Safety and Environment Analysis",
+    "find": "describes job tasks"
+   }
+  ]
+ },
+ {
+  "id": "x-tech",
+  "kind": "item",
+  "task": "extra",
+  "name": "Technical documentation",
+  "points": 100,
+  "success": "25 pages including the SID. Judged by professionals. No AI writing it.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Technical documentation"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.2 Technical Documentation",
+    "find": "limited to 25 pages"
+   }
+  ]
+ },
+ {
+  "id": "x-pres",
+  "kind": "item",
+  "task": "extra",
+  "name": "Engineering presentation",
+  "points": 100,
+  "success": "15 minutes plus up to 15 minutes of questions, every student ready. No slide shows.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Engineering presentations"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 96,
+    "section": "4.3 Engineering Presentation",
+    "find": "15 minutes to deliver"
+   }
+  ]
+ },
+ {
+  "id": "x-market",
+  "kind": "item",
+  "task": "extra",
+  "name": "Marketing display",
+  "points": 60,
+  "success": "Digital copy due May 20, then a printed display of at most 36 by 48 inches at the event.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Marketing displays"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 99,
+    "section": "4.4 Marketing Display",
+    "find": "submit a digital copy"
+   }
+  ]
+ },
+ {
+  "id": "x-spec",
+  "kind": "item",
+  "task": "extra",
+  "name": "Company spec sheet",
+  "points": 20,
+  "success": "One page snapshot of the company and the ROV.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Company Spec Sheet"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 94,
+    "section": "4.1 Company Spec Sheet",
+    "find": "Total student-hours"
+   }
+  ]
+ },
+ {
+  "id": "x-csr",
+  "kind": "item",
+  "task": "extra",
+  "name": "Corporate responsibility",
+  "points": 20,
+  "success": "Optional outreach document: education, community, environment, knowledge sharing.",
+  "tags": [
+   "documentation",
+   "scoring"
+  ],
+  "vehicle": "team",
+  "cite": [
+   {
+    "doc": "m2027",
+    "printed_page": 6,
+    "section": "Scoring Overview",
+    "find": "Corporate Responsibility"
+   },
+   {
+    "doc": "m2027",
+    "printed_page": 100,
+    "section": "4.5 Corporate Responsibility",
+    "find": "up to 20 points"
    }
   ]
  }

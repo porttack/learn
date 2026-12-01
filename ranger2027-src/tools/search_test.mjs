@@ -50,20 +50,34 @@ ok(lib.items.filter((i) => i.type === "qa").length >= 300, "300+ Q&As");
 const noPage = lib.items.filter((i) => i.type !== "project" && i.type !== "section" && i.type !== "design" && !(i.cite || []).length);
 ok(noPage.length === 0, `every item has a citation (${noPage.length} without)`);
 ok(!JSON.stringify(lib.items).includes('"find"'), "no checker-only find phrases shipped");
-// the 12-design option page: designs, steps and props are all present and findable
-ok(lib.search("catch tool").some((i) => i.id === "design-5"), '"catch tool" finds design 5');
-ok(lib.search("rotary tool breaker").some((i) => i.id === "design-4"), '"rotary tool breaker" finds design 4');
-// breakdown data: needs lists have no loops, steps add up to the manual's totals (Task 1 is 120 against a stated 125)
-const bd = JSON.parse((await import("node:fs")).readFileSync(new URL("../src/data/data.json", import.meta.url), "utf8")).breakdown;
-const D = Object.fromEntries(bd.filter((e) => e.kind === "design").map((e) => [e.number, e]));
-let loop = false; const st = {}; const visit = (n) => { if (st[n] === 1) loop = true; if (st[n]) return; st[n] = 1; D[n].depends_on.forEach(visit); st[n] = 2; }; Object.keys(D).forEach(visit);
-ok(Object.keys(D).length === 12 && !loop, "12 designs, and the 'needs' lists have no loops");
-const tot = (pre) => bd.filter((e) => e.kind === "row" && String(e.task).startsWith(pre)).reduce((a, r) => a + r.points * (r.per_profile ? 2 : 1), 0);
-ok(tot("1.") === 120 && tot("2.") === 155 && tot("3") === 70 && tot("Size") === 60, `step points: Task 1 ${tot("1.")}, Task 2 ${tot("2.")}, Task 3 ${tot("3")}, size and weight ${tot("Size")}`);
-ok(bd.filter((e) => e.kind === "row" || e.kind === "prop").every((e) => e.designs.every((n) => D[n])), "every step and prop names real designs");
+// Plan B: designs are findable, the plan reads the shared scored items, and the numbers reconcile with the manual
+ok(lib.search("specialty tools").some((i) => i.id === "b:B12"), '"specialty tools" finds Plan B design B12');
+ok(lib.search("company and marketing").some((i) => i.id === "b:B10"), '"company and marketing" finds Plan B design B10');
+ok(lib.search("float electrical battery fuse").some((i) => i.id === "b:B6"), '"float electrical battery fuse" finds B6');
+const dd = JSON.parse((await import("node:fs")).readFileSync(new URL("../src/data/data.json", import.meta.url), "utf8"));
+const itemsT = dd.tasks.filter((t) => t.kind === "item" && t.counts !== false);
+const P = (it) => it.points * (it.per_profile ? 2 : 1);
+const total = itemsT.reduce((a, i) => a + P(i), 0);
+const byTask = (pre) => itemsT.filter((e) => String(e.task).startsWith(pre)).reduce((a, i) => a + P(i), 0);
+ok(byTask("1.") === 120 && byTask("2.") === 155 && byTask("3") === 70 && byTask("extra") === 455, `itemized points: Task 1 ${byTask("1.")}, Task 2 ${byTask("2.")}, Task 3 ${byTask("3")}, outside the tasks ${byTask("extra")}`);
+ok(total === 800 && 805 - total === 5, `itemized total ${total}; the manual states 805, so the whole gap (5) is Task 1's 120 against its stated 125`);
+const it = dd.plan, D = it.filter((e) => e.kind === "design"), As = it.filter((e) => e.kind === "assignment"), ids = new Set(D.map((e) => e.id));
+ok(D.length === 13 && D.every((d) => d.id === d.code), "13 designs, B1 to B13");
+ok(As.every((e) => itemsT.some((t) => t.id === e.item) && ids.has(e.primary) && e.supporting.every((x) => ids.has(x)) && !e.supporting.includes(e.primary)), "every assignment names a real scored item and real designs");
+ok(new Set(As.map((e) => e.item)).size === As.length, "no item assigned twice");
+const mp = As.reduce((a, e) => a + P(itemsT.find((t) => t.id === e.item)), 0);
+ok(mp === 730, `${mp} of ${total} points have a primary design (730 expected)`);
+const left = itemsT.filter((t) => !As.some((e) => e.item === t.id)).map((t) => t.id).sort().join(",");
+ok(left === "x-csr,x-workmanship", `the only scored items with no design are corporate responsibility and workmanship (${left})`);
+const ev = it.filter((e) => e.kind === "evidence");
+ok(D.every((d) => ev.filter((e) => e.design === d.id).length >= 3), "every design has at least 3 lines of manual evidence");
+ok(ev.every((e) => e.cite && e.cite.length), `all ${ev.length} evidence lines cite a page`);
+ok(it.filter((e) => e.kind === "gap").length === 7 && it.filter((e) => e.kind === "gap").every((g) => g.cite.length), "7 'what this plan leaves out' items, each cited");
+ok(it.filter((e) => e.kind === "unassigned").map((e) => e.name).join("|") === "Room organization and inventory|Practice props", "the two items you named as unassigned");
+ok(!JSON.stringify(dd).includes("Plan A") && !JSON.stringify(dd).includes("Option A"), "no Plan A or Option A text left in the shipped data");
 // slide decks: three decks, every slide and detail slide cites a page, no checker-only fields
 const decks = (await server.ssrLoadModule("/src/slides.jsx")) && JSON.parse((await import("node:fs")).readFileSync(new URL("../src/data/data.json", import.meta.url), "utf8")).decks;
-ok(decks.length === 3, "3 slide decks: " + decks.map((d) => d.id).join(", "));
+ok(decks.length === 4, "4 slide decks: " + decks.map((d) => d.id).join(", "));
 const slides = decks.flatMap((d) => d.slides.flatMap((x) => [x, ...(x.down || [])]));
 ok(slides.every((x) => x.cite && x.cite.length), `every one of ${slides.length} slides and detail slides cites a page`);
 ok(!JSON.stringify(decks).includes('"find"'), "no checker-only find phrases in the decks");

@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { SlidesIndex, DeckPage } from "./slides.jsx";
 import { PlanPage } from "./plan.jsx";
+import { PlanDetail } from "./plans.jsx";
 import { SearchPage, GroupPage, TopicPage, ItemPage, RulesPage, TasksPage, ChangesPage, ProjectsPage, ProjectDetail, GlossaryPage, TablesPage, AboutPage, NotFound } from "./pages.jsx";
 
 const NAV = [
-  ["/", "Search", true], ["/rov", "ROV"], ["/float", "Float"], ["/team", "Team"], ["/projects", "Projects"], ["/plan", "Plan the work"],
+  ["/", "Search", true], ["/rov", "ROV"], ["/float", "Float"], ["/team", "Team"], ["/projects", "Projects"], ["/plan", "Plan the work"], ["/plans/b", "Plan B"],
   ["/tasks", "Tasks and points"], ["/rules", "Rules"], ["/changes", "What changed"], ["/slides", "Slides"], ["/glossary", "Glossary"], ["/tables", "Tables"], ["/about", "About"],
 ];
 
@@ -47,6 +48,9 @@ export default function App() {
           <Route path="/tasks" element={<TasksPage />} />
           <Route path="/changes" element={<ChangesPage />} />
           <Route path="/plan" element={<PlanPage />} />
+          <Route path="/plans/b" element={<PlanDetail />} />
+          <Route path="/plans" element={<Navigate to="/plans/b" replace />} />
+          <Route path="/plans/a" element={<Navigate to="/plans/b" replace />} />
           <Route path="/breakdown" element={<Navigate to="/plan" replace />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:n" element={<ProjectDetail />} />
