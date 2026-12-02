@@ -94,7 +94,8 @@ permalink: /stl/
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+    "lz-string": "https://cdn.jsdelivr.net/npm/lz-string@1.5.0/+esm"
   }
 }
 </script>
@@ -211,6 +212,7 @@ import { ThreeMFLoader } from "three/addons/loaders/3MFLoader.js";
 import { unzipSync, strFromU8 } from "three/addons/libs/fflate.module.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { findRefs, collectFiles, fetchGitHubFile } from "/assets/js/scad-deps.js";
+import LZString from "lz-string";
 
 const $ = (id) => document.getElementById(id);
 const EXT = /\.(stl|3mf|scad|svg)$/i, MAX_UPLOAD = 50 * 1024 * 1024;
@@ -731,6 +733,11 @@ function showFile(path, buf, o = {}) {
       const lab = document.createElement("label"), cb = Object.assign(document.createElement("input"), { type: "checkbox", checked: wire });
       cb.onchange = () => { wire = cb.checked; applyWire(); };
       lab.append(cb, " Wireframe"); add(lab);
+      if (ext === "stl") {
+        const cv = Object.assign(document.createElement("button"), { textContent: "Convert to OpenSCAD", title: "Recover OpenSCAD code from this mesh (a starting point to edit, not a perfect copy)" });
+        cv.onclick = () => convertToScad(path, buf, o);
+        add(cv);
+      }
     }
   } catch (e) {
     $("scad").hidden = false; clearModel(); draw();
@@ -840,6 +847,97 @@ function renderScad(code, path, info, tg, slot, fetchFile) {
     }
     w.postMessage({ code, ...extra });
   })();
+}
+
+// ---- STL to OpenSCAD: recover code from a mesh, render it, and measure how close it is ----
+function askWorker(url, msg, transfer) {
+  return new Promise((res, rej) => {
+    const w = new Worker(url, { type: "module" });
+    w.onmessage = (e) => { w.terminate(); e.data.error ? rej(new Error(e.data.error)) : res(e.data); };
+    w.onerror = () => { w.terminate(); rej(new Error("A helper could not start in this browser.")); };
+    w.postMessage(msg, transfer);
+  });
+}
+function renderOnce(code) {
+  return new Promise((res, rej) => {
+    const w = new Worker("/openscad/worker.js", { type: "module" });
+    scadWorker = w;
+    const t = setTimeout(() => { w.terminate(); rej(new Error("OpenSCAD took more than a minute to render the result.")); }, 60000);
+    w.onmessage = (e) => { clearTimeout(t); w.terminate(); scadWorker = null; e.data.ok ? res(e.data.stl) : rej(new Error((e.data.log || []).join("\n") || "OpenSCAD made no model from the result.")); };
+    w.onerror = () => { clearTimeout(t); rej(new Error("The OpenSCAD engine failed to load.")); };
+    w.postMessage({ code });
+  });
+}
+async function convertToScad(path, buf, o) {
+  stopRender();
+  const my = job, base = path.split("/").pop().replace(/\.stl$/i, "");
+  const bar = $("bar"), span = (t) => Object.assign(document.createElement("span"), { textContent: t });
+  const say = (t) => { $("empty").hidden = false; $("empty").textContent = t; status(t); };
+  const back = Object.assign(document.createElement("button"), { className: "secondary", textContent: "Back to the STL" });
+  back.onclick = () => showFile(path, buf, o);
+  try {
+    say("Looking for flat layers and round holes...");
+    const r = await askWorker("/assets/js/stl-to-scad-worker.js", { op: "convert", buf: buf.slice(0), name: base });
+    if (job !== my) return;
+    // Try each way of writing it, tidiest first, and keep the first that matches well (or the best one).
+    let best = null, tried = [];
+    for (const [k, cand] of r.candidates.entries()) {
+      if (cand.mode === "polyhedron" && best && best.c.iou != null && best.c.iou >= 0.9) break;   // an editable version is close enough: keep it
+      say(`Rendering version ${k + 1} of ${r.candidates.length} (${cand.mode === "layers" ? "stacked layers" : cand.mode === "bored" ? "layers and side holes" : cand.mode === "tilted" ? "tilted plate" : "exact polyhedron"}) to check it...`);
+      let stl, c;
+      try { stl = await renderOnce(cand.code); } catch (e) { tried.push(`${cand.mode}: ${e.message}`); if (job !== my) return; continue; }
+      if (job !== my) return;
+      say("Comparing it with your file...");
+      c = await askWorker("/assets/js/stl-to-scad-worker.js", { op: "compare", a: buf.slice(0), b: stl.slice(0) });
+      if (job !== my) return;
+      tried.push(`${cand.mode} ${c.iou == null ? "(no score)" : Math.round(c.iou * 1000) / 10 + "%"}`);
+      if (!best || (c.iou != null && (best.c.iou == null || c.iou > best.c.iou + 0.005))) best = { cand, stl, c };
+      if (c.iou == null || c.iou >= 0.97) break;
+    }
+    if (!best) throw new Error("None of the versions could be rendered. " + tried.join("; "));
+    Object.assign(r, best.cand, { notes: r.notes });
+    const stl = best.stl, c = best.c;
+    if (best.cand.mode === "polyhedron" && r.candidates.length > 1) r.notes = [...r.notes, "The editable versions did not match well enough (" + tried.slice(0, -1).join(", ") + "), so this is the exact polyhedron."];
+    $("empty").hidden = true;
+    const group = new THREE.Group(), res = meshFromStl(stl), orig = meshFromStl(buf);
+    orig.material = new THREE.MeshStandardMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.35, depthWrite: false }); orig.visible = false;
+    group.add(res, orig);
+    setModel(group, "OpenSCAD works in millimeters.");
+    const pct = c.iou == null ? null : Math.round(c.iou * 1000) / 10;
+    const how = r.mode === "layers" ? `${r.layers} piece${r.layers === 1 ? "" : "s"} (outlines standing over a range of heights, with the inner ones cut out of the outer)`
+      : r.mode === "bored" ? `a stack of ${r.layers} layer${r.layers === 1 ? "" : "s"} with ${r.bores} round hole${r.bores === 1 ? "" : "s"} drilled through it sideways`
+      : r.mode === "tilted" ? `a stepped block (${r.layers} layer${r.layers === 1 ? "" : "s"}), a tilted plate and ${r.bores} round bore${r.bores === 1 ? "" : "s"} along its normal`
+      : "polyhedron (every triangle)";
+    const fmt = (v) => (Math.round(v * 10) / 10).toLocaleString();
+    const lines = [`Converted to OpenSCAD as ${how}.`,
+      pct == null ? "Match score not shown: the mesh is not watertight, so inside and outside cannot be told apart." : `Match with your file: ${pct}%` + (pct < 90 ? " (low: treat this only as a rough start)" : ""),
+      `Volume ${fmt(c.volumeB)} mm3 against ${fmt(c.volumeA)} mm3. Largest edge of the box differs by ${(Math.round(c.bboxDiff * 100) / 100)} mm.`, ...r.notes];
+    $("scad").textContent = r.code; $("scad").hidden = true;
+    bar.replaceChildren(Object.assign(document.createElement("b"), { textContent: base + ".scad" }), span("converted from the STL"), span(pct == null ? "no score" : `match ${pct}%`));
+    const tg = Object.assign(document.createElement("button"), { className: "secondary", textContent: "Show code" });
+    tg.onclick = () => { $("scad").hidden = !$("scad").hidden; tg.textContent = $("scad").hidden ? "Show code" : "Show model"; };
+    const lab = document.createElement("label"), cb = Object.assign(document.createElement("input"), { type: "checkbox" });
+    cb.onchange = () => { orig.visible = cb.checked; draw(); };
+    lab.append(cb, " Show your original in blue");
+    const dl = Object.assign(document.createElement("button"), { textContent: "Download .scad" });
+    dl.onclick = () => { const u = URL.createObjectURL(new Blob([r.code], { type: "text/plain" })); Object.assign(document.createElement("a"), { href: u, download: base + ".scad" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+    bar.append(tg, lab, dl);
+    if (r.exactCode) {
+      const ex = Object.assign(document.createElement("button"), { className: "secondary", textContent: "Download exact polyhedron", title: "Every triangle of your file as OpenSCAD code: exact, but only a mesh, not editable dimensions" });
+      ex.onclick = () => { const u = URL.createObjectURL(new Blob([r.exactCode], { type: "text/plain" })); Object.assign(document.createElement("a"), { href: u, download: base + "-polyhedron.scad" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+      bar.append(ex);
+    }
+    const enc = LZString.compressToEncodedURIComponent(r.code);
+    if (enc.length < 60000) bar.append(Object.assign(document.createElement("a"), { className: "btn", href: "/openscad/#code=" + enc, target: "_blank", rel: "noopener", textContent: "Open in OpenSCAD" }));
+    bar.append(back);
+    status(lines.join(" "));
+    const note = $("sizenote"); note.textContent = lines.join("  ");
+    $("sizepanel").hidden = false;
+  } catch (e) {
+    $("empty").hidden = true;
+    status("Could not convert: " + e.message);
+    bar.append(span("Could not convert: " + e.message));
+  }
 }
 
 // ---- history: the commits that changed one file ----
