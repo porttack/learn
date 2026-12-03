@@ -1,0 +1,957 @@
+{
+ "meta": {
+  "title": "Build Lab: teaching teamwork in a self-hosted Minecraft-style game",
+  "abbrev": "BLDLAB",
+  "source": "egaming_build_lab",
+  "base_url": "https://porttack.com/2026/12/02/egaming-build-lab.html",
+  "locator_kind": "unit",
+  "locator_url_template": "{base_url}",
+  "locator_titles": {
+   "1": "Norms first, game second",
+   "2": "Your own plot",
+   "3": "Working next door",
+   "4": "Blind Build, round one",
+   "5": "Blind Build, round two",
+   "6": "Exhibition one",
+   "7": "Written spec handoff",
+   "8": "Constraint build",
+   "9": "Critique rounds",
+   "10": "Consensus under a clock",
+   "11": "Revision, then exhibition two",
+   "12": "Flex",
+   "13": "Commands instead of hands",
+   "14": "Composing commands",
+   "15": "The seeded bug",
+   "16": "Explain it, then exhibition three",
+   "17": "Planning only",
+   "18": "Build day one",
+   "19": "Build day two and rehearsal",
+   "20": "Showcase",
+   "hs-mods": "High school: real Luanti mods",
+   "hs-server": "High school: student server administrator",
+   "short-format": "15-30 minute format (challenge bank)",
+   "sandbox": "Sandbox world",
+   "pilot": "Try it this week (50-minute pilot)"
+  },
+  "caveat": "First pass, written the same day as the draft post, from the post's own text and the two source PDFs. The plan has never been run, so every strength describes what the design is built to do and not what students were observed doing. Units are numbered 1-20 as in the post; 'hs-mods' and 'hs-server' are the high school appendix, 'short-format' the 15-30 minute challenge bank. Locators of [] on a few ELA entries mean the evidence is every session's worksheet or the cohort itself, not one unit.",
+  "alignment_log": [
+   {
+    "date": "2026-12-02",
+    "by": "Claude Sonnet 5.5",
+    "scope": "Every catalog in _standards/ was read against the post: castandards (6-8 and 9-12), csta2017 (levels 2 and 3A), csta2026 (middle school and the HS and specialty tracks searched for collaboration, licensing, documentation, version control), ca-ict-anchor (anchors and pathway C), casel, cde-tsel, ruler, via-character, ccss-ela, iste-digital-citizen, aasl-engage, apcsp, ngss, ccss-math.",
+    "note": "Checked and left out with no entries: unesco-ai-cfs, unesco-mil, ca-epc, ocean-decade and the MATE catalogs (nothing in the plan touches them). The source PDFs' HS California CS codes use CSTA's 3A numbering under a CA label: in the catalog 9-12.AP.15 is events, .16 decomposition, .19 licenses, .21 team roles, .22 documentation, where the PDFs cite .16 events, .17 decomposition, .20 licenses, .22 team roles, .23 documentation. This carrier follows the catalog. The PDFs' California Media Arts standards (MA:Cr, Pr, Re) and CCSS WHST codes have no catalog here, so they are not represented. The PDFs' CTE anchors 2.1, 2.2, 9.0, 9.6, 9.7 and 11.0 are checked against the catalog. 11.0 is a top-level anchor and is not claimed. 9.0 is represented through 9.2 and 9.7."
+   }
+  ]
+ },
+ "coverage": {
+  "castandards": {
+   "6-8.AP.18": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "The anchor standard for this plan. Units 8-11 give teams of four rotating assigned roles (Architect, Quartermaster, Timekeeper, Presenter) under a hard clock, and the capstone (17-20) repeats it with a published rubric. Unit 17 is planning only, and in unit 18 the Timekeeper's halfway check is the first time the timeline role has consequences. This is the part the standard asks for: splitting tasks and keeping to a shared timeline, not only dividing the building."
+   },
+   "6-8.AP.15": {
+    "locators": [
+     9,
+     11,
+     16
+    ],
+    "strength": "strong",
+    "note": "Unit 9 is a critique round with posted sentence starters. Unit 11 requires each team to point to which feedback note drove which revision, which is the standard's 'incorporate feedback' made checkable. Unit 16 has a second pair modify a working device, so the builder gets feedback from a real user of the device."
+   },
+   "6-8.IC.22": {
+    "locators": [
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Capstone teams are two merged competing teams (up to eight students), then the showcase puts the whole class's work into one shared museum. Collaboration with many contributors on one artifact, sized for the course's own scale."
+   },
+   "6-8.AP.13": {
+    "locators": [
+     7,
+     14,
+     17
+    ],
+    "strength": "partial",
+    "note": "Unit 7 has teams decompose a build into a written spec another team can execute, and unit 17 is a plan-only session before any building. Unit 14 plans a command sequence on paper first. The decomposition is of a build, not of a program, until the Lua units."
+   },
+   "6-8.AP.10": {
+    "locators": [
+     7,
+     14
+    ],
+    "strength": "partial",
+    "note": "The paper spec in unit 7 and the paper command sequence in unit 14 are algorithms written before any machine runs them, and unit 14 deliberately gives the writer a literal-minded machine reader. No flowcharts or pseudocode notation is taught."
+   },
+   "6-8.AP.17": {
+    "locators": [
+     15
+    ],
+    "strength": "partial",
+    "note": "The seeded bug in unit 15 forces systematic debugging, and the four named failure modes (port.A, = vs ==, missing end, mem not surviving a restart) are a checklist. It stops short of the standard's 'range of test cases' unless the teacher adds explicit test presses (for example, the counter on press 1, 2 and 3)."
+   },
+   "6-8.AP.19": {
+    "locators": [
+     14,
+     16
+    ],
+    "strength": "partial",
+    "note": "In unit 16 a pair explains a working device to another pair who must modify it. The explanation is the assessment, and it is documentation in spoken form. Nothing is written down for the next reader unless the teacher adds that."
+   },
+   "6-8.AP.12": {
+    "locators": [
+     13,
+     14,
+     15
+    ],
+    "strength": "related",
+    "note": "The Luacontroller programs are event-driven with simple conditionals and a timer (units 13-15 build up to them). There are no nested loops and no compound conditions, so this touches the standard's topic without meeting it."
+   },
+   "6-8.AP.11": {
+    "locators": [
+     15
+    ],
+    "strength": "related",
+    "note": "The counter program stores a value in mem.count and updates it. A variable is used, but naming and what a name should say are not taught."
+   },
+   "6-8.IC.21": {
+    "locators": [
+     1
+    ],
+    "strength": "related",
+    "note": "The unit 1 norms discussion (no comments on skill level) is about who gets pushed out of a shared online space. It is classroom culture more than a discussion of bias in the design of a technology."
+   },
+   "6-8.AP.14": {
+    "locators": [],
+    "checked": true,
+    "note": "Not covered. WorldEdit commands take arguments and the students call them, but nobody defines a procedure with parameters in this plan."
+   },
+   "6-8.IC.23": {
+    "locators": [],
+    "checked": true,
+    "note": "Not covered in the middle school units. Licensing appears only in the high school mod unit, where choosing a license is a real step."
+   },
+   "9-12.AP.15": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "The mod arc is built around events: register_on_joinplayer, register_on_placenode, register_on_dieplayer, node timers and ABMs (steps 4-5). Luacontroller events in the middle school version are the same idea at 3-8 lines."
+   },
+   "9-12.AP.21": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "The high school arc assigns rotating team roles (Maintainer, API, Behavior, QA and docs) with Git as the collaborative tool, and says merge conflicts are the soft-skills lesson. This is the anchor standard for the HS version."
+   },
+   "9-12.AP.19": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "Step 10 requires choosing a license and writing attribution for anything borrowed, so the standard is satisfied by a real decision rather than a worksheet on it."
+   },
+   "9-12.AP.16": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Step 7 splits a mod into multiple files with a shared table. The decomposition is real, though the standard's procedures/modules/classes vocabulary is only partly used."
+   },
+   "9-12.AP.17": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Multi-file mods with dofile and shared tables, and building on someone else's mod in step 1, are modular design. It is a thin version of the standard since a mod is small."
+   },
+   "9-12.AP.18": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Demo day deploys mods to a shared server played by the middle school class, so there are real users with real feedback. The plan does not say how feedback is collected or how it changes the design."
+   },
+   "9-12.AP.20": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Step 9 writes a list of expected behaviors and verifies each, then another team tries to break the mod. Refinement for performance or usability is not part of the plan."
+   },
+   "9-12.AP.22": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "README, a design log and demo-day defense of decisions out loud cover documenting design decisions. The plan names them but does not specify a design log format."
+   },
+   "9-12.AP.14": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "ABMs versus node timers (step 4) is a choice between ways to get the same behavior, but the plan does not ask students to justify the choice."
+   },
+   "9-12.IC.29": {
+    "locators": [
+     "hs-server"
+    ],
+    "strength": "partial",
+    "note": "A student administrator who reads the block-placement log and writes the moderation policy is working with automatically collected data about identified classmates. It is concrete, not hypothetical, which is the case for including it."
+   },
+   "9-12.IC.23": {
+    "locators": [
+     "hs-server"
+    ],
+    "strength": "related",
+    "note": "The moderation-policy assignment (what counts as griefing, consequences, appeals) is the social-effects question applied to a community the students run."
+   }
+  },
+  "csta2017": {
+   "2-AP-18": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Same evidence as 6-8.AP.18: assigned rotating roles, a timekeeper role with consequences, and plan-then-build timelines across the middle and capstone units."
+   },
+   "2-AP-15": {
+    "locators": [
+     9,
+     11,
+     16
+    ],
+    "strength": "strong",
+    "note": "Critique rounds with sentence starters (9), revision tied to specific notes (11), and a second pair modifying a working device (16)."
+   },
+   "2-AP-13": {
+    "locators": [
+     7,
+     14,
+     17
+    ],
+    "strength": "partial",
+    "note": "Specs, paper command sequences and plan-only sessions decompose builds into pieces. The programming content is small."
+   },
+   "2-AP-10": {
+    "locators": [
+     7,
+     14
+    ],
+    "strength": "partial",
+    "note": "Paper specs and command sequences written before execution. No flowcharts or pseudocode."
+   },
+   "2-AP-17": {
+    "locators": [
+     15
+    ],
+    "strength": "partial",
+    "note": "The seeded bug and the named failure checklist. Not a range of deliberately chosen test inputs unless the teacher adds them."
+   },
+   "2-AP-19": {
+    "locators": [
+     14,
+     16
+    ],
+    "strength": "partial",
+    "note": "Spoken explanation of a device to a pair who must change it. Written documentation is not part of the plan."
+   },
+   "2-AP-11": {
+    "locators": [
+     15
+    ],
+    "strength": "related",
+    "note": "mem.count is a variable that changes, but naming is not taught."
+   },
+   "2-IC-22": {
+    "locators": [
+     7,
+     9
+    ],
+    "strength": "related",
+    "note": "Teams build from another team's spec (7) and rotate through each other's plots (9), but this is peer exchange within a class, not crowdsourcing at scale."
+   },
+   "3A-AP-22": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "Assigned team roles with Git as the shared tool. Anchor for the HS version."
+   },
+   "3A-AP-20": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "Publishing a mod requires choosing a license and crediting borrowed work."
+   },
+   "3A-AP-16": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "Event-driven mod callbacks, with a practical purpose (a server other students use)."
+   },
+   "3A-AP-17": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Splitting a mod into multiple files by responsibility."
+   },
+   "3A-AP-19": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Playtest on the dev server and demo day with the younger class."
+   },
+   "3A-AP-21": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Test lists and a break-it round. Usability and accessibility refinement is not in the plan."
+   },
+   "3A-AP-23": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "README, design log, demo-day defense of design decisions."
+   },
+   "3A-IC-29": {
+    "locators": [
+     "hs-server"
+    ],
+    "strength": "partial",
+    "note": "Server and block logs the class actually runs, covered under 9-12.IC.29."
+   }
+  },
+  "csta2026": {
+   "MS-PRO-PD-15": {
+    "locators": [
+     8,
+     9,
+     10,
+     13,
+     15
+    ],
+    "strength": "strong",
+    "note": "Driver/navigator pairs with a mandatory eight-minute swap (13, 15), team roles (8) and critique with sentence starters (9). The standard's collaboration habits (sharing ideas while planning, giving and taking feedback, working respectfully on shared tools) are the explicit subject of these units."
+   },
+   "MS-PRO-TR-19": {
+    "locators": [
+     15,
+     16
+    ],
+    "strength": "partial",
+    "note": "The seeded-bug debugging in unit 15 and the modify-it-yourself test in unit 16 cover testing and giving feedback on someone else's program. There is no code review round and no written record of what changed."
+   },
+   "MS-PRO-TR-20": {
+    "locators": [
+     9,
+     11
+    ],
+    "strength": "partial",
+    "note": "Feedback from classmates drives the unit 11 revision. Classmates are peers rather than users of a product, so this is a lighter version of the standard."
+   },
+   "MS-PRO-VD-16": {
+    "locators": [
+     15
+    ],
+    "strength": "partial",
+    "note": "The counter program holds state in mem.count, updates it on events and decides based on it."
+   },
+   "HS-PRO-PD-15": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "Assigned roles, a shared repository and version history (who changed what) are the standard's own examples of structure that makes team programming go better."
+   },
+   "HS-PRO-PD-14": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "strong",
+    "note": "Crediting any borrowed mod, texture or code under its license is a required step at publication."
+   },
+   "HS-PRO-TR-19": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Test lists and a code review round against a posted checklist check a mod against its plan."
+   },
+   "HS-PRO-TR-20": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Revision rounds and playtest feedback. Accessibility is not a stated requirement."
+   },
+   "S1-SWD-PP-08": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Git with merge conflicts as a collaboration lesson. Pull requests and pulling in teammates' ideas are not specified."
+   },
+   "S1-GMD-PP-08": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Choosing a license and crediting assets for a game mod. A single step of the arc, not a full unit."
+   },
+   "S1-GMD-PP-09": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "A mod team is a small game team using shared tools, with demo day on a game the younger class plays."
+   }
+  },
+  "ca-ict-anchor": {
+   "2.1": {
+    "locators": [
+     4,
+     5,
+     6
+    ],
+    "strength": "strong",
+    "note": "Blind Build is a sender-receiver model made physical: one partner holds the image and sends, the other builds from what they receive. Round one (no questions) and round two (questions allowed) isolate the feedback channel."
+   },
+   "2.2": {
+    "locators": [
+     5
+    ],
+    "strength": "strong",
+    "note": "The unit 5 debrief asks why round two was better and what the good questions did, which is identifying what gets in the way of a message landing and how to repair it."
+   },
+   "9.2": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Leadership, cooperation, collaboration and decision-making are the assigned roles, the consensus log (10) and the capstone team."
+   },
+   "9.7": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Teams solve a build problem interactively under a clock, then repeat it with a merged team."
+   },
+   "9.6": {
+    "locators": [
+     1,
+     17
+    ],
+    "strength": "partial",
+    "note": "Rosters are assigned so nobody works only with friends, and the norm against skill comments protects participation. The merged-rivals capstone is the main mechanism. Cultural difference is not addressed directly."
+   },
+   "2.5": {
+    "locators": [
+     19,
+     20
+    ],
+    "strength": "partial",
+    "note": "Rehearsal and the showcase for an invited audience (admin, families, another grade) require adapting how the work is presented."
+   },
+   "7.2": {
+    "locators": [
+     8,
+     18
+    ],
+    "strength": "partial",
+    "note": "Holding an assigned role under a deadline set the week before."
+   },
+   "7.4": {
+    "locators": [
+     18
+    ],
+    "strength": "partial",
+    "note": "The Timekeeper role makes time management someone's job for the first time in unit 18."
+   },
+   "5.7": {
+    "locators": [
+     5,
+     11
+    ],
+    "strength": "partial",
+    "note": "Round two builds on round one, and unit 11 revises against specific notes."
+   },
+   "5.9": {
+    "locators": [
+     7,
+     17
+    ],
+    "strength": "partial",
+    "note": "Breaking a build into a spec and a plan before building."
+   },
+   "C5.6": {
+    "locators": [
+     15
+    ],
+    "strength": "partial",
+    "note": "Debugging a seeded bug together is the lesson, and the failure modes are written on the board in advance. It is Lua at 3-8 lines, so this feeds the pathway rather than meeting it."
+   },
+   "C4.5": {
+    "locators": [
+     13,
+     15,
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Luacontroller programs and mod callbacks are event-driven. WorldEdit is command-based."
+   },
+   "C1.5": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Git is the versioning tool in the HS arc."
+   },
+   "C4.11": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "README, comments and a design log, for a reader who did not write the mod."
+   },
+   "C5.4": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "A written test list plus a break-it round."
+   },
+   "8.6": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Choosing a license and crediting borrowed mods is copyright applied to a real publication."
+   },
+   "8.4": {
+    "locators": [
+     "hs-server"
+    ],
+    "strength": "related",
+    "note": "Writing and enforcing a moderation policy for a server other students use involves integrity and confidentiality, but nothing in the plan teaches those directly."
+   }
+  },
+  "casel": {
+   "REL.4": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Teamwork and collaborative problem-solving is the course's subject: assigned teams, rotating roles, a consensus log, and a capstone that merges rivals."
+   },
+   "REL.1": {
+    "locators": [
+     4,
+     5,
+     7
+    ],
+    "strength": "strong",
+    "note": "Blind Build, the written spec handoff (nobody talks) and the question-asking debrief practice getting your meaning across and listening well enough to ask a useful question."
+   },
+   "REL.5": {
+    "locators": [
+     10,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "The consensus log records a disagreement and how the team settled it. The merged-rivals capstone is a deliberate attempt to practice repair with teams that competed. Whether it lands as repair or as 'the teacher shuffling groups again' is an open question in the post."
+   },
+   "REL.8": {
+    "locators": [
+     2
+    ],
+    "strength": "strong",
+    "note": "World Ops answer how-do-I questions so asking for help is routed to someone whose job is to give it. Every student must ask one in unit 2 and write it down."
+   },
+   "REL.7": {
+    "locators": [
+     8
+    ],
+    "strength": "partial",
+    "note": "Rotating roles, including World Ops, give each student a turn at a leadership-adjacent job. Leading a group is not an explicit objective."
+   },
+   "REL.2": {
+    "locators": [
+     3,
+     17
+    ],
+    "strength": "partial",
+    "note": "The neighbor ritual in unit 3 and the capstone merge. Positive relationships are a side effect of the structure."
+   },
+   "SOC.2": {
+    "locators": [
+     3,
+     9
+    ],
+    "strength": "strong",
+    "note": "The closing ritual in unit 3 is to name one specific thing a neighbor did well, and the critique rounds require specific, not 'cool.'"
+   },
+   "SOC.1": {
+    "locators": [
+     4,
+     5,
+     9
+    ],
+    "strength": "partial",
+    "note": "Describer and builder each have to model what the other can see and cannot, and critique rounds ask for the builder's perspective."
+   },
+   "SOC.4": {
+    "locators": [
+     1
+    ],
+    "strength": "partial",
+    "note": "The no-skill-shaming norm is about how words land on a quiet student."
+   },
+   "SM.5": {
+    "locators": [
+     7,
+     17,
+     18
+    ],
+    "strength": "strong",
+    "note": "Paper planning before any machine is on is a protected phase of every session, and unit 17 is planning only."
+   },
+   "SM.4": {
+    "locators": [
+     8,
+     10,
+     17
+    ],
+    "strength": "partial",
+    "note": "A team commits to one direction under a clock (10) and plans toward a shared outcome (17)."
+   },
+   "RDM.2": {
+    "locators": [
+     10
+    ],
+    "strength": "partial",
+    "note": "The consensus log records the options and why the team chose one. It is a team decision under a deadline rather than a decision analyzed against evidence."
+   },
+   "RDM.6": {
+    "locators": [
+     20
+    ],
+    "strength": "partial",
+    "note": "The final reflection and the count of how many people you have been on a team with ask students to look back at their own part in how the teams worked."
+   },
+   "RDM.4": {
+    "locators": [
+     1
+    ],
+    "strength": "related",
+    "note": "The griefing conversation in unit 1 is about consequences of acts, mostly stated by the teacher."
+   }
+  },
+  "cde-tsel": {
+   "3.BE": {
+    "locators": [
+     1,
+     3,
+     6,
+     17
+    ],
+    "strength": "strong",
+    "note": "Assigned teams, the no-skill-shaming norm, the neighbor ritual and the Museum District are all aimed at building a community where nobody is left out of working with anybody."
+   },
+   "2.BE": {
+    "locators": [
+     9,
+     11
+    ],
+    "strength": "strong",
+    "note": "Critique rounds with posted sentence starters teach giving specific feedback to peers, and unit 11 requires acting on it."
+   },
+   "4.AG": {
+    "locators": [
+     10,
+     17,
+     20
+    ],
+    "strength": "partial",
+    "note": "The consensus log and merged-rivals capstone are designed as the 'restore' half of relationship skills (conflict resolution, repairing harm). The post says the design came first and the match was noticed later, and it is untested."
+   },
+   "3.AG": {
+    "locators": [
+     1
+    ],
+    "strength": "partial",
+    "note": "Norms 1 and 2 are shared rules applied to everyone, and teams are assigned so exclusion can't be chosen."
+   },
+   "2.AG": {
+    "locators": [
+     17,
+     18
+    ],
+    "strength": "partial",
+    "note": "Setting a team goal and managing time with an assigned Timekeeper."
+   },
+   "4.BE": {
+    "locators": [
+     3
+    ],
+    "strength": "partial",
+    "note": "Naming one specific thing a neighbor did well is a small, repeated gratitude practice."
+   },
+   "5.AG": {
+    "locators": [
+     10
+    ],
+    "strength": "partial",
+    "note": "A team has to commit to one direction before building. Anticipating wider consequences is not part of it."
+   },
+   "2.ID": {
+    "locators": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "strength": "related",
+    "note": "Competitive, judged units mean students lose in public. Handling that is expected but not taught."
+   }
+  },
+  "ruler": {
+   "CHARTER": {
+    "locators": [
+     1
+    ],
+    "strength": "related",
+    "note": "The four norms are teacher-posted, not a group-written charter. The post lists co-writing the norms with students as an open question."
+   }
+  },
+  "via-character": {
+   "JUS.3": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Contributing to a team's success through an assigned role is the whole structure of the middle and capstone units."
+   },
+   "JUS.1": {
+    "locators": [
+     1
+    ],
+    "strength": "partial",
+    "note": "Same rules for every student: teams assigned, plots protected, no skill commentary."
+   },
+   "HUM.3": {
+    "locators": [
+     3,
+     9
+    ],
+    "strength": "partial",
+    "note": "Naming what a neighbor did well and writing specific critique require reading what someone else was trying to do."
+   },
+   "TRA.1": {
+    "locators": [
+     6,
+     9
+    ],
+    "strength": "partial",
+    "note": "The gallery and critique rounds ask students to notice and name a particular choice in someone else's build."
+   }
+  },
+  "ccss-ela": {
+   "SL.6.1": {
+    "locators": [
+     8,
+     9,
+     10,
+     11,
+     17,
+     18,
+     19,
+     20,
+     5
+    ],
+    "strength": "strong",
+    "note": "Collaborative discussions with assigned partners, set goals and deadlines, and defined roles (SL.6.1b) are the unit structure. Unit 5 practices posing questions with detail."
+   },
+   "SL.6.4": {
+    "locators": [
+     19,
+     20
+    ],
+    "strength": "strong",
+    "note": "Every team member speaks for at least thirty seconds in rehearsal, then the showcase."
+   },
+   "W.6.10": {
+    "locators": [],
+    "strength": "strong",
+    "note": "One worksheet per session collected at the door gives routine short writing across the whole course."
+   },
+   "SL.6.5": {
+    "locators": [
+     6,
+     16,
+     20
+    ],
+    "strength": "partial",
+    "note": "Displays beside reproductions (6), live demos (16) and the showcase use visual displays to clarify. The spotlight uses a projector."
+   },
+   "SL.7.1": {
+    "locators": [],
+    "strength": "partial",
+    "note": "A few 7th and 8th graders are in the cohort, and the same discussion and role structure applies."
+   },
+   "SL.8.1": {
+    "locators": [],
+    "strength": "partial",
+    "note": "Same as SL.7.1."
+   },
+   "SL.9-10.1": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Code review rounds and demo-day defense of decisions are collaborative discussion with norms."
+   },
+   "SL.9-10.4": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Demo day requires explaining design decisions out loud to the middle school class."
+   },
+   "W.9-10.2": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "A README is functional technical writing. The CCSS technical subjects standard (WHST.9-10.2) that fits this best is not in the catalog."
+   }
+  },
+  "iste-digital-citizen": {
+   "1.2.b": {
+    "locators": [
+     1,
+     "sandbox"
+    ],
+    "strength": "partial",
+    "note": "A shared online world with chat off, plot protection and norms enforced the same way in every room. Students practice behaving well in a networked space."
+   },
+   "1.2.d": {
+    "locators": [
+     "hs-server"
+    ],
+    "strength": "partial",
+    "note": "Student administrators work with usernames, passwords and what the logs record."
+   }
+  },
+  "aasl-engage": {
+   "VI.B.2": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Attribution for borrowed mods and textures is required at publication."
+   },
+   "VI.C.1": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "partial",
+    "note": "Following a mod's own license when reusing it, and picking one for your own."
+   },
+   "VI.C.2": {
+    "locators": [
+     19,
+     20
+    ],
+    "strength": "partial",
+    "note": "The showcase for an invited audience is a choice about how to share work with a specific audience."
+   }
+  },
+  "apcsp": {
+   "1.1": {
+    "locators": [
+     "hs-mods"
+    ],
+    "strength": "related",
+    "note": "AP CSP topic 1.1 (Collaboration) is a high school topic and the HS version's team roles and Git touch it. This plan is not an AP CSP resource."
+   }
+  },
+  "ngss": {
+   "MS-ETS1-1": {
+    "locators": [
+     8
+    ],
+    "strength": "related",
+    "note": "The constraint build gives a hard limit (three block types only) and teams are judged against posted criteria. It is a social-skills task, not a science investigation."
+   }
+  },
+  "ccss-math": {
+   "6.RP.A.3": {
+    "locators": [
+     "short-format"
+    ],
+    "strength": "related",
+    "note": "'Scale it' in the short-format challenge bank builds the same object at 1x and 3x. A challenge option only."
+   }
+  }
+ }
+}

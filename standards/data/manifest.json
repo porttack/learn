@@ -242,6 +242,14 @@
    "abbrev": "MOVIES",
    "hue_light": "#51697f",
    "hue_dark": "#8aa2b8"
+  },
+  {
+   "slug": "egaming_build_lab",
+   "file": "egaming-build-lab.json",
+   "title": "Build Lab: teaching teamwork in a self-hosted Minecraft-style game",
+   "abbrev": "BLDLAB",
+   "hue_light": "#8e6fd8",
+   "hue_dark": "#a893e6"
   }
  ],
  "crosswalks": [

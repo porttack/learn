@@ -98,6 +98,7 @@ HUES = [
     ("#7a2e8a", "#9d4bb5"),  # 26 purple (bootstrap_algebra)
     ("#c25e00", "#e08a2e"),  # 27 burnt orange (turtlelessons; not run through validate_palette.js)
     ("#51697f", "#8aa2b8"),  # 28 slate (movies; not run through validate_palette.js)
+    ("#8e6fd8", "#a893e6"),  # 29 lavender (egaming_build_lab; not run through validate_palette.js)
 ]
 
 # Slot 14 (gold) added 2026-08-30 alongside hour_of_data. Only the new adjacent
@@ -281,6 +282,7 @@ SOURCE_ORDER = [
     "bootstrap_algebra",
     "turtlelessons",
     "movies",
+    "egaming_build_lab",
 ]
 
 
