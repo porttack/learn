@@ -1,0 +1,262 @@
+---
+title: "Worm Gear Generator"
+permalink: /3d/wormgen/
+---
+{% raw %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Worm Gear Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Make a worm and wheel for a 3D printer. Pick the numbers, see the gear ratio, preview it, and get OpenSCAD code or an STL file.">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+    "lz-string": "https://cdn.jsdelivr.net/npm/lz-string@1.5.0/+esm"
+} }
+</script>
+<style>
+  :root { --accent:#2a7ae2; --ink:#1b1f23; --muted:#57606a; --border:#d0d7de; --warn:#7a5b00; --warnbg:#fff8c5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; color:var(--ink); background:#f6f8fa; }
+  header { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px; display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header a { color:var(--accent); }
+  main { display:grid; grid-template-columns: minmax(280px, 340px) 1fr; gap:16px; padding:16px; max-width:1300px; margin:0 auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  section { background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px 14px; margin-bottom:16px; }
+  h2 { font-size:15px; margin:0 0 8px; }
+  label { display:grid; grid-template-columns: 1fr 84px; gap:8px; align-items:center; margin:7px 0; }
+  label small { display:block; color:var(--muted); font-size:12px; line-height:1.3; }
+  input[type=number], select { width:100%; font:inherit; padding:4px 6px; border:1px solid var(--border); border-radius:5px; }
+  label.check { grid-template-columns: 20px 1fr; }
+  button { font:inherit; padding:6px 11px; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:6px; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  table { border-collapse:collapse; width:100%; }
+  td { padding:3px 6px; border-bottom:1px solid #eaeef2; }
+  td:last-child { text-align:right; font-variant-numeric: tabular-nums; }
+  .warn { background:var(--warnbg); color:var(--warn); border:1px solid #d4a72c; border-radius:6px; padding:7px 10px; margin:6px 0; font-size:14px; }
+  #view { height:420px; background:#e9edf1; border-radius:6px; position:relative; overflow:hidden; }
+  #view canvas { display:block; width:100%; height:100%; }
+  #msg { position:absolute; left:10px; top:8px; color:var(--muted); font-size:13px; pointer-events:none; }
+  textarea { width:100%; height:300px; font:12px/1.35 ui-monospace, Menlo, monospace; border:1px solid var(--border); border-radius:6px; padding:8px; }
+  .note { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Worm Gear Generator</h1>
+  <span class="note">A worm (the screw) turns a wheel (the gear). Pick your numbers, check the preview, then take the OpenSCAD code or the STL.</span>
+  <a href="/openscad/">OpenSCAD in the browser</a> <a href="/stl/">3D Files</a>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Size and teeth</h2>
+      <label><span>Module (mm)<small>Tooth size. Bigger means fatter, stronger teeth. 1 to 2 suits a printer.</small></span><input id="m" type="number" step="0.1" min="0.3"></label>
+      <label><span>Wheel teeth<small>More teeth, bigger wheel, slower output.</small></span><input id="wheel_teeth" type="number" step="1" min="6"></label>
+      <label><span>Worm starts<small>Threads on the worm. 1 gives the biggest ratio. Ratio is wheel teeth divided by starts.</small></span><input id="starts" type="number" step="1" min="1" max="6"></label>
+      <label><span>Worm diameter (mm)<small>Across the middle of the thread. Fatter means a shallower thread.</small></span><input id="worm_d" type="number" step="0.5" min="4"></label>
+      <label><span>Worm length (mm)</span><input id="worm_len" type="number" step="1" min="4"></label>
+      <label><span>Wheel thickness (mm)</span><input id="wheel_width" type="number" step="0.5" min="1"></label>
+      <label><span>Pressure angle<small>20 is standard.</small></span><input id="pressure_angle" type="number" step="0.5" min="10" max="30"></label>
+    </section>
+    <section>
+      <h2>Holes and hub</h2>
+      <label><span>Worm bore (mm)</span><input id="worm_bore" type="number" step="0.1" min="0"></label>
+      <label><span>Wheel bore (mm)</span><input id="wheel_bore" type="number" step="0.1" min="0"></label>
+      <label><span>Wheel hub diameter (mm)<small>0 for no hub.</small></span><input id="hub_d" type="number" step="0.5" min="0"></label>
+      <label><span>Wheel hub length (mm)</span><input id="hub_len" type="number" step="0.5" min="0"></label>
+      <label><span>Worm foot thickness (mm)<small>A flat disk on the end of the worm that grips the print bed. 0 for none.</small></span><input id="flange_h" type="number" step="0.2" min="0"></label>
+      <label><span>Worm foot diameter (mm)<small>0 picks one a little wider than the thread that still clears the wheel.</small></span><input id="flange_d" type="number" step="0.5" min="0"></label>
+    </section>
+    <section>
+      <h2>Printing</h2>
+      <label><span>Backlash (mm)<small>Extra gap between teeth. 0.1 to 0.3 for FDM printers.</small></span><input id="backlash" type="number" step="0.05" min="0"></label>
+      <label class="check"><input id="right_hand" type="checkbox"><span>Right hand thread<small>Most are. Both parts always share a hand.</small></span></label>
+      <label class="check"><input id="throat" type="checkbox"><span>Throated wheel<small>The wheel's rim curves around the worm, so more teeth touch it.</small></span></label>
+      <p class="note" style="margin:6px 0">Print the worm standing on its foot and the wheel flat, hub up. The two kinds of overhang are the worm's thread underside (it leans at the pressure angle) and the wheel's curved rim.</p>
+      <div class="row"><button id="nosupport">Set up for no supports</button><button class="secondary" id="reset">Reset to defaults</button></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Preview</h2>
+      <div class="row">
+        <select id="part" style="width:auto">
+          <option value="assembly">Assembly</option>
+          <option value="worm">Worm only</option>
+          <option value="wheel">Wheel only</option>
+          <option value="print">Both, as they print</option>
+        </select>
+        <button id="render">Render preview</button>
+        <button class="secondary" id="stl" disabled>Download STL of this view</button>
+        <span id="status" class="note"></span>
+      </div>
+      <div id="view"><div id="msg">Press Render preview.</div></div>
+    </section>
+    <section>
+      <h2>Parts for the printer</h2>
+      <div class="row">
+        <button id="stl_worm">Worm STL</button>
+        <button id="stl_wheel">Wheel STL</button>
+        <span id="stl_status" class="note"></span>
+      </div>
+      <p class="note">Each file is turned the way it should be printed and sits on the bed: the worm on its round foot, the wheel flat with the hub up. Millimeters.</p>
+    </section>
+    <section>
+      <h2>The numbers</h2>
+      <div id="warnings"></div>
+      <table id="facts"></table>
+    </section>
+    <section>
+      <h2>OpenSCAD code</h2>
+      <div class="row">
+        <button id="copy">Copy</button>
+        <button class="secondary" id="download">Download .scad</button>
+        <button class="secondary" id="open">Open in the OpenSCAD page</button>
+      </div>
+      <textarea id="code" spellcheck="false" readonly></textarea>
+      <p class="note">The code stands alone: no libraries to install. The first lines are your numbers, so you can keep changing them in OpenSCAD. In OpenSCAD, View, Animate (FPS 10, Steps 60) turns the worm. The tooth shapes are real involute teeth on the wheel and straight flanks on the worm. Checked by rendering the pair at several turns of the worm and measuring that no material overlaps. Nothing here leaves your browser.</p>
+    </section>
+  </div>
+</main>
+<script type="module">
+import { DEFAULTS, derive, buildScad } from "/assets/js/wormgen.js";
+import LZString from "lz-string";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+const $ = (id) => document.getElementById(id);
+const NUMS = ["flange_d","flange_h","m","wheel_teeth","starts","worm_d","worm_len","wheel_width","pressure_angle","worm_bore","wheel_bore","hub_d","hub_len","backlash"];
+const BOOLS = ["right_hand","throat"];
+
+function read() {
+  const p = { ...DEFAULTS, part: $("part").value };
+  for (const k of NUMS) { const v = parseFloat($(k).value); if (Number.isFinite(v)) p[k] = v; }
+  p.wheel_teeth = Math.max(1, Math.round(p.wheel_teeth)); p.starts = Math.max(1, Math.round(p.starts));
+  for (const k of BOOLS) p[k] = $(k).checked;
+  return p;
+}
+function write(p) { for (const k of NUMS) $(k).value = p[k]; for (const k of BOOLS) $(k).checked = p[k]; }
+function toHash(p) {
+  const o = []; for (const k of NUMS) if (p[k] !== DEFAULTS[k]) o.push(k + "=" + p[k]);
+  for (const k of BOOLS) if (p[k] !== DEFAULTS[k]) o.push(k + "=" + (p[k] ? 1 : 0));
+  return o.join("&");
+}
+function fromHash() {
+  const p = { ...DEFAULTS };
+  for (const kv of location.hash.slice(1).split("&")) {
+    const [k, v] = kv.split("=");
+    if (NUMS.includes(k) && Number.isFinite(+v)) p[k] = +v; else if (BOOLS.includes(k)) p[k] = v === "1";
+  }
+  return p;
+}
+
+const f1 = (v, d = 2) => (+v.toFixed(d)).toString();
+function update() {
+  const p = read(), d = derive(p);
+  $("warnings").innerHTML = d.warnings.map((w) => '<div class="warn"></div>').join("");
+  [...$("warnings").children].forEach((el, i) => { el.textContent = d.warnings[i]; });
+  const rows = [
+    ["Gear ratio", f1(d.ratio, 2) + " : 1  (the wheel turns once per " + f1(d.ratio, 2) + " turns of the worm)"],
+    ["Distance between the axles", f1(d.center_distance) + " mm"],
+    ["Worm: outer / root diameter", f1(d.worm_tip_d) + " / " + f1(d.worm_root_d) + " mm"],
+    ["Worm: lead (travel per turn)", f1(d.lead) + " mm"],
+    ["Lead angle", f1(d.lead_angle, 1) + "°"],
+    ["Worm thread underside, from flat", f1(d.thread_flat_angle, 0) + "° (45° or more needs no support; 30° mostly prints)"],
+    ["Wheel rim lean (throat)", d.throat_overhang ? f1(d.throat_overhang, 0) + "° from straight up (under 45° is fine)" : "none"],
+    ["Worm foot", p.flange_h > 0 ? f1(d.flange_diameter) + " mm wide, " + f1(p.flange_h) + " mm thick" : "none"],
+    ["Wheel: outer / pitch / root diameter", f1(d.wheel_tip_d) + " / " + f1(d.wheel_d) + " / " + f1(d.wheel_root_d) + " mm"],
+    ["Self-locking (the wheel cannot turn the worm)?", d.self_locking ? "Probably yes" : "Probably no"],
+    ["Efficiency (estimate, plastic on plastic)", Math.round(d.eta * 100) + "%"],
+  ];
+  $("facts").innerHTML = rows.map(() => "<tr><td></td><td></td></tr>").join("");
+  [...$("facts").rows].forEach((tr, i) => { tr.cells[0].textContent = rows[i][0]; tr.cells[1].textContent = rows[i][1]; });
+  $("code").value = buildScad(p, p.part);
+  history.replaceState(null, "", location.pathname + (toHash(p) ? "#" + toHash(p) : ""));
+}
+for (const k of [...NUMS, ...BOOLS, "part"]) $(k).addEventListener("input", update);
+$("reset").onclick = () => { write(DEFAULTS); update(); };
+write(fromHash()); update();
+
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("code").value); $("copy").textContent = "Copied"; } catch (e) { $("code").select(); } setTimeout(() => $("copy").textContent = "Copy", 1500); };
+function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const fileBase = () => { const p = read(); return "worm-m" + p.m + "-z" + p.wheel_teeth + "x" + p.starts; };
+$("download").onclick = () => save(new Blob([$("code").value], { type: "text/plain" }), fileBase() + ".scad");
+$("open").onclick = () => window.open("/openscad/#code=" + LZString.compressToEncodedURIComponent($("code").value), "_blank");
+
+// ---- Preview: the OpenSCAD engine runs in a worker, three.js shows the STL ----
+const view = $("view"), renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio); view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9edf1);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 5000);
+cam.up.set(0, 0, 1); cam.position.set(60, -80, 60);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1, -1, 2); scene.add(sun);
+const controls = new OrbitControls(cam, renderer.domElement);
+let mesh = null, lastStl = null;
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, cam); })();
+
+function show(buf) {
+  if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); }
+  const g = new STLLoader().parse(buf); g.computeVertexNormals();
+  mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x2a7ae2, metalness: 0.1, roughness: 0.55 }));
+  scene.add(mesh);
+  g.computeBoundingSphere(); const s = g.boundingSphere;
+  controls.target.copy(s.center); cam.position.copy(s.center).add(new THREE.Vector3(0.8, -1.3, 1).multiplyScalar(s.radius * 1.5));
+  cam.far = s.radius * 20; cam.updateProjectionMatrix();
+}
+let busy = false, cancel = null;
+// Runs one part through the OpenSCAD engine in a worker; resolves to the STL bytes.
+function renderPart(part, p) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker("/openscad/worker.js", { type: "module" });
+    cancel = () => { w.terminate(); cancel = null; reject(new Error("Stopped.")); };
+    w.onmessage = (e) => { w.terminate(); cancel = null; e.data.ok ? resolve(e.data.stl) : reject(new Error("The render failed: " + (e.data.log || []).slice(-3).join(" "))); };
+    w.onerror = () => { w.terminate(); cancel = null; reject(new Error("The OpenSCAD engine could not start in this browser.")); };
+    w.postMessage({ code: buildScad(p, part) });
+  });
+}
+const blocked = (p) => derive(p).warnings.some((w) => /must all be above zero/.test(w));
+$("render").onclick = async () => {
+  if (cancel) return cancel();
+  const p = read(); if (blocked(p) || busy) return;
+  $("render").textContent = "Stop"; $("msg").textContent = "Rendering..."; $("status").textContent = "";
+  const t0 = performance.now();
+  try {
+    lastStl = await renderPart(p.part, p); show(lastStl); $("stl").disabled = false; $("msg").textContent = "";
+    $("status").textContent = "Rendered in " + ((performance.now() - t0) / 1000).toFixed(1) + " s";
+  } catch (err) { $("msg").textContent = err.message; }
+  $("render").textContent = "Render preview";
+};
+for (const [id, part] of [["stl_worm", "worm_print"], ["stl_wheel", "wheel_print"]]) {
+  $(id).onclick = async () => {
+    const p = read(); if (blocked(p) || busy) return;
+    busy = true; $(id).disabled = true; $("stl_status").textContent = "Rendering the " + part.split("_")[0] + "...";
+    try { save(new Blob([await renderPart(part, p)], { type: "model/stl" }), fileBase() + "-" + part.split("_")[0] + ".stl"); $("stl_status").textContent = ""; }
+    catch (err) { $("stl_status").textContent = err.message; }
+    busy = false; $(id).disabled = false;
+  };
+}
+// One click for settings that print without supports.
+$("nosupport").onclick = () => {
+  const p = read(), rho = p.worm_d / 2 - p.m;
+  p.pressure_angle = Math.max(p.pressure_angle, 30);
+  p.wheel_width = Math.min(p.wheel_width, +(1.2 * rho).toFixed(1));
+  p.backlash = Math.max(p.backlash, 0.2);
+  if (p.flange_h <= 0) p.flange_h = 1.2;
+  write(p); update();
+};
+$("stl").onclick = () => lastStl && save(new Blob([lastStl], { type: "model/stl" }), fileBase() + "-" + $("part").value + ".stl");
+</script>
+</body>
+</html>
+{% endraw %}
