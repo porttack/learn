@@ -10,7 +10,7 @@ Lessons tied to the 2027 MATE ROV competition, **25 Years of Engineering for the
 
 Lessons that would still make sense next year are in [ROV: Our Core Lessons]({{ '/rov/' | relative_url }}). The manual itself, by topic, is the [RANGER 2027 Manual Navigator]({{ '/ranger2027/' | relative_url }}).
 
-Tool for Task 2: the [Hurricane Map Tool]({{ '/rov2027/maptool/' | relative_url }}) checks the eye reading, plots the data sheet with wind speeds and the Saffir-Simpson key, writes the AI prompt, and saves a file for Google Earth.
+Tool for Task 2: the [Hurricane Map Tool]({{ '/rov2027/maptool/' | relative_url }}) checks the eye reading, plots the data sheet with wind speeds and the Saffir-Simpson key, writes the AI prompt, and saves a file for Google Earth. For practice, [Hurricane Path Practice]({{ '/rov2027/hurricane-practice/' | relative_url }}) makes a fresh set for a storm anywhere in the world: hurricanes, typhoons and cyclones.
 
 {% assign lessons = site.rov2027 | where_exp: "l", "l.companion != true" | sort: "order" %}
 
