@@ -1,0 +1,142 @@
+---
+title: "European Green Crab"
+permalink: /rov2027/crab-worksheet/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>European Green Crab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1b1f23; --rule: #9aa0a6; --muted: #57606a; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9edf1;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+  .tools {
+    max-width: 8.5in; margin: 16px auto; padding: 12px 18px; background: #fff;
+    border: 1px solid #d0d7de; border-radius: 8px; font-size: 14px;
+  }
+  .tools p { margin: 0 0 8px; color: var(--muted); }
+  .tools button {
+    padding: 8px 16px; font-size: 14px; border-radius: 6px; cursor: pointer;
+    border: 1px solid #2a7ae2; background: #2a7ae2; color: #fff;
+  }
+  .sheet {
+    width: 8.5in; height: 11in; margin: 16px auto; background: #fff;
+    padding: 0.5in; box-shadow: 0 2px 14px rgba(0,0,0,0.18); overflow: hidden;
+    page-break-after: always; break-after: page;
+  }
+  .namebar { display: flex; gap: 18px; margin: 0 0 6px; }
+  .fld { flex: 1 1 auto; border-bottom: 1.5px solid var(--ink); min-height: 0.32in; font-size: 9.5pt; font-weight: 700; }
+  .fld.period { flex: 0 0 1.1in; }
+  .fld.date { flex: 0 0 1.5in; }
+  h1 { font-size: 17pt; margin: 4px 0 4px; }
+  h1 small { font-size: 11pt; font-weight: 400; color: var(--muted); }
+  .rule { border: 2px solid var(--ink); border-radius: 6px; padding: 6px 10px; margin: 0 0 8px; font-size: 10.5pt; background: #f6f8fa; }
+  .rule b { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .cols { display: flex; gap: 0.2in; align-items: flex-start; }
+  .cols .qs { flex: 1 1 auto; font-size: 10pt; }
+  .qs ol { margin: 0; padding-left: 1.2em; }
+  .qs li { margin: 0 0 7px; }
+  .blank { display: inline-block; border-bottom: 1px solid var(--ink); min-width: 0.5in; height: 1em; vertical-align: baseline; }
+  .blank.w { min-width: 1.2in; }
+  .blank.ww { min-width: 2in; }
+  .lines i { display: block; border-bottom: 1px solid var(--rule); height: 0.3in; }
+  .grid { display: block; flex: 0 0 auto; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .work { border: 1px dashed var(--rule); border-radius: 6px; padding: 5px 9px; margin: 4px 0 6px; font-size: 10pt; }
+
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    @page { size: letter; margin: 0.5in; }
+    .sheet { width: auto; height: 10in; margin: 0; padding: 0; box-shadow: none; }
+  }
+
+  .tbl { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  .tbl th, .tbl td { border: 1.2px solid var(--ink); padding: 3px 9px; min-width: 0.6in; height: 0.27in; text-align: center; }
+  .tbl th { background: #f6f8fa; }
+  .rtag { display: inline-block; border: 2px solid var(--ink); border-radius: 5px; padding: 1px 9px; font-weight: 800; font-size: 10pt; letter-spacing: 0.06em; vertical-align: middle; margin-left: 8px; }
+  h2 { font-size: 12pt; margin: 8px 0 3px; }
+  body.p1only .sheet.ranger { display: none; }
+  @media print { body.p1only .sheet.ranger { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <p>Page 1 is for Scout and Ranger. Page 2 is Ranger only. The answer key is on the lesson page.</p>
+  <button type="button" onclick="window.print()">Print both pages (Ranger)</button> <button type="button" onclick="document.body.classList.add('p1only');window.print();setTimeout(function(){document.body.classList.remove('p1only')},500)">Print page 1 only (Scout)</button>
+</div>
+
+<div class="sheet">
+  <div class="namebar">
+    <div class="fld">Name</div>
+    <div class="fld period">Period</div>
+    <div class="fld date">Date</div>
+  </div>
+  <h1>European Green Crab <small>Food webs and traps</small></h1>
+  <div class="rule">A <b>food web</b> shows who eats whom. Draw each arrow so it points the way the food goes, from the one that is eaten to the one that eats.</div>
+  <h2>Part 1. Draw the web</h2>
+  <div class="cols"><svg class="grid" viewBox="0 0 400 330" width="4.4in" height="3.6in" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">
+<ellipse cx="70" cy="70" rx="58" ry="26" fill="#e8f1f8" stroke="#222" stroke-width="2"/><text x="70" y="75" font-size="14" font-weight="700" text-anchor="middle">Plankton</text>
+<ellipse cx="70" cy="210" rx="58" ry="26" fill="#e8f1f8" stroke="#222" stroke-width="2"/><text x="70" y="215" font-size="14" font-weight="700" text-anchor="middle">Young clams</text>
+<ellipse cx="330" cy="70" rx="58" ry="26" fill="#e8f1f8" stroke="#222" stroke-width="2"/><text x="330" y="75" font-size="14" font-weight="700" text-anchor="middle">Eelgrass</text>
+<ellipse cx="330" cy="210" rx="58" ry="26" fill="#e8f1f8" stroke="#222" stroke-width="2"/><text x="330" y="215" font-size="14" font-weight="700" text-anchor="middle">Small fish</text>
+<ellipse cx="200" cy="290" rx="58" ry="26" fill="#fbe3df" stroke="#222" stroke-width="2" stroke-dasharray="5 3"/><text x="200" y="295" font-size="14" font-weight="700" text-anchor="middle">Green crab</text>
+</svg>
+    <div class="qs"><ol>
+      <li>Clams filter <b>plankton</b> out of the water.</li>
+      <li>Small fish hide in <b>eelgrass</b>. Draw this one as a dashed arrow from the eelgrass to the fish.</li>
+      <li>Green crabs eat young <b>clams</b>.</li>
+      <li>Green crabs dig up and damage <b>eelgrass</b>. Draw this one as a wavy arrow.</li>
+    </ol></div>
+  </div>
+  <div class="qs"><ol start="5">
+    <li>Suppose the number of green crabs triples. Follow your arrows and say what happens to each, and why.<br>
+      Young clams: <span class="blank ww"></span><span class="blank ww"></span><br>Eelgrass: <span class="blank ww"></span><span class="blank ww"></span><br>Small fish: <span class="blank ww"></span><span class="blank ww"></span></li>
+    <li>Which of the three changes took two steps along your arrows to reach?<div class="lines"><i></i></div></li>
+    <li><b>The trap swap.</b> The new trap goes upright inside a 40 cm yellow square and the old trap goes to the pool deck. Each trap weighs under 10 N in water and has a U-bolt on top. Name one thing that could go wrong and one thing your ROV can do about it.<div class="lines"><i></i><i></i><i></i></div></li>
+  </ol></div>
+  <div class="work"><b>Exit ticket.</b> One thing the green crab changes in the bed: <span class="blank ww"></span><span class="blank ww"></span></div>
+
+</div>
+<div class="sheet ranger">
+  <div class="namebar">
+    <div class="fld">Name</div>
+    <div class="fld period">Period</div>
+    <div class="fld date">Date</div>
+  </div>
+  <h1>European Green Crab <small>A toy model</small><span class="rtag">RANGER</span></h1>
+  <div class="rule">This page is for the Ranger class. A <b>model</b> is a rule you can run again and again. This one is a toy, with made-up numbers, but it shows how trapping fights growth.<br>
+  Each cycle the crabs grow by a fraction <b>r</b>, then trapping removes a fraction <b>f</b>: <b>next = now &times; (1 + r) &times; (1 &minus; f)</b>. Use r = 0.5 and start with 100 crabs.</div>
+  <h2>Part 1. Run the model</h2>
+  <table class="tbl"><tr><th>Cycle</th><th>f = 0</th><th>f = 0.2</th><th>f = 0.4</th></tr>
+  <tr><td>0</td><td>100</td><td>100</td><td>100</td></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr></table>
+  <div class="qs"><ol>
+    <li>Which trapping rates let the population keep growing? Which make it shrink?<div class="lines"><i></i></div></li>
+    <li>Between 0.2 and 0.4 there is a rate where the population holds steady. It happens when (1 + r) &times; (1 &minus; f) = 1. Solve for f with r = 0.5: f = <span class="blank w"></span></li>
+    <li>Check it: start at 100 and apply that f once. What do you get? <span class="blank"></span></li>
+  </ol></div>
+  <h2>Part 2. Run it in Python</h2>
+<pre style="font-size:10pt; background:#f6f8fa; border:1px solid var(--rule); border-radius:6px; padding:6px 10px; margin:4px 0 6px;">r = 0.5
+f = 0.2
+crabs = 100
+for cycle in range(1, 9):
+    crabs = crabs * (1 + r) * (1 - f)
+    print(cycle, round(crabs))</pre>
+  <div class="qs"><ol start="4">
+    <li>Change f and run it. How many cycles does it take for 100 crabs to pass 1000 when f = 0.1? <span class="blank"></span></li>
+    <li>Name two things this model leaves out. For each, say whether it would make trapping look better or worse than the model says.<div class="lines"><i></i><i></i><i></i></div></li>
+  </ol></div>
+<footer class="license-notice" style="margin: 2em 0 1em; padding-top: 0.7em; border-top: 1px solid rgba(128,128,128,.35); font-size: 0.9em; color: #57606a;"><p style="margin: 0;">By <a href="https://learn.porttack.com/">Eric Brown</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></footer>
+</div>
+</body>
+</html>

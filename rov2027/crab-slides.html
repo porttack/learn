@@ -1,0 +1,881 @@
+---
+title: "European Green Crab Slides"
+permalink: /rov2027/crab-slides/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>European Green Crab: Slides</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/img/rov/favicon.svg">
+<style>
+  :root {
+    --accent: #2a7ae2;
+    --ink: #1b1f23;
+    --paper: #ffffff;
+    --muted: #57606a;
+    --border: #d0d7de;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #e9edf1;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  #root { height: 100%; }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .stage-outer {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Fixed-size design canvas, scaled to fit via a JS-computed transform --
+     lets every slide be authored at generous, fixed pixel sizes ("bigger
+     type") without hand-tuning responsive font sizes per breakpoint. */
+  .stage {
+    width: 1280px;
+    background: var(--paper);
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.18);
+    padding: 80px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .stage.ar-16-9 { height: 720px; }
+  .stage.ar-4-3 { height: 960px; }
+
+  .kicker {
+    font-size: 28px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+
+  .slide-title {
+    font-size: 64px;
+    line-height: 1.1;
+    margin: 0 0 40px;
+    font-weight: 700;
+  }
+
+  .slide-body {
+    font-size: 36px;
+    line-height: 1.5;
+  }
+
+  .slide-body ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+
+  .slide-body li {
+    margin-bottom: 22px;
+  }
+
+  .slide-body li:last-child { margin-bottom: 0; }
+
+  .slide-image-row {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .slide-image-row img {
+    max-height: 260px;
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .slide-image-row .slide-body {
+    flex: 1 1 auto;
+    font-size: 30px;
+  }
+
+  .slide-image-row .slide-body li {
+    margin-bottom: 16px;
+  }
+
+  .slide-body a, .slide-image-row .slide-body a {
+    color: var(--accent);
+  }
+
+  .slide-gallery-row {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+    align-items: flex-start;
+  }
+
+  .slide-gallery-item {
+    flex: 1 1 0;
+    text-align: center;
+  }
+
+  .slide-gallery-item img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .slide-gallery-item .caption {
+    margin-top: 14px;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .depth-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 14px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  .depth-nav.depth-up {
+    bottom: auto;
+    top: 14px;
+  }
+
+  .depth-nav:hover {
+    background: rgba(0,0,0,0.75);
+  }
+
+  .title-slide {
+    text-align: left;
+    justify-content: center;
+  }
+
+  .title-slide .slide-title {
+    font-size: 76px;
+    margin-bottom: 16px;
+  }
+
+  .title-slide .slide-subtitle {
+    font-size: 34px;
+    color: var(--muted);
+  }
+
+  .safety-slide {
+    background: #fff7e6;
+  }
+
+  .safety-slide .kicker {
+    color: #b25e00;
+  }
+
+  .slide-counter-badge {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* --- Toolbar (not part of the scaled stage, so it stays a readable,
+     fixed size regardless of projector distance / zoom level) --- */
+  .toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #1b1f23;
+    color: #fff;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar button {
+    background: #333a42;
+    color: #fff;
+    border: 1px solid #4a545e;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .toolbar button:hover { background: #444e58; }
+  .toolbar button.active { background: var(--accent); border-color: var(--accent); }
+  .toolbar button:disabled { opacity: 0.4; cursor: default; }
+
+  .toolbar .spacer { flex: 1 1 auto; }
+  .toolbar .counter { min-width: 4.5em; text-align: center; }
+  .toolbar a.back-link { color: #9db8e8; text-decoration: none; font-size: 14px; }
+  .toolbar a.back-link:hover { text-decoration: underline; }
+
+  /* --- Speaker notes panel: docked below the stage, plain readable text,
+     hidden by default so a mirrored/projected display shows a clean deck. --- */
+  .notes-panel {
+    flex: 0 0 auto;
+    background: #f6f8fa;
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    max-height: 26vh;
+    overflow-y: auto;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .notes-panel h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .click-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    cursor: pointer;
+  }
+  .click-zone.left { left: 0; }
+  .click-zone.right { right: 0; }
+
+  /* --- Outline / print-notes view: a plain scrollable page listing every
+     slide with its full speaker notes, meant for printing ahead of class. --- */
+  .outline {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    overflow-y: auto;
+    height: 100%;
+  }
+
+  .outline h1 { margin-bottom: 4px; }
+  .outline .outline-sub { color: var(--muted); margin-top: 0; }
+
+  .outline-slide {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    break-inside: avoid;
+  }
+
+  .outline-slide h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+
+  .outline-slide.outline-nested {
+    margin: 12px 0 12px 32px;
+    background: #f6f8fa;
+    border-style: dashed;
+  }
+
+  .outline-slide h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  .outline-slide .outline-bullets {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 14px;
+  }
+
+  .outline-slide .outline-notes {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .outline-slide .outline-notes p:first-child { margin-top: 0; }
+
+  @media print {
+    .toolbar { display: none !important; }
+    .outline { height: auto; overflow: visible; }
+  }
+
+  .stage.compact { padding: 36px 64px; }
+  .stage.compact .slide-title { font-size: 48px; margin-bottom: 20px; }
+  .stage.compact .kicker { margin-bottom: 10px; font-size: 24px; }
+  .diagram-row { display: flex; gap: 48px; align-items: center; }
+  .diagram-row svg { flex: 0 0 auto; background: #fff; }
+  .diagram-row .slide-body { flex: 1 1 auto; font-size: 34px; line-height: 1.4; }
+  .diagram-row .slide-body li { margin-bottom: 18px; }
+  .big-pair { font-size: 54px; line-height: 1.35; margin: 0; }
+  .big-pair b { color: var(--accent); }
+  .pause-bar {
+    background: #c0392b; color: #fff; border-radius: 10px; padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 40px; font-weight: 800; letter-spacing: 0.06em; margin: 0 0 28px;
+  }
+  .pause-bar .timer { font-variant-numeric: tabular-nums; font-size: 48px; }
+  .pause-bar button {
+    font-size: 18px; margin-left: 20px; padding: 6px 14px; border-radius: 6px;
+    border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer;
+  }
+  @media print {
+    .toolbar { display: none !important; }
+    .outline { height: auto; overflow: visible; }
+  }
+  .ranger-badge { position: absolute; top: 22px; right: 30px; background: #1b1f23; color: #fff; font-weight: 800; letter-spacing: 0.08em; font-size: 20px; padding: 6px 16px; border-radius: 6px; z-index: 2; pointer-events: none; }
+  .outline-tag { font-size: 13px; font-weight: 700; margin-left: 12px; padding: 2px 8px; border: 1.5px solid #1b1f23; border-radius: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+
+<script type="text/babel" data-type="module">
+{% raw %}
+const DECK_TITLE = "European Green Crab";
+const LESSON_HREF = "/rov2027/task-1-european-green-crab/";
+const SLIDES = [
+ {
+  "kind": "title",
+  "kicker": "MATE ROV 2027, Task 1",
+  "title": "European Green Crab",
+  "subtitle": "An invader, an eelgrass bed and a trap swap",
+  "notes": "About 50 minutes. Worksheet page 1 is for everyone and page 2 is Ranger. Slides marked RANGER are skipped by the Scout view button."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "Warm-up",
+  "title": "A new animal arrives. Nothing here eats it.",
+  "bullets": [
+   "What happens next?",
+   "Talk to your partner"
+  ],
+  "notes": "Let them reach for rabbits in Australia or similar examples. The point is that growth with no limit is fast, and that is what the model in the Ranger part makes visible."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "The invader",
+  "title": "The European green crab",
+  "bullets": [
+   "Eats young clams and other shellfish",
+   "Digs in the bed and damages eelgrass",
+   "Changes the whole food web"
+  ],
+  "notes": "Paraphrase of the 2027 SCOUT Manual, p. 11: its burrowing and foraging disturb sediments and damage or uproot eelgrass, and its predation on native invertebrates can change coastal food webs."
+ },
+ {
+  "kind": "bullets",
+  "pause": 15,
+  "kicker": "Worksheet, page 1",
+  "title": "Draw the food web",
+  "bullets": [
+   "Plankton, young clams, eelgrass, small fish",
+   "Draw the four arrows the sheet describes",
+   "Then add the green crab"
+  ],
+  "notes": "Walk around. Common slip: the arrow pointing from the eater to the food. The sheet says the arrow points the way the food goes. Do not show the next slide until the timer ends."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "Predict",
+  "title": "Now triple the crabs",
+  "bullets": [
+   "What happens to the young clams?",
+   "What happens to the eelgrass?",
+   "What happens to the small fish?",
+   "Follow the arrows"
+  ],
+  "notes": "Clams go down (more eaten), eelgrass goes down (more digging), small fish go down because they hide in eelgrass. The last one is the second-step effect, and it is the one worth waiting for."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "The response",
+  "title": "Trap them and take them out",
+  "bullets": [
+   "Washington Fish and Wildlife works with more than 50 partners",
+   "Traps on the coast and in the Salish Sea",
+   "More than 2 million crabs removed as of June 30, 2026",
+   "It has to keep going"
+  ],
+  "notes": "2027 SCOUT Manual, p. 11. The partners include tribes, Washington Sea Grant, the U.S. Fish and Wildlife Service and NOAA. The figure is the manual's own."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "The task",
+  "title": "Into the Net",
+  "bullets": [
+   "Deploy the new trap upright inside the yellow 40 cm square: 5",
+   "Bring the old trap to the pool deck: 5",
+   "Each trap weighs under 10 N in water"
+  ],
+  "notes": "Scout: 2027 SCOUT Manual, pp. 21 to 22. Ranger: the same two items, 2027 RANGER Manual, p. 28. Both traps are identical: 1/2 inch PVC with green mesh and a U-bolt at the top center as the carrying point."
+ },
+ {
+  "kind": "bullets",
+  "pause": 5,
+  "kicker": "Design talk",
+  "title": "How do you swap a trap without dropping it?",
+  "bullets": [
+   "What does the U-bolt on top let you do?",
+   "What could knock the trap over?",
+   "Talk with your partner"
+  ],
+  "notes": "Five minutes of talk, no handout. Do not design the vehicle for them. Looking for: a hook or gripper that matches the U-bolt, approach from above, and what the thrusters do to a light object. Write their ideas on the board."
+ },
+ {
+  "kind": "bullets",
+  "ranger": true,
+  "kicker": "Ranger: a toy model",
+  "title": "Growth, then trapping",
+  "bullets": [
+   "Each cycle the crabs grow by a fraction r",
+   "Then trapping removes a fraction f",
+   "Next = Now × (1 + r) × (1 − f)",
+   "Start with 100 crabs and r = 0.5"
+  ],
+  "notes": "Ranger only. The numbers are made up for the model; they are not data about real crabs. Write the rule on the board and run one row by hand: 100 × 1.5 = 150, then with f = 0.2, 150 × 0.8 = 120."
+ },
+ {
+  "kind": "bullets",
+  "ranger": true,
+  "pause": 15,
+  "kicker": "Worksheet, page 2",
+  "title": "Fill in the table",
+  "bullets": [
+   "Three columns: f = 0, 0.2, 0.4",
+   "Five cycles each",
+   "Which one keeps the population from growing?"
+  ],
+  "notes": "Ranger only. Calculators or a spreadsheet are fine. Then the Python on the sheet does the same thing. Answers are on the lesson page."
+ },
+ {
+  "kind": "chart",
+  "ranger": true,
+  "compact": true,
+  "kicker": "Ranger: the result",
+  "title": "Three trapping efforts",
+  "chart": {
+   "w": 460,
+   "h": 420,
+   "xmin": 0,
+   "xmax": 8,
+   "ymin": 0,
+   "ymax": 550,
+   "xticks": [
+    0,
+    2,
+    4,
+    6,
+    8
+   ],
+   "yticks": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "xlabel": "Trapping cycle",
+   "ylabel": "Crabs",
+   "invertY": false,
+   "series": [
+    {
+     "name": "no trapping",
+     "color": "#c0392b",
+     "pts": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       2,
+       225
+      ],
+      [
+       3,
+       338
+      ],
+      [
+       3.96,
+       500
+      ]
+     ]
+    },
+    {
+     "name": "20% trapped",
+     "color": "#b8860b",
+     "pts": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       144
+      ],
+      [
+       3,
+       173
+      ],
+      [
+       4,
+       207
+      ],
+      [
+       5,
+       249
+      ],
+      [
+       6,
+       299
+      ],
+      [
+       7,
+       358
+      ],
+      [
+       8,
+       430
+      ]
+     ]
+    },
+    {
+     "name": "40% trapped",
+     "color": "#2a7ae2",
+     "pts": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       90
+      ],
+      [
+       2,
+       81
+      ],
+      [
+       3,
+       73
+      ],
+      [
+       4,
+       66
+      ],
+      [
+       5,
+       59
+      ],
+      [
+       6,
+       53
+      ],
+      [
+       7,
+       48
+      ],
+      [
+       8,
+       43
+      ]
+     ]
+    }
+   ]
+  },
+  "bullets": [
+   "No trapping: it explodes",
+   "20 percent: still grows",
+   "40 percent: it shrinks",
+   "Where is the line between?"
+  ],
+  "notes": "Ranger only. Show after the table is done. The curve for no trapping leaves the top of the chart during cycle 4 (506 crabs) and reaches 2563 by cycle 8. The exact line is f = r / (1 + r) = 1/3 when r = 0.5. At 1/3 the population holds steady at 100."
+ },
+ {
+  "kind": "bullets",
+  "ranger": true,
+  "kicker": "Ranger: limits",
+  "title": "What the model leaves out",
+  "bullets": [
+   "Real crabs do not all grow at the same rate",
+   "Traps catch some places more than others",
+   "Crabs arrive from outside the trapped area",
+   "Trapping effort costs time and money"
+  ],
+  "notes": "Ranger only. Ask what they would add first. A model is useful because it is wrong in ways you can name. The manual says sustained monitoring and population control remain necessary (2027 SCOUT Manual, p. 11)."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "Exit ticket",
+  "title": "One sentence",
+  "bullets": [
+   "Name one thing the green crab changes in the bed",
+   "Name one thing your ROV must do to swap a trap"
+  ],
+  "notes": "Collect the worksheets or read the lines aloud."
+ }
+];
+const { useState, useEffect, useRef, useCallback } = React;
+
+// Generic line chart. series: [{ name, color, pts: [[x, y], ...], dashed }].
+// invertY draws y increasing downward (depth).
+function Chart({ w = 460, h = 400, xmin, xmax, ymin, ymax, xticks, yticks, xlabel, ylabel, series, invertY }) {
+  const L = 62, R = 18, T = 18, B = 56;
+  const pw = w - L - R, ph = h - T - B;
+  const X = x => L + (x - xmin) / (xmax - xmin) * pw;
+  const Y = y => invertY ? T + (y - ymin) / (ymax - ymin) * ph : T + ph - (y - ymin) / (ymax - ymin) * ph;
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fontFamily="Helvetica,Arial,sans-serif">
+      {xticks.map(v => <g key={"x" + v}><line x1={X(v)} y1={T} x2={X(v)} y2={T + ph} stroke="#d0d7de" /><text x={X(v)} y={T + ph + 22} fontSize="16" textAnchor="middle">{v}</text></g>)}
+      {yticks.map(v => <g key={"y" + v}><line x1={L} y1={Y(v)} x2={L + pw} y2={Y(v)} stroke="#d0d7de" /><text x={L - 8} y={Y(v) + 5} fontSize="16" textAnchor="end">{v}</text></g>)}
+      <rect x={L} y={T} width={pw} height={ph} fill="none" stroke="#222" strokeWidth="2" />
+      <text x={L + pw / 2} y={h - 10} fontSize="18" fontWeight="700" textAnchor="middle">{xlabel}</text>
+      <text x="18" y={T + ph / 2} fontSize="18" fontWeight="700" textAnchor="middle" transform={`rotate(-90 18 ${T + ph / 2})`}>{ylabel}</text>
+      {series.map((s, i) => (
+        <g key={i}>
+          <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />
+          {!s.dashed && s.pts.map((p, j) => <circle key={j} cx={X(p[0])} cy={Y(p[1])} r="5" fill={s.color} />)}
+          {s.name && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function renderBullets(bullets) {
+  return (
+    <ul>
+      {bullets.map((b, i) => (
+        <li key={i}>{typeof b === "string" ? b : <a href={b.href}>{b.text}</a>}</li>
+      ))}
+    </ul>
+  );
+}
+
+function PauseBar({ minutes, slideKey }) {
+  const [left, setLeft] = useState(minutes * 60);
+  const [running, setRunning] = useState(false);
+  useEffect(() => { setLeft(minutes * 60); setRunning(false); }, [slideKey, minutes]);
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setLeft(v => (v > 0 ? v - 1 : 0)), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+  const mm = String(Math.floor(left / 60)).padStart(2, "0");
+  const ss = String(left % 60).padStart(2, "0");
+  return (
+    <div className="pause-bar">
+      <span>PAUSE HERE</span>
+      <span>
+        <span className="timer">{mm}:{ss}</span>
+        <button onClick={e => { e.stopPropagation(); setRunning(r => !r); }}>{running ? "Stop" : "Start"}</button>
+      </span>
+    </div>
+  );
+}
+
+function Stage({ slide, aspect, index }) {
+  const arClass = aspect === "4:3" ? "ar-4-3" : "ar-16-9";
+  if (slide.kind === "title") {
+    return (
+      <div className={"stage title-slide " + arClass}>
+        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        <h1 className="slide-title">{slide.title}</h1>
+        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+      </div>
+    );
+  }
+  if (slide.kind === "chart") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title">{slide.title}</h1>
+        <div className="diagram-row">
+          <Chart {...slide.chart} />
+          <div className="slide-body">{renderBullets(slide.bullets)}</div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={"stage " + arClass}>
+      {slide.pause && <PauseBar minutes={slide.pause} slideKey={index} />}
+      <p className="kicker">{slide.kicker}</p>
+      <h1 className="slide-title">{slide.title}</h1>
+      <div className="slide-body">{renderBullets(slide.bullets)}</div>
+    </div>
+  );
+}
+
+function ScaledStage({ slide, aspect, index }) {
+  const outerRef = useRef(null);
+  const [scale, setScale] = useState(1);
+  const designW = 1280;
+  const designH = aspect === "4:3" ? 960 : 720;
+  useEffect(() => {
+    const el = outerRef.current;
+    if (!el) return;
+    const recompute = () => {
+      const rect = el.getBoundingClientRect();
+      const s = Math.min((rect.width * 0.94) / designW, (rect.height * 0.94) / designH);
+      setScale(s > 0 ? s : 1);
+    };
+    recompute();
+    const ro = new ResizeObserver(recompute);
+    ro.observe(el);
+    window.addEventListener("resize", recompute);
+    return () => { ro.disconnect(); window.removeEventListener("resize", recompute); };
+  }, [designH]);
+  return (
+    <div className="stage-outer" ref={outerRef}>
+      <div style={{ transform: `scale(${scale})`, transformOrigin: "center center" }}>
+        <Stage slide={slide} aspect={aspect} index={index} />
+      </div>
+    </div>
+  );
+}
+
+function bulletsToText(bullets) {
+  return bullets.map(b => (typeof b === "string" ? b : b.text)).join(" / ");
+}
+
+function OutlineCard({ slide, heading }) {
+  return (
+    <div className="outline-slide">
+      <h2>{heading}{slide.ranger && <span className="outline-tag">Ranger only</span>}</h2>
+      {slide.pause && <p className="outline-bullets">Stop here: {slide.pause} minutes.</p>}
+      {slide.bullets && <p className="outline-bullets">On slide: {bulletsToText(slide.bullets)}</p>}
+      <div className="outline-notes"><p>{slide.notes}</p></div>
+    </div>
+  );
+}
+
+// ?slide=3 opens on that slide (counting all slides), ?outline=1 opens the
+// speaker notes outline, ?scout=1 leaves out the slides marked Ranger only.
+function initialStateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const slideParam = parseInt(params.get("slide"), 10);
+  const index = Number.isInteger(slideParam) ? Math.min(Math.max(slideParam - 1, 0), SLIDES.length - 1) : 0;
+  return { index, mode: params.get("outline") ? "outline" : "deck", scoutOnly: !!params.get("scout") };
+}
+
+function App() {
+  const initial = initialStateFromUrl();
+  const [index, setIndex] = useState(initial.index);
+  const [showNotes, setShowNotes] = useState(false);
+  const [aspect, setAspect] = useState("16:9");
+  const [mode, setMode] = useState(initial.mode);
+  const [scoutOnly, setScoutOnly] = useState(initial.scoutOnly);
+  const hasRanger = SLIDES.some(s => s.ranger) && SLIDES.some(s => !s.ranger);
+  const list = scoutOnly ? SLIDES.filter(s => !s.ranger) : SLIDES;
+  const i = Math.min(index, list.length - 1);
+  const slide = list[i];
+
+  const next = useCallback(() => setIndex(v => Math.min(v + 1, list.length - 1)), [list.length]);
+  const prev = useCallback(() => setIndex(v => Math.max(v - 1, 0)), []);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (mode !== "deck") { if (e.key === "Escape") setMode("deck"); return; }
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+      else if (e.key === "n" || e.key === "N") setShowNotes(v => !v);
+      else if (e.key === "f" || e.key === "F") toggleFullscreen();
+      else if (e.key === "o" || e.key === "O") setMode("outline");
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mode, next, prev]);
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen();
+  }
+
+  if (mode === "outline") {
+    return (
+      <div className="app">
+        <div className="toolbar">
+          <a className="back-link" href={LESSON_HREF}>&larr; Lesson plan</a>
+          <div className="spacer"></div>
+          <button onClick={() => setMode("deck")}>Back to slides (Esc)</button>
+          <button onClick={() => window.print()}>Print</button>
+        </div>
+        <div className="outline">
+          <h1>{DECK_TITLE}</h1>
+          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides marked Ranger only are left out of the Scout view.</p>
+          {SLIDES.map((s, n) => <OutlineCard slide={s} heading={`${n + 1}. ${s.title}`} key={n} />)}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <div className="stage-outer" style={{ position: "relative" }}>
+        <ScaledStage slide={slide} aspect={aspect} index={i} />
+        {slide.ranger && <div className="ranger-badge">RANGER</div>}
+        <div className="click-zone left" onClick={prev} title="Previous slide"></div>
+        <div className="click-zone right" onClick={next} title="Next slide"></div>
+        <div className="slide-counter-badge">{i + 1} / {list.length}</div>
+      </div>
+      {showNotes && (
+        <div className="notes-panel">
+          <h3>Speaker notes</h3>
+          <p>{slide.notes}</p>
+        </div>
+      )}
+      <div className="toolbar">
+        <a className="back-link" href={LESSON_HREF}>&larr; Lesson plan</a>
+        <div className="spacer"></div>
+        <button onClick={prev} disabled={i === 0}>&larr; Prev</button>
+        <span className="counter">{i + 1} / {list.length}</span>
+        <button onClick={next} disabled={i === list.length - 1}>Next &rarr;</button>
+        {hasRanger && <button className={scoutOnly ? "active" : ""} onClick={() => { setScoutOnly(v => !v); setIndex(0); }}>Scout view</button>}
+        <button className={showNotes ? "active" : ""} onClick={() => setShowNotes(v => !v)}>Notes (N)</button>
+        <button onClick={() => setMode("outline")}>Print notes (O)</button>
+        <button onClick={() => setAspect(a => a === "16:9" ? "4:3" : "16:9")}>{aspect}</button>
+        <button onClick={toggleFullscreen}>Fullscreen (F)</button>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+{% endraw %}
+</script>
+</body>
+</html>
