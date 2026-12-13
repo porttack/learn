@@ -118,6 +118,10 @@ its decks (text outlines under `/rovmate/decks/`, CC BY-NC-SA 4.0, credited to M
 into `_rovmatedecks/` and `_data/rovmate_library.yml`. CSS classes still start with `rov-`. Keep MATE's text on these pages only and
 never mix it into original pages.
 
+### ROV 2027 (`_rov2027/`, `rov2027/`)
+
+Lessons tied to this year's MATE competition (started 2026-12-13, the user: `/rov/` is for what is common to every competition, `/rov2027/` for what is unique to this year, each a header and summary over a blog-like list). A normal collection (`layout: lesson`, `pathway: rov2027`, `nav: none` in `_data/pathways.yml` because the lessons have no single reading order). The index `rov2027/index.md` groups lessons by `task: 1`, `2` or `3` and shows `classes: [scout, ranger]` beside each. A lesson that would still make sense next year goes in `_rov` instead; next season gets its own `/rov2028/` and this one stays as an archive. Printable worksheets are plain pages under `rov2027/` (no layout, like the turtle slides). The same licence rule as `ranger2027-src` applies: paraphrase the manuals, quotes under 25 words, cite the printed page. Seminar lessons link to the Socratic Seminar Kit and handout on porttack.com until the kit moves here. First lessons: `task-2-find-the-eye` and `task-2-robots-dangerous-jobs-seminar`.
+
 ### CS Unplugged (`_unplugged/`)
 
 **Before working on anything under `/unplugged/`, read `_unplugged/README.md`**
