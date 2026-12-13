@@ -5,7 +5,7 @@ task: 2
 classes: [scout, ranger]
 slides: /rov2027/find-the-eye-slides/
 slides_label: "Slides"
-subtitle: "One or two class periods: read a hurricane's position off a map in degrees and minutes, starting from the coordinate plane. Two printable worksheets."
+subtitle: "One or two class periods: read a hurricane's position off a map in degrees and minutes, starting from the coordinate plane. Two printable worksheets. Ranger adds a day with the Hurricane Map Tool."
 source: original
 extra_links:
   - { label: "Worksheet: x and y, then latitude and longitude (2 pages)", url: /rov2027/find-the-eye-worksheet/ }
@@ -22,6 +22,9 @@ extra_links:
 - No standards alignment yet; this lesson is not in a carrier file.
 - Slides added 2026-12-13 (rov2027/find-the-eye-slides.html), built on the Why We Float deck. The speaker notes are Claude's wording. Hilo is quoted from memory in the notes; check it. Only the slide pages were viewed in headless Chrome, not the whole deck.
 - Not viewed in a browser. I only rendered the worksheets to PDF to check that each page fits on one sheet.
+- Hurricane Map Tool (rov2027/maptool.html) linked from Materials 2026-12-13; that link is an addition.
+- Ranger day added 2026-12-13 (the Ranger section, two answer-key paragraphs, the eye-check embed and R marks). All of it is Claude's wording. Check: the sample sheet numbers are from RANGER p. 38 (I read the PDF); the answer key arithmetic was done by hand and from the tool's own category function, not rechecked against NOAA. The 50-minute timing is a guess. A printed data sheet and a hand-plotting grid for step 1 do not exist yet. The slide numbers (12 to 17 and "slide 14") must match the deck; recheck if slides move (slides 18 to 23 are Ranger).
+- The Hurricane Map Tool frames are live copies of the tool (rov2027/maptool.html, ?embed=). They print as the address. Not viewed in a browser.
 -->
 
 Task 2 has a job that has nothing to do with the robot. The team gets a map of the Pacific with a hurricane on it and has one try to say where the eye is, in latitude and longitude, within 5 arcminutes. The points are all or nothing, so before we build anything, we spend a period on how to read a map.
@@ -34,13 +37,13 @@ The trick is that kids already know most of it. It is the coordinate plane from 
 
 **Scout** scores the eye reading at 10 of Task 2's 50 points, and stops there.
 
-**Ranger** scores it at 5 points and adds two more steps (pp. 38 to 41), up to 15 more points:
+**Ranger**<sup style="font-size:0.7em;color:#8a929c;font-weight:600;" title="A little extra for Ranger. Scouts can try it too.">R</sup> scores it at 5 points and adds two more steps (pp. 38 to 41), up to 15 more points:
 
 1. The team then gets a data sheet of 8 latitude and longitude points, in degrees and minutes, with wind speed, pressure and sea surface temperature. They plot all 8 in mapping software and show the judge (5 points).
 2. They make a track image with each point's wind speed and a Saffir-Simpson key (5 points).
 3. They write an AI prompt from the data and show the judge a graphic of the hurricane's predicted path, with at least four estimated points past the last one (5 points).
 
-The skill underneath is the same in both classes, so the two worksheets below serve both. Ranger classes add a day for plotting and predicting.
+The skill underneath is the same in both classes, so the two worksheets below serve both. Ranger classes add a day for plotting and predicting, described in [Ranger: plotting and predicting](#ranger-plotting-and-predicting) below.
 
 ## Learning goals
 
@@ -56,6 +59,7 @@ Students can:
 - [The slides]({{ '/rov2027/find-the-eye-slides/' | relative_url }}). Sixteen slides with a PAUSE HERE bar and timer before each worksheet page. Add `?outline=1` to print the speaker notes.
 - [Worksheet: x and y, then latitude and longitude]({{ '/rov2027/find-the-eye-worksheet/' | relative_url }}). Two pages, one sheet front and back. Page 1 is a 0 to 10 grid. Page 2 is a map from 16°N to 22°N and 150°W to 156°W with ticks every 10 minutes.
 - [Worksheet: the curved map]({{ '/rov2027/find-the-eye-curved-worksheet/' | relative_url }}). One page, for a second day or early finishers. Same part of the Pacific, drawn the way a globe gets flattened.
+- The [Hurricane Map Tool]({{ '/rov2027/maptool/' | relative_url }}). Its eye check is for everyone. Its plotting, wind labels, Saffir-Simpson key and AI prompt are for the Ranger day.<sup style="font-size:0.7em;color:#8a929c;font-weight:600;" title="A little extra for Ranger. Scouts can try it too.">R</sup>
 - Pencils and a ruler per student.
 - A world map or globe for the five-minute launch.
 
@@ -91,6 +95,14 @@ Students can:
 5. 17 + 43/60 = 17.72, and 152 + 22/60 = 152.37, so the point is x = -152.37, y = 17.72.
 6. Partner check. No key.
 
+**Ranger day, the manual's sample sheet (p. 38)**<sup style="font-size:0.7em;color:#8a929c;font-weight:600;" title="A little extra for Ranger. Scouts can try it too.">R</sup>
+
+1. Point 1 is 30°13'N, 76°35'W, which is 30.2167, -76.5833. Point 8 is 33°39'N, 74°54'W, which is 33.65, -74.9.
+2. Categories from the wind speeds, using the manual's table (p. 39): 141 is Category 1; 160 and 163 are Category 2; 194 and 202 are Category 3; 170 is Category 2; 148 and 131 are Category 1.
+3. Wind peaks at point 5 (6 PM, 202 km/h). Pressure is lowest one point earlier, at point 4 (948 mb). Both are the storm's strongest stretch.
+4. It heads north and west for two steps (25' and 18' west), then turns and heads east on every step after that. Latitude gains peak at 55' and fall to 5' by the last step.
+5. The straight-line guess uses the last step, 5' north and 40' east, so it runs almost due east: 33°44'N 74°14'W, 33°49'N 73°34'W, 33°54'N 72°54'W, 33°59'N 72°14'W. Whether the real storm keeps turning is the point of the argument.
+
 **Curved-map sheet** (the map is the same ocean with a different grid; 153°W is the only straight longitude line)
 
 1. Longitude lines get closer together going north.
@@ -105,14 +117,34 @@ Students can:
 
 - **Seconds.** The competition wants degrees, minutes and seconds. One minute is 60 seconds, same idea one level down. Hand students the manual's 18°28'N, 153°11'W and have them write it as a decimal.
 - **Why west is negative.** Longitude counts from a line through Greenwich, England. Going west from it, the numbers get more negative. This is the same number line as the x-axis, rotated onto a globe.
-- **Practice.** The manual lists practice examples for the eye reading under Product Demonstration Resources, on the MATE Competition Class page.
+- **Practice.** The manual lists practice examples for the eye reading under Product Demonstration Resources, on the MATE Competition Class page. Students type their reading from one of those maps, and MATE's answer, into the eye check below. It says how many arcminutes off each value is and whether both are inside 5. (At the competition there is one try and no answer, so this is for practice only.)
 
-## Ranger: plotting and predicting
+{% include maptool-embed.html view="eye" title="The eye check in the Hurricane Map Tool" height="360" %}
 
-Ranger teams do the same reading, then plot 8 points. The next steps for a Ranger class:
+## Ranger: plotting and predicting<sup style="font-size:0.7em;color:#8a929c;font-weight:600;" title="A little extra for Ranger. Scouts can try it too.">R</sup>
 
-- **Plot by hand first.** Page 1 already has the habit: plot a track, see the step between points, predict the next two. Make up 8 points and have students plot them on a grid before they touch software.
-- **Then plot in software.** Mapping programs want decimals more often than degrees and minutes. Page 2's conversion (question 5) is the bridge. The manual names Google Earth, ArcGIS Earth, NASA WorldWind and Marble, and allows another program. I have not checked whether a program written for this site would be accepted; ask MATE before a team depends on it.
-- **The AI step.** The manual asks for an AI-generated graphic of the predicted path. Which tools students may use at school is not settled. Until it is, students can write the prompt and predict the path by hand, as on page 1, and run the AI step at home or at the competition.
+This is a second day, for Ranger classes. Scouts stop at the eye reading, and a Scout class that finishes early can try it too.
 
-Sources: 2027 SCOUT Manual, MATE ROV Competition, Task 2.2, p. 24. 2027 RANGER Manual, Task 2.3, pp. 37 to 41. Paraphrased.
+**The data sheet.** Once the team has reported the eye, right or wrong, the judge hands over eight points, one every two hours. Each row has the time, latitude and longitude in degrees and minutes, wind speed in km/h, pressure in millibars and sea surface temperature in degrees C. It comes on a USB-A thumb drive as a .csv and an .xls, and on paper (2027 RANGER Manual, p. 38). The manual prints a sample sheet that starts at 30°13'N, 76°35'W.
+
+**The tool.** The [Hurricane Map Tool]({{ '/rov2027/maptool/' | relative_url }}) is one page where students do all of it: type or paste the eight rows, see the points plotted with each one's wind speed and the Saffir-Simpson key, and get the AI prompt written from their data. It also saves a .kml that opens in Google Earth. Nothing is stored, so students download what they want to keep. Its checklist follows the three scored items, so a student can see what a judge will look for.
+
+{% include maptool-embed.html view="plot" query="&example=1" title="The data sheet from the manual, plotted in the Hurricane Map Tool" height="560" width="1100" %}
+
+**A caution about the tool.** The manual names Google Earth, ArcGIS Earth, NASA WorldWind and Marble, and says another program is allowed (p. 38). I have not asked MATE whether a page like ours counts. Until someone does, a team that wants to be safe should open the .kml in Google Earth and show the judge that.
+
+**The period (about 50 minutes).**
+
+1. **By hand first (10 min).** Put the first three rows of the manual's sample on the board as decimals and have students plot them on a grid. They have done this on page 1. Ask what the storm is doing.
+2. **Degrees to decimals (5 min).** Slide 19. Minutes divided by 60, and west is negative. This is page 2, question 5, again.
+3. **Plot all 8 (15 min).** Students open the tool and type the eight rows from the printed sheet. Make them type it once, so they see what a mistyped row does: the box turns red, or the storm lands in the wrong ocean. Then switch between Flat and Projected and talk about why the track bends differently. That is the curved-map sheet again.
+4. **Wind speed and the key (5 min).** Each dot is colored by its category and labeled with its wind speed. The manual says one map can satisfy both the plotting and the detailed-track items (p. 40), and this one does.
+5. **Predict (15 min).** Students press the straight-line guess and then argue about it, because a hurricane curves. Then they copy the prompt the tool wrote, change it if they like, and give it to the AI.
+
+{% include maptool-embed.html view="predict" query="&example=1&guess=1" title="A straight-line guess and the AI prompt in the Hurricane Map Tool" height="560" width="1100" %}
+
+**The AI step.** The manual asks for an AI-generated graphic of the predicted path, with at least four estimated points past the last one (p. 41). Which AI tools students may use at school is not settled. Until it is, students can predict the path by hand and write the prompt, and run it at home or at the competition. The tool never calls an AI itself.
+
+**Slides.** Slides 18 to 23 of [the slides]({{ '/rov2027/find-the-eye-slides/' | relative_url }}) are the Ranger day, marked with a small R. Slides 21 to 23 hold the live tool.
+
+Sources: 2027 SCOUT Manual, MATE ROV Competition, Task 2.2, p. 24. 2027 RANGER Manual, Task 2.3, pp. 37 to 41. Paraphrased. Slide photo: Hurricane Lane from the International Space Station, August 21, 2018, NASA, public domain, via Wikimedia Commons.

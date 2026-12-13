@@ -327,6 +327,9 @@ permalink: /rov2027/find-the-eye-slides/
   .diagram-row svg { flex: 0 0 auto; background: #fff; }
   .diagram-row .slide-body { flex: 1 1 auto; font-size: 34px; line-height: 1.4; }
   .diagram-row .slide-body li { margin-bottom: 18px; }
+  .rsup { font-size: 0.55em; font-weight: 700; vertical-align: super; margin-left: 0.35em; color: #8a929c; }
+  .embed-frame { display: block; width: 100%; border: 2px solid var(--border); border-radius: 8px; background: #fff; }
+  .outline-tag { font-size: 13px; font-weight: 700; margin-left: 12px; padding: 2px 8px; border: 1.5px solid #1b1f23; border-radius: 4px; vertical-align: middle; }
   .big-pair { font-size: 54px; line-height: 1.35; margin: 0; }
   .big-pair b { color: var(--accent); }
   .pause-bar {
@@ -339,6 +342,19 @@ permalink: /rov2027/find-the-eye-slides/
     font-size: 18px; margin-left: 20px; padding: 6px 14px; border-radius: 6px;
     border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer;
   }
+  .title-split { display: flex; gap: 48px; align-items: center; }
+  .title-text { flex: 1 1 auto; }
+  .title-split .slide-title { font-size: 60px; }
+  .figbox { flex: 0 0 auto; max-width: 520px; }
+  .figbox img { display: block; max-width: 500px; max-height: 360px; border-radius: 8px; border: 1px solid var(--border); }
+  .credit { margin: 8px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .points-stage { padding: 28px 56px; }
+  .points-stage .slide-title { font-size: 44px; margin-bottom: 12px; }
+  .points-table { width: 100%; border-collapse: collapse; font-size: 22px; line-height: 1.25; }
+  .points-table th, .points-table td { border: 1px solid #d0d7de; padding: 6px 12px; text-align: left; vertical-align: top; }
+  .points-table th { background: #f6f8fa; }
+  .points-table th:nth-child(1), .points-table td:nth-child(1) { width: 50%; }
+  .points-table .none { color: #8a929c; }
 </style>
 </head>
 <body>
@@ -423,6 +439,9 @@ const SLIDES = [
     kicker: "MATE ROV 2027, Task 2",
     title: "Find the Eye",
     subtitle: "From x and y to latitude and longitude",
+    image: "/assets/img/rov2027/hurricane-lane-iss.jpg",
+    alt: "Hurricane Lane seen from the International Space Station, with a clear eye",
+    credit: "Photo: NASA, public domain. Hurricane Lane from the International Space Station, August 21, 2018.",
     notes: "One class period. Two worksheet pages, front and back, handed out face down. The goal is that every student can read a position off a map in degrees and minutes, within 5 minutes, because the competition gives one try and the points are all or nothing."
   },
   {
@@ -545,11 +564,103 @@ const SLIDES = [
     notes: "The competition wants seconds too. One minute is 60 seconds, the same idea one level down. Read the 5-minute rule out of the manual with them. If you have time, ask them what a wrong sign would do to the answer."
   },
   {
+    "kind": "points",
+    "kicker": "Task 2: Zero-G Training Camp (Scout 2.2, Ranger 2.3)",
+    "title": "Where the points are",
+    "col0": "What to do",
+    "rows": [
+      {
+        "item": "Video Assistant Referee: the hurricane eye's latitude and longitude",
+        "scout": "10",
+        "ranger": "5"
+      },
+      {
+        "item": "Use the Telestrator: eight data points on a map, then a detailed track",
+        "scout": "none",
+        "ranger": "up to 10"
+      },
+      {
+        "item": "Expert Analysis: a prompt for the predicted path graphic",
+        "scout": "none",
+        "ranger": "5"
+      }
+    ],
+    "source": "Both are called Video Review: AI Predictions From Satellite Imagery.",
+    "notes": "Scout: Task 2.2 Video Review: AI Predictions From Satellite Imagery, find the eye of the hurricane, 10 points (2027 SCOUT Manual, Task 2, p. 23). Ranger: Task 2.3 with the same name: the eye reading is 5 points, displaying all eight data points and creating a detailed track is 5 plus 5, and the AI prompt for the predicted path is 5 (2027 RANGER Manual, Task 2, pp. 33 to 34). Check the points before the event."
+  },
+  {
     kind: "title",
     kicker: "Next",
     title: "A curved map",
     subtitle: "The same ocean, drawn the way a globe gets flattened",
-    notes: "The one-page curved-map worksheet is for a second day. Ranger classes then plot 8 points and predict a path. Collect page 2 if you want to look at the minutes."
+    notes: "The one-page curved-map worksheet is for a second day. Collect page 2 if you want to look at the minutes. Slides 18 to 23 are the Ranger day: plot the 8 points and predict a path."
+  },
+  {
+    kind: "bullets",
+    ranger: true,
+    kicker: "Ranger: the data sheet",
+    title: "After the eye: eight points",
+    bullets: [
+      "The judge hands you a data sheet",
+      "Plot all 8 points: 5 points",
+      "Wind speed on each, and a key: 5 points",
+      "AI graphic, 4 predicted points: 5 points"
+    ],
+    notes: "Ranger only. Once the team has reported the eye, right or wrong, it gets 8 points with time, latitude, longitude, wind speed, pressure and sea surface temperature, on a USB-A drive as .csv and .xls and on paper (2027 RANGER Manual, Task 2.3, p. 38). Plotting all 8 on a video display is 5 points (p. 38). Each point's wind speed plus a Saffir-Simpson key is 5 points (p. 39). An AI graphic with at least four predicted points past the last one is 5 points (p. 41). Scouts can follow along."
+  },
+  {
+    kind: "bullets",
+    ranger: true,
+    kicker: "Ranger: degrees to decimals",
+    title: "30°13′N, 76°35′W",
+    bullets: [
+      "30 + 13 ÷ 60 = 30.2167",
+      "76 + 35 ÷ 60 = 76.5833",
+      "West is negative: −76.5833",
+      "Mapping tools want decimals"
+    ],
+    notes: "This is page 2, question 5, again, with the first row of the manual's sample sheet (2027 RANGER Manual, p. 38). Minutes divided by 60, then put a minus sign on west and south. Ask what happens if you forget the minus sign: the storm lands in Africa. The tool shows the decimals beside every row, so students can check their own conversion."
+  },
+  {
+    kind: "bullets",
+    ranger: true,
+    pause: 20,
+    kicker: "Ranger: your turn",
+    title: "Plot the data sheet",
+    bullets: [
+      { text: "Open the Hurricane Map Tool", href: "/rov2027/maptool/" },
+      "Type all 8 rows",
+      "Every point shows its wind speed",
+      "Check the list at the bottom"
+    ],
+    notes: "Students type the 8 rows from the printed sheet. Make them type it once: a mistyped row turns red, and a missing W puts the point in the wrong place. Pasting the .csv is fine the second time. The list at the bottom of the tool follows the three scored items. Nothing in the tool is saved, so tell them to download the .kml or the picture if they want to keep it."
+  },
+  {
+    kind: "embed",
+    ranger: true,
+    kicker: "Ranger: the tool",
+    title: "The manual's data sheet, plotted",
+    src: "/rov2027/maptool/?embed=plot&example=1",
+    height: 480,
+    notes: "This is the live tool with the manual's sample sheet (2027 RANGER Manual, p. 38) already loaded. Colors are the Saffir-Simpson categories (p. 39) and each dot shows its wind speed, so one map covers both the plotting and the detailed-track items (p. 40). Drag the map and scroll to zoom. If the arrow keys stop working after you click inside the frame, click the slide margin."
+  },
+  {
+    kind: "embed",
+    ranger: true,
+    kicker: "Ranger: the tool",
+    title: "Flat or projected?",
+    src: "/rov2027/maptool/?embed=map&example=1&proj=flat",
+    height: 520,
+    notes: "Use the Map menu above the map to switch between Flat (latitude and longitude as plain x and y, the coordinate plane from page 1) and Projected (Mercator, the way Google Earth's flat maps are drawn). The track bends differently. Ask which one the competition map looks like. I do not know, so ask students what they see in the practice examples MATE posts. Turn Land off to see the grid alone."
+  },
+  {
+    kind: "embed",
+    ranger: true,
+    kicker: "Ranger: the prediction",
+    title: "A guess, and a prompt for the AI",
+    src: "/rov2027/maptool/?embed=predict&example=1&guess=1",
+    height: 500,
+    notes: "The dashed circles are a straight-line guess from the last two points. A hurricane curves, so ask whether students believe it. The text box is the prompt, built from the track, wind, pressure and sea surface temperature. The manual asks for an AI graphic with at least four predicted points (2027 RANGER Manual, p. 41). The tool does not call an AI. Which AI tools students may use at school is not settled."
   }
 ];
 
@@ -593,18 +704,49 @@ function Diagram({ d }) {
 function Stage({ slide, aspect, index }) {
   const arClass = aspect === "4:3" ? "ar-4-3" : "ar-16-9";
   if (slide.kind === "title") {
-    return (
-      <div className={"stage title-slide " + arClass}>
+    const text = (
+      <div className="title-text">
         {slide.kicker && <p className="kicker">{slide.kicker}</p>}
         <h1 className="slide-title">{slide.title}</h1>
         {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+      </div>
+    );
+    return (
+      <div className={"stage title-slide " + arClass}>
+        {slide.image ? (
+          <div className="title-split">
+            {text}
+            <div className="figbox">
+              <img src={slide.image} alt={slide.alt || ""} />
+              {slide.credit && <p className="credit">{slide.credit}</p>}
+            </div>
+          </div>
+        ) : text}
+      </div>
+    );
+  }
+  if (slide.kind === "points") {
+    return (
+      <div className={"stage compact points-stage " + arClass}>
+        <p className="kicker">{slide.kicker}{slide.ranger && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</p>
+        <h1 className="slide-title">{slide.title}</h1>
+        <PointsTable slide={slide} />
+      </div>
+    );
+  }
+  if (slide.kind === "embed") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}{slide.ranger && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</p>
+        <h1 className="slide-title">{slide.title}</h1>
+        <iframe className="embed-frame" src={slide.src} title={slide.title} style={{ height: slide.height || 470 }}></iframe>
       </div>
     );
   }
   if (slide.kind === "diagram") {
     return (
       <div className={"stage compact " + arClass}>
-        <p className="kicker">{slide.kicker}</p>
+        <p className="kicker">{slide.kicker}{slide.ranger && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</p>
         <h1 className="slide-title">{slide.title}</h1>
         <div className="diagram-row">
           <Diagram d={slide.diagram} />
@@ -616,7 +758,7 @@ function Stage({ slide, aspect, index }) {
   return (
     <div className={"stage " + arClass}>
       {slide.pause && <PauseBar minutes={slide.pause} slideKey={index} />}
-      <p className="kicker">{slide.kicker}</p>
+      <p className="kicker">{slide.kicker}{slide.ranger && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</p>
       <h1 className="slide-title">{slide.title}</h1>
       <div className="slide-body">{renderBullets(slide.bullets)}</div>
     </div>
@@ -653,6 +795,71 @@ function ScaledStage({ slide, aspect, index }) {
   );
 }
 
+const MANUALS = {
+  SCOUT: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20SCOUT%20Manual%20Final_w_CoverPage.pdf",
+  RANGER: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20RANGER%20Manual%20Final_w_CoverPage.pdf",
+};
+
+// Turn "2027 SCOUT Manual, Task 1.1, pp. 20 to 21" into a link to that page.
+function renderNotes(text) {
+  const re = /2027 (SCOUT|RANGER) Manual((?:, [A-Za-z0-9 .,\/()-]+?)?), (pp?)\. (\d+)((?: (?:to|and) \d+)*)/g;
+  const out = [];
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    out.push(text.slice(last, m.index));
+    out.push(<a key={m.index} href={MANUALS[m[1]] + "#page=" + (parseInt(m[4], 10) + 1)} target="_blank" rel="noopener">{m[0]}</a>);
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
+// Generic line chart. series: [{ name, color, pts: [[x, y], ...], dashed }].
+// invertY draws y increasing downward (depth).
+function Chart({ w = 460, h = 400, xmin, xmax, ymin, ymax, xticks, yticks, xlabel, ylabel, series, invertY }) {
+  const L = 62, R = 18, T = 18, B = 56;
+  const pw = w - L - R, ph = h - T - B;
+  const X = x => L + (x - xmin) / (xmax - xmin) * pw;
+  const Y = y => invertY ? T + (y - ymin) / (ymax - ymin) * ph : T + ph - (y - ymin) / (ymax - ymin) * ph;
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fontFamily="Helvetica,Arial,sans-serif">
+      {xticks.map(v => <g key={"x" + v}><line x1={X(v)} y1={T} x2={X(v)} y2={T + ph} stroke="#d0d7de" /><text x={X(v)} y={T + ph + 22} fontSize="16" textAnchor="middle">{v}</text></g>)}
+      {yticks.map(v => <g key={"y" + v}><line x1={L} y1={Y(v)} x2={L + pw} y2={Y(v)} stroke="#d0d7de" /><text x={L - 8} y={Y(v) + 5} fontSize="16" textAnchor="end">{v}</text></g>)}
+      <rect x={L} y={T} width={pw} height={ph} fill="none" stroke="#222" strokeWidth="2" />
+      <text x={L + pw / 2} y={h - 10} fontSize="18" fontWeight="700" textAnchor="middle">{xlabel}</text>
+      <text x="18" y={T + ph / 2} fontSize="18" fontWeight="700" textAnchor="middle" transform={`rotate(-90 18 ${T + ph / 2})`}>{ylabel}</text>
+      {series.map((s, i) => (
+        <g key={i}>
+          {!s.noline && <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />}
+          {!s.dashed && s.pts.map((p, j) => <circle key={j} cx={X(p[0])} cy={Y(p[1])} r="5" fill={s.color} />)}
+          {s.name && !s.noline && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function PointsTable({ slide }) {
+  return (
+    <div className="points-wrap">
+      <table className="points-table" style={{ fontSize: slide.rows.length <= 3 ? 30 : slide.rows.length <= 5 ? 26 : 22 }}>
+        <thead><tr><th>{slide.col0 || "What to do"}</th><th>Scout</th><th>Ranger</th></tr></thead>
+        <tbody>
+          {slide.rows.map((r, i) => (
+            <tr key={i}>
+              <td>{r.item}</td>
+              <td className={r.scout === "none" ? "none" : ""}>{r.scout}</td>
+              <td className={r.ranger === "none" ? "none" : ""}>{r.ranger}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {slide.source && <p className="credit">{slide.source}</p>}
+    </div>
+  );
+}
+
+
 function bulletsToText(bullets) {
   return bullets.map(b => (typeof b === "string" ? b : b.text)).join(" / ");
 }
@@ -660,10 +867,11 @@ function bulletsToText(bullets) {
 function OutlineCard({ slide, heading }) {
   return (
     <div className="outline-slide">
-      <h2>{heading}</h2>
+      <h2>{heading}{slide.ranger && <span className="outline-tag">R: Ranger</span>}</h2>
+      {slide.kind === "embed" && <p className="outline-bullets">On slide: the live Hurricane Map Tool ({slide.src}).</p>}
       {slide.pause && <p className="outline-bullets">Stop here: {slide.pause} minutes.</p>}
       {slide.bullets && <p className="outline-bullets">On slide: {bulletsToText(slide.bullets)}</p>}
-      <div className="outline-notes"><p>{slide.notes}</p></div>
+      <div className="outline-notes"><p>{renderNotes(slide.notes)}</p></div>
     </div>
   );
 }
@@ -672,7 +880,7 @@ function Outline() {
   return (
     <div className="outline">
       <h1>Find the Eye: Slides</h1>
-      <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen.</p>
+      <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides tagged R are the Ranger day. Scout students can try them too.</p>
       {SLIDES.map((s, i) => <OutlineCard slide={s} heading={`${i + 1}. ${s.title}`} key={i} />)}
     </div>
   );
@@ -743,7 +951,7 @@ function App() {
       {showNotes && (
         <div className="notes-panel">
           <h3>Speaker notes</h3>
-          <p>{slide.notes}</p>
+          <p>{renderNotes(slide.notes)}</p>
         </div>
       )}
       <div className="toolbar">
