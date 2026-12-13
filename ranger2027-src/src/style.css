@@ -241,3 +241,8 @@ details.matrix summary { cursor: pointer; }
 .unassigned { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 4px 16px 10px; }
 ul.evidence { padding-left: 18px; font-size: .92rem; } ul.evidence li { margin: 6px 0; }
 .design-card details { margin-top: 6px; }
+
+.plan-chips a.dchip { display: inline-block; text-decoration: none; margin-right: 4px; }
+
+/* a long menu wraps on wide screens instead of hiding its last items */
+@media (min-width: 720px) { .nav { flex-wrap: wrap; overflow-x: visible; } }

@@ -16,8 +16,11 @@ export function Cite({ c }) {
   );
 }
 export const Cites = ({ cite, max }) => {
-  const list = (cite || []).slice(0, max || 99);
-  return list.length ? <div className="cites" aria-label="Citations">{list.map((c, i) => <Cite key={i} c={c} />)}{max && cite.length > max ? <span className="more">+{cite.length - max} more</span> : null}</div> : null;
+  // two facts on the same page and section share one chip
+  const seen = new Set();
+  const all = (cite || []).filter((c) => { const k = citeFull(c); if (seen.has(k)) return false; seen.add(k); return true; });
+  const list = all.slice(0, max || 99);
+  return list.length ? <div className="cites" aria-label="Citations">{list.map((c, i) => <Cite key={i} c={c} />)}{max && all.length > max ? <span className="more">+{all.length - max} more</span> : null}</div> : null;
 };
 
 export const Tags = ({ tags }) => (

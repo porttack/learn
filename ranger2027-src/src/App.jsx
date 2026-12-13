@@ -3,11 +3,12 @@ import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom"
 import { SlidesIndex, DeckPage } from "./slides.jsx";
 import { PlanPage } from "./plan.jsx";
 import { PlanDetail } from "./plans.jsx";
+import { AutonomyIndex, AutonomyDetail } from "./autonomy.jsx";
 import { SearchPage, GroupPage, TopicPage, ItemPage, RulesPage, TasksPage, ChangesPage, ProjectsPage, ProjectDetail, GlossaryPage, TablesPage, AboutPage, NotFound } from "./pages.jsx";
 
 const NAV = [
   ["/", "Search", true], ["/rov", "ROV"], ["/float", "Float"], ["/team", "Team"], ["/projects", "Projects"], ["/plan", "Plan the work"], ["/plans/b", "Plan B"],
-  ["/tasks", "Tasks and points"], ["/rules", "Rules"], ["/changes", "What changed"], ["/slides", "Slides"], ["/glossary", "Glossary"], ["/tables", "Tables"], ["/about", "About"],
+  ["/tasks", "Tasks and points"], ["/autonomy", "Autonomy"], ["/rules", "Rules"], ["/changes", "What changed"], ["/slides", "Slides"], ["/glossary", "Glossary"], ["/tables", "Tables"], ["/about", "About"],
 ];
 
 function ScrollTop() {
@@ -46,6 +47,8 @@ export default function App() {
           <Route path="/rules/:id" element={<ItemPage rule />} />
           <Route path="/item/:id" element={<ItemPage />} />
           <Route path="/tasks" element={<TasksPage />} />
+          <Route path="/autonomy" element={<AutonomyIndex />} />
+          <Route path="/autonomy/:slug" element={<AutonomyDetail />} />
           <Route path="/changes" element={<ChangesPage />} />
           <Route path="/plan" element={<PlanPage />} />
           <Route path="/plans/b" element={<PlanDetail />} />

@@ -22,7 +22,7 @@ export const GROUPS = ["ROV", "Float", "Team"];
 export const topicsIn = (g) => Object.entries(TOPICS).filter(([, v]) => v.group === g);
 
 export const TYPES = {
-  qa: "Q&A", rule: "Rule", task: "Task", glossary: "Glossary", change: "Change", table: "Table", project: "Project", section: "Section", design: "Design option",
+  qa: "Q&A", rule: "Rule", task: "Task", glossary: "Glossary", change: "Change", table: "Table", project: "Project", section: "Section", design: "Design option", autonomy: "Autonomy",
 };
 
 // ---------- citations ----------
@@ -63,12 +63,14 @@ for (const e of data.projects) add(e.kind === "project"
   ? { type: "project", id: e.id, title: `Project ${e.number}: ${e.title}`, text: e.goal, extra: `${e.owns} ${e.design_questions.join(" ")} ${e.turn_in.join(" ")} ${e.bom_traps.join(" ")}`, tags: e.tags, vehicle: e.vehicle, cite: e.cite, raw: e }
   : { type: "project", id: e.id, title: e.title, text: "How pair projects work: turn-ins, gates, the BOM standard.", extra: e.turn_ins.join(" "), tags: e.tags, vehicle: e.vehicle, cite: [], raw: e });
 for (const e of data.plan.filter((x) => x.kind === "design")) add({ type: "design", id: `b:${e.id}`, title: `Plan B, ${e.code}: ${e.name}`, text: [e.summary, e.scope].filter(Boolean).join(" "), extra: "plan teacher's plan thirteen designs who does what", tags: e.tags, vehicle: e.vehicle, cite: [], raw: e });
+for (const e of data.autonomy.filter((x) => x.kind === "opportunity")) add({ type: "autonomy", id: e.id, title: `Autonomy: ${e.title}`, text: e.blurb, extra: `autonomous autonomy ${e.task} ${e.how.map((h) => h.text).join(" ")} ${e.rules.map((h) => h.text).join(" ")}`, tags: e.tags, vehicle: e.vehicle, cite: [], raw: e });
+for (const e of data.autonomy.filter((x) => x.kind === "candidate")) add({ type: "autonomy", id: e.id, title: `Autonomy (judgment): ${e.title}`, text: e.caveat, extra: `autonomous autonomy candidate ${e.task} ${e.why.map((h) => h.text).join(" ")}`, tags: e.tags, vehicle: e.vehicle, cite: [], raw: e });
 for (const s of data.sections) add({ type: "section", id: `sec:${s.doc}:${s.section}`, title: s.section, text: `${docs[s.doc].title}, p. ${s.printed_page}`, vehicle: "team", cite: [{ doc: s.doc, printed_page: s.printed_page, section: s.section }], raw: s });
 
 export const byId = Object.fromEntries(items.map((i) => [i.id, i]));
 export const rulesList = items.filter((i) => i.type === "rule");
 export const changeByRule = Object.fromEntries(data.changes.filter((c) => c.rule).map((c) => [c.rule, c]));
-export const pathFor = (it) => (it.type === "design" ? "/plans/b" : it.type === "rule" ? `/rules/${it.id}` : it.type === "project" && it.raw.kind === "project" ? `/projects/${it.raw.number}` : it.type === "project" ? "/projects" : `/item/${it.id}`);
+export const pathFor = (it) => (it.type === "autonomy" ? (it.raw.kind === "opportunity" ? `/autonomy/${it.raw.slug}` : "/autonomy") : it.type === "design" ? "/plans/b" : it.type === "rule" ? `/rules/${it.id}` : it.type === "project" && it.raw.kind === "project" ? `/projects/${it.raw.number}` : it.type === "project" ? "/projects" : `/item/${it.id}`);
 
 // related: items whose citations mention the same rule
 export function relatedTo(it) {

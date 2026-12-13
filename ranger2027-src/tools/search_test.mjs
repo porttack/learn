@@ -47,7 +47,7 @@ ok(lib.citeFull(lib.byId["ELEC-009R"].cite[0]) === "2027 RANGER Competition Manu
 // data sanity
 ok(lib.items.filter((i) => i.type === "rule").length === 92, "92 rules");
 ok(lib.items.filter((i) => i.type === "qa").length >= 300, "300+ Q&As");
-const noPage = lib.items.filter((i) => i.type !== "project" && i.type !== "section" && i.type !== "design" && !(i.cite || []).length);
+const noPage = lib.items.filter((i) => i.type !== "project" && i.type !== "section" && i.type !== "design" && i.type !== "autonomy" && !(i.cite || []).length);
 ok(noPage.length === 0, `every item has a citation (${noPage.length} without)`);
 ok(!JSON.stringify(lib.items).includes('"find"'), "no checker-only find phrases shipped");
 // Plan B: designs are findable, the plan reads the shared scored items, and the numbers reconcile with the manual
@@ -75,6 +75,20 @@ ok(ev.every((e) => e.cite && e.cite.length), `all ${ev.length} evidence lines ci
 ok(it.filter((e) => e.kind === "gap").length === 7 && it.filter((e) => e.kind === "gap").every((g) => g.cite.length), "7 'what this plan leaves out' items, each cited");
 ok(it.filter((e) => e.kind === "unassigned").map((e) => e.name).join("|") === "Room organization and inventory|Practice props", "the two items you named as unassigned");
 ok(!JSON.stringify(dd).includes("Plan A") && !JSON.stringify(dd).includes("Option A"), "no Plan A or Option A text left in the shipped data");
+// autonomy section: the claims on the page are true of the task list
+ok(lib.search("autonomous docking").some((i) => i.id === "aut-docking"), '"autonomous docking" finds the docking page');
+ok(lib.search("surface after losing communications").some((i) => i.id === "aut-surfacing"), '"surface after losing communications" finds the surfacing page');
+ok(lib.search("species video program").some((i) => i.id === "aut-species"), '"species video program" finds the species page');
+const au = dd.autonomy, opp = au.filter((e) => e.kind === "opportunity");
+const taskSteps = dd.tasks.filter((t) => t.kind === "item" && t.task !== "extra" && t.counts !== false);
+const twenty = taskSteps.filter((t) => t.points === 20).map((t) => t.id).sort().join(",");
+ok(Math.max(...taskSteps.map((t) => t.points)) === 20 && twenty === "t1-2-identify,t2-4-dock,t2-6-surface", `within the three tasks the biggest single steps are the three autonomous ones, tied at 20 (${twenty})`);
+const prem = opp.filter((o) => o.premium != null);
+ok(prem.length === 3 && prem.reduce((a, o) => a + o.premium, 0) === 30, "autonomy premium is 10 + 10 + 10 = 30 points");
+ok(opp.length === 4 && au.filter((e) => e.kind === "candidate").every((c) => c.judgment === true), "4 opportunities, and every 'what looks suited' candidate is marked judgment");
+const nested = JSON.stringify(au).match(/"cite":\[\{/g) || [];
+ok(nested.length >= 40, `autonomy section has ${nested.length} cited statements`);
+ok(!JSON.stringify(au).includes('"find"'), "no checker-only find phrases in the autonomy section");
 // slide decks: three decks, every slide and detail slide cites a page, no checker-only fields
 const decks = (await server.ssrLoadModule("/src/slides.jsx")) && JSON.parse((await import("node:fs")).readFileSync(new URL("../src/data/data.json", import.meta.url), "utf8")).decks;
 ok(decks.length === 4, "4 slide decks: " + decks.map((d) => d.id).join(", "));

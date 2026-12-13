@@ -42,6 +42,10 @@ Then commit `ranger2027/` and the source. Pushing publishes it.
 - **Data:** the scored items live once in `data/content/tasks.json`. `data/content/plans/plan-b.json` (from `plans_src.py`) only references item ids, and holds the designs, the evidence lines and the gaps. Props, deliverables with due dates, the event people count and open questions are in `breakdown_src.py`. The checker fails on an unknown item or design, an item assigned twice, an evidence line or gap without a citation, or a dependency loop.
 - The grouping of steps into designs is a judgment, not a rule of the manual. `REVIEW.md` lists what was given and what was inferred.
 
+## Autonomy section
+
+`#/autonomy` (overview) and `#/autonomy/species`, `docking`, `surfacing`, `float`, from `data/content/autonomy_src.py`. It gathers everywhere the manual scores or defines autonomy (cited and checked), what changed since 2026, and a few clearly marked judgment candidates. The numbers on the overview (3 tasks, 60 points, 30 premium, 70 float) are computed from `tasks.json` and tested in `tools/search_test.mjs`. Anything that is the author's reading, and not the manual's words, is marked "judgment" on the page and listed in `REVIEW.md`.
+
 ## Slide decks
 
 Four decks at `#/slides/tasks`, `#/slides/subsystems`, `#/slides/changes` and `#/slides/planb` (Plan B, for presenting). They are built from the reviewed content by `data/content/decks_src.py` (edit that file, run it, then run the checker). Every slide and every detail slide must cite a page, and the checker fails if one does not.

@@ -73,8 +73,22 @@ L += ["## 4. Plan B (the teacher's plan) and Plan the work", "",
  "**Planner (`#/plan`).** Unchanged in purpose: no default numbers, no verdict wording, nothing stored, the manual's own people count at the event, open questions at the end. It now uses Plan B's 13 designs (no plan switch). Tested: 5 people x 3 h x 10 weeks = 150 h, estimates of 40 + 30 + 20 = 90 h, 60 percent, three items claimed, per-person hours 20 and 70; state restored from the address; nothing written to the browser.", "",
  "**Other changes this made:** `#/tasks` now lists the scoring outside the three tasks in full (12 rows, including the 300 engineering and communication points, the safety scoring and size and weight as 30 and 30) because the plan shares that list. The questions to talk about in the planner are mine and meant to be open.", ""]
 
+# autonomy section
+au = ld("autonomy.json"); opps = [e for e in au if e["kind"] == "opportunity"]; cands = [e for e in au if e["kind"] == "candidate"]
+nstat = 2 * len(opps) + sum(len(e.get(k, [])) for e in opps for k in ("how", "rules", "docs", "practice", "before")) + sum(len(e["why"]) for e in cands) + sum(len(e["lines"]) for e in au if e["kind"] == "clarify")
+L += ["## 5. What wants to be autonomous (`#/autonomy`)", "",
+ "**What it is.** A section with an overview and four detail pages (species in a video, docking, surfacing after losing communications, the float). It collects every place the manual scores or defines autonomy, with the page to check. I searched both manuals for every use of autonomous, hands-free and hands-off, so the three scored tasks are all of them in 2027.", "",
+ f"**Facts (cited and checked, {nstat} statements):** the three scored autonomy tasks and their points (species 20 against 10 by hand, docking 20 against 10, surfacing 20 against 10 for a program started first and 5 for floating up); how the manual defines autonomous in each task; who starts it; the retry rules; the documents (program explanation, protocol); the practice resources; and what 2026 had (photogrammetry 3D model, crab image recognition 15 against 5, float sending its data on its own). Docking and the loss of communications test are new in 2027: the 2026 manual has no docking task, and its only on/off switch was for lasers.", "",
+ "**Numbers on the overview, and how they are defined:** 60 = the three 20 point steps that need autonomy for the full score. 30 = the premium over the next best way (10 for each of the three; for surfacing the gap to floating up is 15, I used the gap to the next best program, 10). 70 = the float's points. These are computed from the task list by a test, not typed in.", "",
+ "**Judgment (marked as such on the page, please read):**", "",
+ "- **The float.** The manual never calls the RANGER float autonomous. It says the float must operate independently, with no tether, and that any commands sent after deployment must be described. Presenting it as an autonomy opportunity is my reading of those rules, and the page says so.",
+ "- **'What looks suited to autonomy'.** " + "; ".join(e["title"] for e in cands) + ". Each carries cited manual facts, then a judgment note saying the manual does not score it as autonomy. The manual gives no sink rate for the dropped tool, so whether automation pays there is only something practice can show.",
+ "- **'Who starts it' and 'what counts as autonomous'** are my condensations of long paragraphs. They are cited, but check them against the pages before presenting. The three definitions really do differ (species: a person may load and start it; docking: pilot positions and presses start, then hands-off; surfacing: nothing may be started in advance), and that difference is the main point of the overview.",
+ "- **Plan B designs** shown for each opportunity are read from the Plan B mapping, including the supporting designs I chose (see section 4).",
+ "- **Search:** 'autonomous docking' puts the docking page 4th, after the existing Q&As on the same topic. That seemed fine, but say if you want the section to rank first.", ""]
+
 # extraction notes
-L += ["## 5. Extraction notes", "",
+L += ["## 6. Extraction notes", "",
  f"- Rules found: {len(rules)} in the 2027 manual. The extractor reported no numbering gaps for the manuals.",
  "- `IP-20`, `IP-30` and the splitter model numbers `HD-102` and `HDS-102` look like rule IDs but are not. They are ignored.",
  "- One rule list in DOC-005 wraps across a line (`FLUID-` then a number). It was read as intended.",
@@ -83,14 +97,14 @@ L += ["## 5. Extraction notes", "",
 # spot-check sample
 rng = random.Random(2027)
 sample = rng.sample(qa, 15)
-L += ["## 6. A random sample to spot-check", "",
+L += ["## 7. A random sample to spot-check", "",
  "Fifteen Q&As chosen with a fixed seed (2027), so everyone checks the same ones. For each, open the cited page and confirm the answer says what the manual says. If three or more are wrong, widen the check.", "",
  "| Item | Answer | Where to read |", "|---|---|---|"]
 for e in sorted(sample, key=lambda x: x["id"]):
     L.append(f'| `{e["id"]}` {one(e["q"])} | {one(e["a"])} | {cites(e["cite"])} |')
 multi = [e for e in qa if len({(c["doc"], c["printed_page"]) for c in e["cite"]}) >= 3]
 L += ["", f"**{len(multi)} Q&As rest on three or more pages.** These are the most likely to blur two rules: " + ", ".join(f'`{e["id"]}`' for e in multi) + ".", ""]
-L += ["## 7. Still open", "",
+L += ["## 8. Still open", "",
  "- The real MATE PDF addresses are not in `config/pdfs.json`, so citations are plain text, not links.",
  "- The pair-projects deck is not built. It waits on the review of `PROJECTS-REVIEW.md`.",
  "- Regional differences are mentioned throughout the manual. The site follows the World Championship rules and says when a rule may differ at a regional. Add your own regional's dates once known.",
