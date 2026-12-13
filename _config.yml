@@ -95,7 +95,6 @@ exclude:
   - LICENSE
   - tools/
   - source/
-  - ranger2027-src/
   - vendor/
   - working-in-python/CNAME
   # turtlelab/ is TurtleLab, an AGPL app published as plain static files.
