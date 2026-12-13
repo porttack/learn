@@ -118,7 +118,7 @@ repo (`../rov`, rov.porttack.com), and the SLV program calendar is `../slvrov` (
 rov.porttack.com (the core lessons went to `/lessons/`), keeping `?` and `#`. Delete them when nothing links there. The generators
 (`build_rovmate_library.py`, `build_landmap.py`) and the Hurricane checker went with the content.
 
-**Still here:** `rov/resources.md` (an inventory of every ROV resource, describing "this site"; needs a rewrite),
+**Still here:** the ROV inventory moved to rov.porttack.com/resources/ on 2026-12-13 (the untracked `rov/resources.md` here is an old copy; delete it),
 `_rovrobotics/` (the unused studio pathway, an archive), the `ranger2027` navigator, the MATE map under `standards/mate/`, the CS50
 Profiling Float pages and Argo data that the ROV 2027 float lessons load from here by full address (do not move
 `assets/js/cs50psets/float-data.js`, `float-sim-data.js` or `assets/img/cs50psets/argo-float-aranda.jpg` without telling
