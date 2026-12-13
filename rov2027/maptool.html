@@ -1,0 +1,653 @@
+---
+title: "Hurricane Map Tool"
+permalink: /rov2027/maptool/
+---
+{% raw %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+DRAFT NOTES (delete before publishing)
+- Written by Claude, 2026-12-13, from the pasted summary of the 2027 RANGER manual Task 2.3 (printed pp. 37 to 41) and the SCOUT manual Task 2.2 (printed p. 24). I read both PDFs in attic/. Scout and Ranger use the same eye rule (5 arcminutes, degrees, minutes and seconds, one try); Scout scores it at 10 points, Ranger at 5.
+- The sample data in the "Load the manual's example" button is the table on RANGER p. 38. The two practice examples MATE posts online were not checked.
+- Category cutoffs are the manual's table (p. 39). The manual's table leaves exactly 252 km/h out of both Category 4 (209 to 251) and Category 5 (> 252); this page calls 252 a Category 5. The cutoffs are not checked against NOAA.
+- The prompt text and the straight-line guess are Claude's wording. The straight-line guess is a sanity check, not a forecast.
+- The map uses no outside requests unless a student ticks "Show a map background", which loads OpenStreetMap tiles. Not tried on the school network.
+- Land (added 2026-12-13): rov2027/land.js is Natural Earth 1:50m land (public domain), simplified to 0.02 degrees by tools/build_landmap.py (source: the ne_50m_land.geojson file at github.com/nvkelso/natural-earth-vector, not re-checked against naturalearthdata.com). Loaded only when Land is ticked. Lakes are skipped; islands under 0.004 square degrees are dropped. "Flat" is plain latitude and longitude as x and y; "Projected" is Mercator. Which one MATE's competition map uses is unknown (the manual only says it has latitude and longitude lines).
+- Nothing is saved in the browser. The page has not been opened in a browser by Claude; only the parsing and KML code was run in Node.
+-->
+<title>Hurricane Map Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/img/rov/favicon.svg">
+<style>
+  :root { --ink:#1b1f23; --muted:#57606a; --rule:#d0d7de; --accent:#2a7ae2; --bg:#eef2f6; --bad:#b42318; --good:#1a7f37; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  header { max-width:1320px; margin:0 auto; padding:14px 18px 0; }
+  header h1 { margin:0 0 4px; font-size:24px; }
+  header p { margin:0 0 6px; color:var(--muted); max-width:70em; }
+  header a { color:var(--accent); }
+  .wrap { max-width:1320px; margin:0 auto; padding:10px 18px 40px; display:grid;
+    grid-template-columns: minmax(380px, 470px) 1fr; gap:16px; align-items:start; }
+  @media (max-width: 1000px) { .wrap { grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid var(--rule); border-radius:8px; margin-bottom:10px; }
+  summary { cursor:pointer; padding:10px 14px; font-weight:600; font-size:16px; }
+  .body { padding:2px 14px 14px; }
+  .body p { margin:6px 0; }
+  .hint { color:var(--muted); font-size:13px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-top:8px; }
+  input[type=text] { width:100%; padding:6px 8px; font:inherit; border:1px solid #aab2bb; border-radius:5px; background:#fff; }
+  input.bad { border-color:var(--bad); background:#fff4f2; }
+  button { font:inherit; padding:6px 12px; border-radius:6px; cursor:pointer; border:1px solid #2a7ae2; background:#2a7ae2; color:#fff; }
+  button.alt { background:#fff; color:var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th { text-align:left; font-weight:600; color:var(--muted); padding:2px 3px; font-size:12px; }
+  td { padding:2px 3px; vertical-align:middle; }
+  td input { padding:4px 5px; font-size:13px; }
+  td.n { width:22px; color:var(--muted); text-align:right; }
+  td.dec { font-size:11px; color:var(--muted); white-space:nowrap; }
+  .out { margin-top:8px; padding:8px 10px; background:#f6f8fa; border:1px solid var(--rule); border-radius:6px; font-size:14px; }
+  .ok { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; }
+  textarea { width:100%; min-height:150px; font:13px/1.4 ui-monospace,Menlo,Consolas,monospace; padding:8px; border:1px solid #aab2bb; border-radius:5px; }
+  .mapcol { position:sticky; top:10px; }
+  @media (max-width: 1000px) { .mapcol { position:static; order:-1; } }
+  .mapbox { background:#fff; border:1px solid var(--rule); border-radius:8px; padding:8px; }
+  #map { width:100%; height:auto; display:block; touch-action:none; cursor:grab; user-select:none; }
+  #map:active { cursor:grabbing; }
+  .check { list-style:none; margin:6px 0 0; padding:0; }
+  .check li { padding:3px 0; font-size:14px; }
+  .check b { display:inline-block; min-width:56px; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 8px; font-size:14px; }
+  .toolbar label { display:inline-flex; gap:5px; align-items:center; margin:0; color:var(--ink); }
+  /* embedded in a lesson or a slide: ?embed=map | eye | plot | predict */
+  body[data-embed] header { display:none; }
+  body[data-embed] .wrap { padding:6px; gap:10px; }
+  body[data-embed] .mapcol { position:static; }
+  body[data-embed] .mapbox .hint { display:none; }
+  body[data-embed] textarea { min-height:90px; }
+  body[data-embed=map] .controls, body[data-embed=eye] .mapcol { display:none; }
+  body[data-embed=map] .wrap, body[data-embed=eye] .wrap { grid-template-columns:1fr; }
+  body[data-embed=eye] details:not(#d1), body[data-embed=plot] details:not(#d2), body[data-embed=predict] details:not(#d3) { display:none; }
+  body[data-embed=plot] .wrap, body[data-embed=predict] .wrap { grid-template-columns:minmax(300px, 500px) 1fr; }
+  @media print {
+    body { background:#fff; }
+    header, .controls, .toolbar, .check, .noprint { display:none !important; }
+    .wrap { display:block; padding:0; } .mapcol { position:static; }
+    .mapbox { border:0; padding:0; }
+    @page { size: letter landscape; margin: 0.5in; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hurricane Map Tool</h1>
+  <p>Type or paste the data sheet, and the map plots every point, labels each with its wind speed and shows the Saffir-Simpson key. It also checks your eye reading and writes the AI prompt. Nothing here is saved, so download your files before you close the page.</p>
+  <p class="hint">Scout teams only need step 1. Ranger teams do all four. Why 5 arcminutes, and how to read a map: <a href="/rov2027/task-2-find-the-eye/">Find the Eye</a>.</p>
+</header>
+
+<div class="wrap">
+<div class="controls">
+
+<details open id="d1">
+<summary>1. Check the eye position</summary>
+<div class="body">
+  <p class="hint">Report latitude and longitude in degrees, minutes and seconds. You must be within 5 arcminutes (5') of the true position, on both. Type a position any way you like: <b>18 28 N</b>, <b>18°28'30" N</b> or <b>-153.1833</b>.</p>
+  <div class="two">
+    <div><label for="myLat">My latitude</label><input type="text" id="myLat" placeholder="18°28' N"></div>
+    <div><label for="myLon">My longitude</label><input type="text" id="myLon" placeholder="153°11' W"></div>
+    <div><label for="trLat">Practice answer, latitude</label><input type="text" id="trLat"></div>
+    <div><label for="trLon">Practice answer, longitude</label><input type="text" id="trLon"></div>
+  </div>
+  <div class="out" id="eyeOut">Fill in all four boxes to see how close you are.</div>
+  <p class="hint">At the competition you only get one try and nobody tells you the answer. This box is for practice with MATE's posted examples, where the answer is given.</p>
+</div>
+</details>
+
+<details open id="d2">
+<summary>2. Enter the data sheet (8 points)</summary>
+<div class="body">
+  <p class="hint">Click a box and type, or copy the table from the spreadsheet or the .csv and paste it into the first box of Time. Columns are Time, Latitude, Longitude, Wind, Pressure, Sea Surface Temperature. Write west longitudes with a W, or with a minus sign.</p>
+  <div class="row">
+    <button class="alt" id="loadEx" type="button">Load the manual's example</button>
+    <button class="alt" id="clearAll" type="button">Clear</button>
+    <label style="margin:0;color:var(--accent);cursor:pointer">Open a .csv file <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" style="display:none"></label>
+  </div>
+  <table id="dataTable" aria-label="Data sheet">
+    <thead><tr><th></th><th>Time</th><th>Latitude</th><th>Longitude</th><th>Wind km/h</th><th>mb</th><th>SST °C</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="row"><button class="alt" id="addRow" type="button">Add a row</button></div>
+  <p class="hint" id="rowNote"></p>
+</div>
+</details>
+
+<details open id="d3">
+<summary>3. Predicted path</summary>
+<div class="body">
+  <p class="hint">The AI graphic must show at least four predicted points past MATE's last point. Put the four points you got from the AI here to see them on your map next to your data. Wind is optional.</p>
+  <table id="predTable" aria-label="Predicted points">
+    <thead><tr><th></th><th>Latitude</th><th>Longitude</th><th>Wind km/h</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="row">
+    <button class="alt" id="addPred" type="button">Add a row</button>
+    <button class="alt" id="guess" type="button">Fill 4 rows with a straight-line guess</button>
+  </div>
+  <p class="hint">A hurricane curves, so the straight-line guess is only a starting point. Compare it with what the AI gives you and ask which one you believe.</p>
+  <label for="prompt">Prompt for the AI, built from your data (edit it)</label>
+  <textarea id="prompt" spellcheck="false"></textarea>
+  <div class="row"><button type="button" id="copyPrompt">Copy the prompt</button><span class="hint" id="copyNote"></span></div>
+</div>
+</details>
+
+<details open id="d4">
+<summary>4. Show the judge, and save</summary>
+<div class="body">
+  <ul class="check" id="checks"></ul>
+  <div class="row noprint">
+    <button type="button" id="dlKml">Download for Google Earth (.kml)</button>
+    <button type="button" class="alt" id="dlPng">Download picture (.png)</button>
+    <button type="button" class="alt" id="dlSvg">Download picture (.svg)</button>
+    <button type="button" class="alt" id="dlCsv">Download data in decimal degrees (.csv)</button>
+    <button type="button" class="alt" id="print">Print the map</button>
+  </div>
+  <p class="hint">The .kml opens in Google Earth, ArcGIS Earth, NASA WorldWind and Marble. Each point is a colored dot labeled with its wind speed and category. The key is on this page's map, so show the judge either one.</p>
+</div>
+</details>
+
+</div>
+
+<div class="mapcol">
+  <div class="mapbox">
+    <div class="toolbar">
+      <button type="button" class="alt" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" class="alt" id="zout" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="alt" id="fit">Fit all points</button>
+      <label>Map <select id="proj"><option value="flat">Flat (x is longitude, y is latitude)</option><option value="merc">Projected (Mercator)</option></select></label>
+      <label><input type="checkbox" id="land" checked> Land</label>
+      <label><input type="checkbox" id="showTime"> Times</label>
+      <label><input type="checkbox" id="showPres"> Pressure</label>
+      <label id="tilesLabel"><input type="checkbox" id="tiles"> Street map background (needs Projected; loads from OpenStreetMap)</label>
+    </div>
+    <div id="mapHost"></div>
+    <p class="hint noprint" style="margin:6px 0 0">Drag to move the map, scroll to zoom. Grid lines are in degrees and minutes. Flat is the coordinate plane from math class: equal steps in degrees across and up. Projected is how Google Earth's flat maps and most charts are drawn: north and south stretch toward the poles so shapes keep their angles. The coastlines are simplified, so use the grid, not the coast, to read a position.</p>
+  </div>
+</div>
+</div>
+
+<script>
+/* ---------- pure helpers (tested in Node; keep free of the DOM) ---------- */
+//#PURE-START
+const CATS = [
+  { id:'5',  name:'Category 5',          range:'252 or more', color:'#ff6060' },
+  { id:'4',  name:'Category 4',          range:'209 to 251',  color:'#ff8f20' },
+  { id:'3',  name:'Category 3',          range:'178 to 208',  color:'#ffc140' },
+  { id:'2',  name:'Category 2',          range:'154 to 177',  color:'#ffe775' },
+  { id:'1',  name:'Category 1',          range:'119 to 153',  color:'#ffffb0' },
+  { id:'TS', name:'Tropical Storm',      range:'62 to 118',   color:'#00e6e0' },
+  { id:'TD', name:'Tropical Depression', range:'61 or less',  color:'#5ebaff' }
+];
+function catOf(w) {
+  if (!(w >= 0)) return null;
+  const id = w >= 252 ? '5' : w >= 209 ? '4' : w >= 178 ? '3' : w >= 154 ? '2' : w >= 119 ? '1' : w >= 62 ? 'TS' : 'TD';
+  return CATS.find(c => c.id === id);
+}
+// Returns { v, noHem } or null. axis is 'lat' or 'lon'.
+function parseCoord(s, axis) {
+  s = String(s == null ? '' : s).trim();
+  if (!s) return null;
+  const hems = s.match(/[NSEW]/gi) || [];
+  if (hems.length > 1) return null;
+  const hem = (hems[0] || '').toUpperCase();
+  if (hem && (axis === 'lat' ? 'NS' : 'EW').indexOf(hem) < 0) return null;
+  const nums = s.match(/\d+(?:\.\d+)?/g);
+  if (!nums || nums.length > 3) return null;
+  const d = +nums[0], m = +(nums[1] || 0), sec = +(nums[2] || 0);
+  if (m >= 60 || sec >= 60) return null;
+  let v = d + m / 60 + sec / 3600;
+  if (v > (axis === 'lat' ? 90 : 180)) return null;
+  const minus = /^[\s"]*[-−–]/.test(s);
+  if (minus || hem === 'S' || hem === 'W') v = -v;
+  return { v, noHem: !hem && !minus };
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmtDMS(v, axis) {
+  const hem = axis === 'lat' ? (v < 0 ? 'S' : 'N') : (v < 0 ? 'W' : 'E');
+  let t = Math.round(Math.abs(v) * 3600);
+  const d = Math.floor(t / 3600); t -= d * 3600;
+  const m = Math.floor(t / 60), s = t - m * 60;
+  return d + '°' + pad2(m) + "'" + pad2(s) + '" ' + hem;
+}
+function fmtDM(v, axis) {
+  const hem = axis === 'lat' ? (v < 0 ? 'S' : 'N') : (v < 0 ? 'W' : 'E');
+  let t = Math.round(Math.abs(v) * 60);
+  const d = Math.floor(t / 60), m = t - d * 60;
+  return d + '°' + (m ? pad2(m) + "'" : '') + hem;
+}
+function num(s) { const m = String(s == null ? '' : s).match(/-?\d+(?:\.\d+)?/); return m ? +m[0] : NaN; }
+function splitLine(line) {
+  const out = []; let cur = '', q = false;
+  const sep = line.indexOf('\t') >= 0 ? '\t' : ',';
+  for (const ch of line) {
+    if (ch === '"') q = !q;
+    else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+// Text of a csv or a spreadsheet paste -> rows of [time, lat, lon, wind, pres, sst].
+// Skips a header line, blank lines and lines without a readable position.
+function parseTable(text) {
+  const rows = [];
+  for (const line of String(text).split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const c = splitLine(line);
+    if (c.length < 3) continue;
+    if (!parseCoord(c[1], 'lat') || !parseCoord(c[2], 'lon')) continue;
+    rows.push([c[0] || '', c[1], c[2], c[3] || '', c[4] || '', c[5] || '']);
+  }
+  return rows;
+}
+function xmlEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function kmlColor(hex) { return 'ff' + hex.slice(5, 7) + hex.slice(3, 5) + hex.slice(1, 3); } // aabbggrr
+// obs: [{n,time,lat,lon,wind,pres,sst}], pred: [{n,lat,lon,wind}] (numbers, decimal degrees)
+function buildKml(obs, pred) {
+  const icon = 'http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png';
+  let k = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n<name>Hurricane track</name>\n';
+  for (const c of CATS) {
+    k += `<Style id="c${c.id}"><IconStyle><color>${kmlColor(c.color)}</color><scale>1.3</scale><Icon><href>${icon}</href></Icon></IconStyle><LabelStyle><scale>1.1</scale></LabelStyle></Style>\n`;
+  }
+  k += `<Style id="pred"><IconStyle><color>ffffffff</color><scale>1.0</scale><Icon><href>${icon}</href></Icon></IconStyle><LabelStyle><scale>1.0</scale></LabelStyle></Style>\n`;
+  k += '<Style id="line"><LineStyle><color>ff202020</color><width>3</width></LineStyle></Style>\n';
+  k += '<Style id="pline"><LineStyle><color>ff808080</color><width>3</width></LineStyle></Style>\n';
+  const pt = o => `<Point><coordinates>${o.lon.toFixed(5)},${o.lat.toFixed(5)},0</coordinates></Point>`;
+  for (const o of obs) {
+    const c = catOf(o.wind);
+    const nm = isNaN(o.wind) ? `Point ${o.n}` : `${o.wind} km/h, ${c.name}`;
+    const desc = [`Point ${o.n}`, o.time && `Time: ${o.time}`, `Position: ${fmtDMS(o.lat, 'lat')}, ${fmtDMS(o.lon, 'lon')}`,
+      !isNaN(o.pres) && `Pressure: ${o.pres} mb`, !isNaN(o.sst) && `Sea surface temperature: ${o.sst} C`].filter(Boolean).join('<br>');
+    k += `<Placemark><name>${xmlEsc(nm)}</name><description><![CDATA[${desc}]]></description><styleUrl>#${c ? 'c' + c.id : 'pred'}</styleUrl>${pt(o)}</Placemark>\n`;
+  }
+  if (obs.length > 1) {
+    k += `<Placemark><name>Track</name><styleUrl>#line</styleUrl><LineString><tessellate>1</tessellate><coordinates>${obs.map(o => `${o.lon.toFixed(5)},${o.lat.toFixed(5)},0`).join(' ')}</coordinates></LineString></Placemark>\n`;
+  }
+  for (const p of pred) {
+    const nm = isNaN(p.wind) ? `Predicted ${p.n}` : `Predicted ${p.n}: ${p.wind} km/h`;
+    k += `<Placemark><name>${xmlEsc(nm)}</name><styleUrl>#pred</styleUrl>${pt(p)}</Placemark>\n`;
+  }
+  if (pred.length && obs.length) {
+    const seq = [obs[obs.length - 1]].concat(pred);
+    k += `<Placemark><name>Predicted path</name><styleUrl>#pline</styleUrl><LineString><tessellate>1</tessellate><coordinates>${seq.map(o => `${o.lon.toFixed(5)},${o.lat.toFixed(5)},0`).join(' ')}</coordinates></LineString></Placemark>\n`;
+  }
+  return k + '</Document></kml>\n';
+}
+function buildPrompt(obs) {
+  const L = ['Here is the track of a hurricane, one reading per line. Latitude and longitude are decimal degrees (west longitude is negative). Wind speed is in km/h, pressure in millibars and sea surface temperature in degrees C.', ''];
+  L.push('time | latitude | longitude | wind km/h | pressure mb | sea surface temp C');
+  for (const o of obs) L.push([o.time || '?', o.lat.toFixed(4), o.lon.toFixed(4), isNaN(o.wind) ? '?' : o.wind, isNaN(o.pres) ? '?' : o.pres, isNaN(o.sst) ? '?' : o.sst].join(' | '));
+  L.push('', 'Draw a map graphic of this hurricane. Show every reading as a point with its wind speed, joined in time order, and color each point by its Saffir-Simpson category with a key. Then predict where the hurricane goes next and show at least four more predicted points after the last reading as a dashed line. Use the wind, pressure and sea surface temperature to decide whether the storm is strengthening or weakening, and say in two sentences why you drew the path the way you did. List the latitude and longitude of each predicted point.');
+  return L.join('\n');
+}
+//#PURE-END
+
+/* ---------- state ---------- */
+const MANUAL = `10:00 AM,30°13' N,76° 35' W,141,993,29.3
+12:00 PM,30° 50' N,77° 00' W,160,975,29.8
+2:00 PM,31° 45' N,77° 18' W,163,968,29.4
+4:00 PM,32° 20' N,77° 12' W,194,948,29.9
+6:00 PM,32° 51' N,76° 51' W,202,952,30.2
+8:00 PM,33° 21' N,76° 00' W,170,971,31.0
+10:00 PM,33° 34' N,75° 34' W,148,984,30.4
+12:00 AM,33° 39' N,74° 54' W,131,990,29.7`;
+const blankRow = () => ['', '', '', '', '', ''];
+let rows = Array.from({ length: 8 }, blankRow);
+let pred = Array.from({ length: 4 }, () => ['', '', '']);
+let manualView = null;           // {cx, cy, k} once the student pans or zooms
+const W = 900, H = 640, KEYH = 70;
+
+const $ = id => document.getElementById(id);
+
+/* ---------- derived data ---------- */
+function observed() {
+  const out = [];
+  rows.forEach((r, i) => {
+    const la = parseCoord(r[1], 'lat'), lo = parseCoord(r[2], 'lon');
+    if (la && lo) out.push({ n: i + 1, time: r[0], lat: la.v, lon: lo.v, wind: num(r[3]), pres: num(r[4]), sst: num(r[5]) });
+  });
+  return out;
+}
+function predicted() {
+  const out = [];
+  pred.forEach((r, i) => {
+    const la = parseCoord(r[0], 'lat'), lo = parseCoord(r[1], 'lon');
+    if (la && lo) out.push({ n: i + 1, lat: la.v, lon: lo.v, wind: num(r[2]) });
+  });
+  return out;
+}
+
+/* ---------- tables ---------- */
+function cell(table, r, c, ph) {
+  const i = document.createElement('input');
+  i.type = 'text'; i.dataset.t = table; i.dataset.r = r; i.dataset.c = c; i.setAttribute('aria-label', ph);
+  i.value = (table === 'd' ? rows : pred)[r][c];
+  return i;
+}
+function buildTables() {
+  const tb = $('dataTable').tBodies[0]; tb.innerHTML = '';
+  const names = ['Time', 'Latitude', 'Longitude', 'Wind', 'Pressure', 'Sea surface temperature'];
+  rows.forEach((r, ri) => {
+    const tr = tb.insertRow();
+    tr.insertCell().outerHTML = `<td class="n">${ri + 1}</td>`;
+    for (let c = 0; c < 6; c++) tr.insertCell().appendChild(cell('d', ri, c, `Row ${ri + 1} ${names[c]}`));
+    const d = tr.insertCell(); d.className = 'dec'; d.id = 'dec' + ri;
+  });
+  const pb = $('predTable').tBodies[0]; pb.innerHTML = '';
+  pred.forEach((r, ri) => {
+    const tr = pb.insertRow();
+    tr.insertCell().outerHTML = `<td class="n">P${ri + 1}</td>`;
+    ['Latitude', 'Longitude', 'Wind'].forEach((nm, c) => tr.insertCell().appendChild(cell('p', ri, c, `Predicted ${ri + 1} ${nm}`)));
+  });
+  refreshDerived();
+}
+function refreshDerived() {
+  let bad = 0, filled = 0;
+  rows.forEach((r, ri) => {
+    const la = parseCoord(r[1], 'lat'), lo = parseCoord(r[2], 'lon');
+    const any = r[1].trim() || r[2].trim();
+    const ins = document.querySelectorAll(`#dataTable input[data-r="${ri}"]`);
+    ins[1].classList.toggle('bad', !!r[1].trim() && !la);
+    ins[2].classList.toggle('bad', !!r[2].trim() && !lo);
+    const d = $('dec' + ri);
+    if (la && lo) { d.textContent = `${la.v.toFixed(4)}, ${lo.v.toFixed(4)}` + (lo.noHem ? ' (east?)' : ''); filled++; }
+    else { d.textContent = any ? 'check this row' : ''; if (any) bad++; }
+  });
+  $('rowNote').textContent = bad ? `${bad} row${bad > 1 ? 's' : ''} cannot be read. Latitude needs N or S, longitude needs E or W (or a minus sign).` : '';
+  document.querySelectorAll('#predTable input').forEach(i => {
+    const v = pred[+i.dataset.r][+i.dataset.c], c = +i.dataset.c;
+    i.classList.toggle('bad', c < 2 && !!v.trim() && !parseCoord(v, c ? 'lon' : 'lat'));
+  });
+}
+
+/* ---------- map ---------- */
+const merc = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI / 180) / 2));
+const unmercLat = y => Math.atan(Math.sinh(y)) * 180 / Math.PI;
+const isMerc = () => $('proj').value === 'merc';
+// the vertical map coordinate: stretched (Mercator) or plain latitude (flat)
+const ymap = lat => isMerc() ? merc(Math.max(-85, Math.min(85, lat))) : lat * Math.PI / 180;
+const unymap = y => isMerc() ? unmercLat(y) : y * 180 / Math.PI;
+function autoView(pts) {
+  if (!pts.length) return { cx: -76 * Math.PI / 180, cy: ymap(31), k: (W * 0.8) / (12 * Math.PI / 180) };
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) {
+    const x = p.lon * Math.PI / 180, y = ymap(p.lat);
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const minSpan = 0.6 * Math.PI / 180;      // never zoom closer than 0.6 degrees across
+  const dx = Math.max(x1 - x0, minSpan), dy = Math.max(y1 - y0, minSpan);
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, k: Math.min((W * 0.78) / dx, (H * 0.72) / dy) };
+}
+function drawMap(forExport) {
+  const obs = observed(), prd = predicted();
+  const v = manualView || autoView(obs.concat(prd));
+  const P = (lon, lat) => [W / 2 + (lon * Math.PI / 180 - v.cx) * v.k, H / 2 - (ymap(lat) - v.cy) * v.k];
+  const lonMin = (v.cx - W / 2 / v.k) * 180 / Math.PI, lonMax = (v.cx + W / 2 / v.k) * 180 / Math.PI;
+  const latMin = unymap(v.cy - H / 2 / v.k), latMax = unymap(v.cy + H / 2 / v.k);
+  const showTiles = $('tiles').checked && isMerc() && !forExport;
+  let s = `<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H + KEYH}" font-family="Helvetica, Arial, sans-serif">`;
+  s += `<defs><clipPath id="clip"><rect width="${W}" height="${H}"/></clipPath></defs>`;
+  s += `<rect width="${W}" height="${H + KEYH}" fill="#fff"/><g clip-path="url(#clip)"><rect width="${W}" height="${H}" fill="#e3edf5"/>`;
+  if (showTiles) {
+    const z = Math.max(0, Math.min(12, Math.round(Math.log2(2 * Math.PI * v.k / 256)))), n = 2 ** z;
+    const tx = lon => (lon + 180) / 360 * n, ty = lat => (Math.PI - merc(lat)) / (2 * Math.PI) * n;
+    const x0 = Math.floor(tx(Math.max(-179.99, lonMin))), x1 = Math.floor(tx(Math.min(179.99, lonMax)));
+    const y0 = Math.max(0, Math.floor(ty(Math.min(84, latMax)))), y1 = Math.min(n - 1, Math.floor(ty(Math.max(-84, latMin))));
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) <= 80) {
+      const size = 2 * Math.PI * v.k / n;
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+        const px = W / 2 + (x / n * 2 * Math.PI - Math.PI - v.cx) * v.k, py = H / 2 - ((Math.PI - y / n * 2 * Math.PI) - v.cy) * v.k;
+        s += `<image href="https://tile.openstreetmap.org/${z}/${((x % n) + n) % n}/${y}.png" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${(size + 0.5).toFixed(1)}" height="${(size + 0.5).toFixed(1)}" opacity="0.9"/>`;
+      }
+    }
+  }
+  const credits = [];
+  if (showTiles) credits.push('\u00a9 OpenStreetMap contributors');
+  if ($('land').checked && window.LAND && !showTiles) {
+    if (!window.LANDBOX) window.LANDBOX = window.LAND.map(r => {
+      let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+      for (let i = 0; i < r.length; i += 2) { a = Math.min(a, r[i]); b = Math.max(b, r[i]); c = Math.min(c, r[i + 1]); d = Math.max(d, r[i + 1]); }
+      return [a, b, c, d];
+    });
+    let d = '';
+    window.LAND.forEach((r, j) => {
+      const bx = window.LANDBOX[j];
+      if (bx[1] < lonMin || bx[0] > lonMax || bx[3] < latMin || bx[2] > latMax) return;
+      for (let i = 0; i < r.length; i += 2) {
+        const q = P(r[i], r[i + 1]);
+        d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+      }
+      d += 'Z';
+    });
+    s += `<path d="${d}" fill="#efe8cf" stroke="#7d7660" stroke-width="1" fill-rule="evenodd" stroke-linejoin="round"/>`;
+    credits.push('Coastlines: Natural Earth');
+  }
+  // grid: smallest step whose lines are at least 80 px apart
+  const steps = [1 / 60, 1 / 12, 1 / 6, 0.25, 0.5, 1, 2, 5, 10, 20, 30];
+  const step = steps.find(t => t * Math.PI / 180 * v.k >= 80) || 30;
+  const halo = 'paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"';
+  for (let lo = Math.ceil(lonMin / step) * step; lo <= lonMax; lo += step) {
+    const x = P(lo, 0)[0];
+    s += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke="#5b6b7b" stroke-width="1" opacity="0.55"/>`;
+    s += `<text x="${(x + 4).toFixed(1)}" y="${H - 6}" font-size="13" fill="#2b3945" ${halo}>${fmtDM(Math.round(lo * 600) / 600, 'lon')}</text>`;
+  }
+  for (let la = Math.ceil(latMin / step) * step; la <= latMax; la += step) {
+    const y = P(0, la)[1];
+    s += `<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="#5b6b7b" stroke-width="1" opacity="0.55"/>`;
+    s += `<text x="6" y="${(y - 4).toFixed(1)}" font-size="13" fill="#2b3945" ${halo}>${fmtDM(Math.round(la * 600) / 600, 'lat')}</text>`;
+  }
+  // lines
+  const path = pts => pts.map(p => P(p.lon, p.lat).map(n => n.toFixed(1)).join(',')).join(' ');
+  if (obs.length > 1) s += `<polyline points="${path(obs)}" fill="none" stroke="#202020" stroke-width="3" stroke-linejoin="round"/>`;
+  if (prd.length && obs.length) s += `<polyline points="${path([obs[obs.length - 1]].concat(prd))}" fill="none" stroke="#202020" stroke-width="3" stroke-dasharray="9 7"/>`;
+  // points and labels
+  const showT = $('showTime').checked, showP = $('showPres').checked;
+  const label = (x, y, i, lines) => {
+    const up = i % 2 === 0, dy0 = up ? -16 : 22;
+    return lines.map((t, j) => `<text x="${(x + 13).toFixed(1)}" y="${(y + dy0 + (up ? -j : j) * 14).toFixed(1)}" font-size="${j ? 11 : 14}" font-weight="${j ? 400 : 700}" fill="#111" ${halo}>${xmlEsc(t)}</text>`).join('');
+  };
+  obs.forEach((o, i) => {
+    const [x, y] = P(o.lon, o.lat), c = catOf(o.wind);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${c ? c.color : '#fff'}" stroke="#111" stroke-width="2"/>`;
+    s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="11" font-weight="700" text-anchor="middle" fill="#111">${o.n}</text>`;
+    const lines = [isNaN(o.wind) ? 'no wind' : `${o.wind} km/h`];
+    if (showT && o.time) lines.push(o.time);
+    if (showP && !isNaN(o.pres)) lines.push(`${o.pres} mb`);
+    s += label(x, y, i, lines);
+  });
+  prd.forEach((o, i) => {
+    const [x, y] = P(o.lon, o.lat);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="#fff" stroke="#111" stroke-width="2" stroke-dasharray="3 2"/>`;
+    s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="10" font-weight="700" text-anchor="middle" fill="#111">P${o.n}</text>`;
+    s += label(x, y, i, [isNaN(o.wind) ? 'predicted' : `predicted ${o.wind} km/h`]);
+  });
+  if (!obs.length) s += `<text x="${W / 2}" y="${H / 2}" font-size="20" text-anchor="middle" fill="#2b3945">Enter the data sheet to plot the points</text>`;
+  s += `</g>`;
+  if (credits.length) s += `<text x="${W - 6}" y="${H - 6}" font-size="11" text-anchor="end" fill="#111" ${halo}>${xmlEsc(credits.join('. '))}</text>`;
+  s += `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="#333"/>`;
+  // key
+  s += `<text x="10" y="${H + 20}" font-size="14" font-weight="700" fill="#111">Saffir-Simpson hurricane wind scale (wind speed, km/h)</text>`;
+  CATS.forEach((c, i) => {
+    const x = 10 + i * 127, y = H + 44;
+    s += `<circle cx="${x + 9}" cy="${y}" r="9" fill="${c.color}" stroke="#111" stroke-width="2"/>`;
+    s += `<text x="${x + 24}" y="${y - 2}" font-size="12" font-weight="700" fill="#111">${i < 5 ? c.name.replace('Category ', 'Cat ') : c.name.replace('Tropical ', 'Trop. ')}</text>`;
+    s += `<text x="${x + 24}" y="${y + 12}" font-size="11" fill="#333">${c.range}</text>`;
+  });
+  return s + '</svg>';
+}
+let raf = 0;
+function render() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { $('mapHost').innerHTML = drawMap(false); wireMap(); }); }
+function wireMap() {
+  const svg = $('map');
+  svg.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.25 : 0.8, e); }, { passive: false });
+  let drag = null;
+  svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, v: { ...currentView() } }; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const r = svg.getBoundingClientRect(), f = W / r.width;
+    manualView = { cx: drag.v.cx - (e.clientX - drag.x) * f / drag.v.k, cy: drag.v.cy + (e.clientY - drag.y) * f / drag.v.k, k: drag.v.k };
+    render();
+  });
+  svg.addEventListener('pointerup', () => { drag = null; });
+}
+function currentView() { return manualView || autoView(observed().concat(predicted())); }
+function zoomBy(f, e) {
+  const v = currentView();
+  let ax = 0, ay = 0;
+  if (e && e.clientX !== undefined) {
+    const r = $('map').getBoundingClientRect(), s = W / r.width;
+    ax = (e.clientX - r.left) * s - W / 2; ay = (e.clientY - r.top) * s - H / 2;
+  }
+  const k = Math.max(20, Math.min(v.k * f, 5e6));
+  // keep the point under the cursor still
+  manualView = { k, cx: v.cx + ax / v.k - ax / k, cy: v.cy - ay / v.k + ay / k };
+  render();
+}
+
+/* ---------- eye check ---------- */
+function eyeCheck() {
+  const g = id => $(id).value, out = $('eyeOut');
+  const mine = [parseCoord(g('myLat'), 'lat'), parseCoord(g('myLon'), 'lon')], tru = [parseCoord(g('trLat'), 'lat'), parseCoord(g('trLon'), 'lon')];
+  const any = ['myLat', 'myLon', 'trLat', 'trLon'].some(id => g(id).trim());
+  if (!any) { out.textContent = 'Fill in all four boxes to see how close you are.'; return; }
+  const bits = [];
+  [['myLat', 'lat', mine[0]], ['myLon', 'lon', mine[1]], ['trLat', 'lat', tru[0]], ['trLon', 'lon', tru[1]]].forEach(([id, ax, p]) => {
+    $(id).classList.toggle('bad', !!g(id).trim() && !p);
+  });
+  const show = (name, ax, p) => p ? `${name}: ${fmtDMS(p.v, ax)}  (${p.v.toFixed(4)})` : '';
+  bits.push([show('Your latitude', 'lat', mine[0]), show('Your longitude', 'lon', mine[1])].filter(Boolean).join('<br>'));
+  if (mine.every(Boolean) && tru.every(Boolean)) {
+    const dLat = Math.abs(mine[0].v - tru[0].v) * 60, dLon = Math.abs(mine[1].v - tru[1].v) * 60;
+    const f = d => `${d.toFixed(1)}'`;
+    const ok = dLat <= 5 && dLon <= 5;
+    bits.push(`Latitude is off by ${f(dLat)}, longitude by ${f(dLon)}. Each must be 5' or less.`);
+    bits.push(ok ? '<span class="ok">Both within 5 arcminutes.</span>' : `<span class="no">Not yet.</span> ${dLat > 5 ? 'Look at your latitude. ' : ''}${dLon > 5 ? 'Look at your longitude. ' : ''}${Math.abs(mine[1].v + tru[1].v) < 5 && Math.abs(mine[1].v - tru[1].v) > 10 ? 'Check the W: west is negative.' : ''}`);
+  } else if (mine.some(Boolean) || tru.some(Boolean)) {
+    bits.push('<span class="hint">A box that is red cannot be read. Latitude takes N or S, longitude takes E or W.</span>');
+  }
+  out.innerHTML = bits.filter(Boolean).join('<br>');
+}
+
+/* ---------- checklist, prompt ---------- */
+function updateAll() {
+  refreshDerived();
+  const obs = observed(), prd = predicted();
+  const withWind = obs.filter(o => !isNaN(o.wind)).length;
+  const item = (ok, text) => `<li><b class="${ok ? 'ok' : 'no'}">${ok ? 'Done' : 'Not yet'}</b> ${text}</li>`;
+  $('checks').innerHTML =
+    item(obs.length >= 8, `All 8 points are on the map (${obs.length} of 8).`) +
+    item(obs.length > 0 && withWind === obs.length, `Every point shows its wind speed (${withWind} of ${obs.length}).`) +
+    item(obs.length > 0, 'The Saffir-Simpson key is on the map.') +
+    item(prd.length >= 4, `At least 4 predicted points past the last one (${prd.length} entered). The AI graphic is what the judge sees.`);
+  if (document.activeElement !== $('prompt')) $('prompt').value = obs.length >= 2 ? buildPrompt(obs) : 'Enter at least two points and the prompt appears here.';
+  render();
+}
+
+/* ---------- loading and saving ---------- */
+function loadText(text) {
+  const t = parseTable(text);
+  if (!t.length) { alert('No rows with a readable latitude and longitude were found.'); return; }
+  rows = t.map(r => r.slice()); while (rows.length < 8) rows.push(blankRow());
+  manualView = null; buildTables(); updateAll();
+}
+function download(name, type, data) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function needData() { if (!observed().length) { alert('Enter the data sheet first.'); return false; } return true; }
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.t) { (t.dataset.t === 'd' ? rows : pred)[+t.dataset.r][+t.dataset.c] = t.value; updateAll(); }
+  else if (['myLat', 'myLon', 'trLat', 'trLon'].includes(t.id)) eyeCheck();
+});
+// pasting a whole table (tabs or commas, many lines) into any data box fills the table
+$('dataTable').addEventListener('paste', e => {
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  if (/\n/.test(text.trim()) || /\t/.test(text)) { e.preventDefault(); loadText(text); }
+});
+$('loadEx').onclick = () => loadText(MANUAL);
+$('clearAll').onclick = () => { rows = Array.from({ length: 8 }, blankRow); manualView = null; buildTables(); updateAll(); };
+$('csvFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => loadText(r.result); r.readAsText(f); e.target.value = ''; };
+$('addRow').onclick = () => { rows.push(blankRow()); buildTables(); updateAll(); };
+$('addPred').onclick = () => { pred.push(['', '', '']); buildTables(); updateAll(); };
+$('guess').onclick = () => {
+  const o = observed();
+  if (o.length < 2) { alert('Enter at least two points first.'); return; }
+  const a = o[o.length - 2], b = o[o.length - 1];
+  pred = [1, 2, 3, 4].map(i => [fmtDMS(b.lat + i * (b.lat - a.lat), 'lat'), fmtDMS(b.lon + i * (b.lon - a.lon), 'lon'), '']);
+  buildTables(); updateAll();
+};
+['showTime', 'showPres', 'tiles'].forEach(id => $(id).onchange = render);
+let landAsked = false;
+function ensureLand() {
+  if (!$('land').checked || window.LAND || landAsked) return;
+  landAsked = true;
+  const sc = document.createElement('script'); sc.src = '/rov2027/land.js';
+  sc.onload = render;
+  sc.onerror = () => { landAsked = false; $('land').checked = false; alert('The coastline file did not load.'); };
+  document.head.appendChild(sc);
+}
+$('land').onchange = () => { ensureLand(); render(); };
+function syncProj() { $('tiles').disabled = !isMerc(); $('tilesLabel').style.opacity = isMerc() ? 1 : 0.5; }
+$('proj').onchange = () => { manualView = null; syncProj(); render(); };
+$('fit').onclick = () => { manualView = null; render(); };
+$('zin').onclick = () => zoomBy(1.4); $('zout').onclick = () => zoomBy(1 / 1.4);
+$('copyPrompt').onclick = () => {
+  const ta = $('prompt'); ta.select();
+  const done = () => { $('copyNote').textContent = 'Copied.'; setTimeout(() => $('copyNote').textContent = '', 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, () => { document.execCommand('copy'); done(); });
+  else { document.execCommand('copy'); done(); }
+};
+$('dlKml').onclick = () => { if (needData()) download('hurricane-track.kml', 'application/vnd.google-earth.kml+xml', buildKml(observed(), predicted())); };
+$('dlSvg').onclick = () => { if (needData()) download('hurricane-map.svg', 'image/svg+xml', drawMap(true)); };
+$('dlCsv').onclick = () => {
+  if (!needData()) return;
+  const L = ['point,time,latitude,longitude,wind_kmh,pressure_mb,sst_c,category'];
+  observed().forEach(o => L.push([o.n, '"' + o.time + '"', o.lat.toFixed(5), o.lon.toFixed(5), isNaN(o.wind) ? '' : o.wind, isNaN(o.pres) ? '' : o.pres, isNaN(o.sst) ? '' : o.sst, (catOf(o.wind) || { name: '' }).name].join(',')));
+  predicted().forEach(o => L.push([`P${o.n}`, 'predicted', o.lat.toFixed(5), o.lon.toFixed(5), isNaN(o.wind) ? '' : o.wind, '', '', ''].join(',')));
+  download('hurricane-data.csv', 'text/csv', L.join('\n') + '\n');
+};
+$('dlPng').onclick = () => {
+  if (!needData()) return;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = W * 2; c.height = (H + KEYH) * 2;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => download('hurricane-map.png', 'image/png', b));
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(drawMap(true));
+};
+$('print').onclick = () => window.print();
+
+// Addresses for lessons and slides: ?embed=map|eye|plot|predict, &example=1 (the manual's data sheet),
+// &guess=1 (a straight-line guess for the predicted points), &proj=flat|merc, &land=0, &times=1,
+// &myLat=, &myLon=, &trLat=, &trLon= (eye check boxes)
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('embed')) document.body.dataset.embed = q.get('embed');
+  if (q.get('proj') === 'merc' || q.get('proj') === 'flat') $('proj').value = q.get('proj');
+  if (q.has('land')) $('land').checked = q.get('land') !== '0';
+  if (q.get('times')) $('showTime').checked = true;
+  ['myLat', 'myLon', 'trLat', 'trLon'].forEach(id => { if (q.get(id)) $(id).value = q.get(id); });
+  if (q.get('example')) loadText(MANUAL);
+  if (q.get('guess')) $('guess').click();
+})();
+buildTables(); syncProj(); if (document.body.dataset.embed !== 'eye') ensureLand(); updateAll(); eyeCheck();
+</script>
+</body>
+</html>
+{% endraw %}
