@@ -17,7 +17,7 @@ Lessons that would still make sense next year are in [ROV: Our Core Lessons]({{ 
 {% if group.size == 0 %}<p class="rov-sub">Nothing here yet.</p>{% endif %}
 <ol class="rov-sessions">
 {% for l in group %}
-  <li><span class="rov-num" aria-hidden="true">{{ l.order }}</span><a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% if l.classes %} <span class="rov-meta">{% for c in l.classes %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}<br><span class="rov-sub">{{ l.subtitle }}</span></li>
+  <li><span class="rov-num" aria-hidden="true">{{ l.order }}</span><a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% if l.slides %} <a class="lesson-companion-link" href="{{ l.slides | relative_url }}" aria-label="Slides: {{ l.title }}">&#9654; Slides</a>{% endif %}{% if l.classes %} <span class="rov-meta">{% for c in l.classes %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}<br><span class="rov-sub">{{ l.subtitle }}</span></li>
 {% endfor %}
 </ol>
 
@@ -26,7 +26,7 @@ Lessons that would still make sense next year are in [ROV: Our Core Lessons]({{ 
 {% if group.size == 0 %}<p class="rov-sub">Nothing here yet.</p>{% endif %}
 <ol class="rov-sessions">
 {% for l in group %}
-  <li><span class="rov-num" aria-hidden="true">{{ l.order }}</span><a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% if l.classes %} <span class="rov-meta">{% for c in l.classes %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}<br><span class="rov-sub">{{ l.subtitle }}</span></li>
+  <li><span class="rov-num" aria-hidden="true">{{ l.order }}</span><a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% if l.slides %} <a class="lesson-companion-link" href="{{ l.slides | relative_url }}" aria-label="Slides: {{ l.title }}">&#9654; Slides</a>{% endif %}{% if l.classes %} <span class="rov-meta">{% for c in l.classes %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}<br><span class="rov-sub">{{ l.subtitle }}</span></li>
 {% endfor %}
 </ol>
 
@@ -35,7 +35,7 @@ Lessons that would still make sense next year are in [ROV: Our Core Lessons]({{ 
 {% if group.size == 0 %}<p class="rov-sub">Nothing here yet. The first float lesson, <a href="{{ '/rov/why-we-float/' | relative_url }}">Why we float</a>, is in the core lessons.</p>{% endif %}
 <ol class="rov-sessions">
 {% for l in group %}
-  <li><span class="rov-num" aria-hidden="true">{{ l.order }}</span><a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% if l.classes %} <span class="rov-meta">{% for c in l.classes %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}<br><span class="rov-sub">{{ l.subtitle }}</span></li>
+  <li><span class="rov-num" aria-hidden="true">{{ l.order }}</span><a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% if l.slides %} <a class="lesson-companion-link" href="{{ l.slides | relative_url }}" aria-label="Slides: {{ l.title }}">&#9654; Slides</a>{% endif %}{% if l.classes %} <span class="rov-meta">{% for c in l.classes %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}<br><span class="rov-sub">{{ l.subtitle }}</span></li>
 {% endfor %}
 </ol>
 

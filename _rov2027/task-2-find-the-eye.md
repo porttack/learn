@@ -3,6 +3,8 @@ title: "Find the Eye: From x and y to Latitude and Longitude"
 order: 1
 task: 2
 classes: [scout, ranger]
+slides: /rov2027/find-the-eye-slides/
+slides_label: "Slides"
 subtitle: "One or two class periods: read a hurricane's position off a map in degrees and minutes, starting from the coordinate plane. Two printable worksheets."
 source: original
 extra_links:
@@ -18,6 +20,7 @@ extra_links:
 - I do not know whether the competition map is straight-gridded or curved. The manual only says it has longitude and latitude lines.
 - Step 3 (the AI graphic) is not covered by a worksheet. See the last section. The district filter blocks AI tools, so the plan there is open.
 - No standards alignment yet; this lesson is not in a carrier file.
+- Slides added 2026-12-13 (rov2027/find-the-eye-slides.html), built on the Why We Float deck. The speaker notes are Claude's wording. Hilo is quoted from memory in the notes; check it. Only the slide pages were viewed in headless Chrome, not the whole deck.
 - Not viewed in a browser. I only rendered the worksheets to PDF to check that each page fits on one sheet.
 -->
 
@@ -50,6 +53,7 @@ Students can:
 
 ## Materials
 
+- [The slides]({{ '/rov2027/find-the-eye-slides/' | relative_url }}). Sixteen slides with a PAUSE HERE bar and timer before each worksheet page. Add `?outline=1` to print the speaker notes.
 - [Worksheet: x and y, then latitude and longitude]({{ '/rov2027/find-the-eye-worksheet/' | relative_url }}). Two pages, one sheet front and back. Page 1 is a 0 to 10 grid. Page 2 is a map from 16°N to 22°N and 150°W to 156°W with ticks every 10 minutes.
 - [Worksheet: the curved map]({{ '/rov2027/find-the-eye-curved-worksheet/' | relative_url }}). One page, for a second day or early finishers. Same part of the Pacific, drawn the way a globe gets flattened.
 - Pencils and a ruler per student.
