@@ -343,7 +343,29 @@ permalink: /rov2027/water-column-slides/
     .toolbar { display: none !important; }
     .outline { height: auto; overflow: visible; }
   }
-  .ranger-badge { position: absolute; top: 22px; right: 30px; background: #1b1f23; color: #fff; font-weight: 800; letter-spacing: 0.08em; font-size: 20px; padding: 6px 16px; border-radius: 6px; z-index: 2; pointer-events: none; }
+  .rsup { font-size: 0.42em; font-weight: 600; vertical-align: super; margin-left: 0.3em; color: #8a929c; }
+  .title-split { display: flex; gap: 48px; align-items: center; }
+  .title-text { flex: 1 1 auto; }
+  .title-split .slide-title { font-size: 60px; }
+  .title-split .figbox img { max-width: 500px; max-height: 360px; }
+  .figbox { flex: 0 0 auto; max-width: 560px; }
+  .figbox img { display: block; max-width: 560px; max-height: 400px; border-radius: 8px; border: 1px solid var(--border); }
+  .stage.wide-stage { padding: 24px 48px; }
+  .stage.wide-stage .kicker { display: none; }
+  .stage.wide-stage .slide-title { font-size: 40px; margin-bottom: 12px; }
+  .diagram-row.wide .figbox { max-width: 860px; }
+  .diagram-row.wide .figbox img { max-width: 840px; max-height: 520px; }
+  .diagram-row.wide .slide-body { font-size: 26px; line-height: 1.3; }
+  .diagram-row.wide .slide-body li { margin-bottom: 14px; }
+  .points-stage { padding: 28px 56px; }
+  .points-stage .slide-title { font-size: 44px; margin-bottom: 12px; }
+  .points-table { width: 100%; border-collapse: collapse; font-size: 22px; line-height: 1.25; }
+  .points-table th, .points-table td { border: 1px solid #d0d7de; padding: 6px 12px; text-align: left; vertical-align: top; }
+  .points-table th { background: #f6f8fa; }
+  .points-table { table-layout: fixed; }
+  .points-table tr.group td { background: #f6f8fa; font-weight: 700; }
+  .points-table .none { color: #8a929c; }
+  .credit { margin: 8px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
   .outline-tag { font-size: 13px; font-weight: 700; margin-left: 12px; padding: 2px 8px; border: 1.5px solid #1b1f23; border-radius: 4px; vertical-align: middle; }
 </style>
 </head>
@@ -364,7 +386,10 @@ const SLIDES = [
   "kicker": "MATE Floats! 2027, Task 3",
   "title": "Reading the Water Column",
   "subtitle": "What a float measures on the way down and the way up",
-  "notes": "About 60 minutes. A clear plastic bottle with a cap, a pen cap or a dropper, warm and cold water, food coloring, a clear tank or a tall jar and thermometers. Page 1 of the worksheet is for everyone. Page 2 is Ranger. This lesson goes with Why We Float: that one covers why floats exist, this one covers the data."
+  "image": "/assets/img/rov2027/argo-float-deploy.jpg",
+  "alt": "An Argo profiling float underwater with a diver beside it",
+  "credit": "Photo: Olivier Dugornay / Ifremer, CC BY 4.0, via Wikimedia Commons. An Argo profiling float during a deployment dive.",
+  "notes": "About 50 minutes. No materials: paper, pencils, a calculator and the slides. Hand out the worksheet face down. Slides with a small R at the end of the last line go a little further, for Ranger; Scout students can try them too. The hands-on version (a Cartesian diver and a layered tank) is a separate lesson. This goes with Why We Float: that one covers why floats exist, this one covers the data. The photo is an Argo float from Ifremer, the French ocean institute; the antenna on top is how a real float reports by satellite."
  },
  {
   "kind": "bullets",
@@ -378,38 +403,43 @@ const SLIDES = [
  },
  {
   "kind": "bullets",
-  "kicker": "The job",
+  "kicker": "The mission",
   "title": "Go down, come up, report",
   "bullets": [
    "Two vertical profiles",
    "Record nine temperatures",
    "Graph temperature against depth",
-   "Autonomous: 15 points per profile. Manual: 10"
+   "Autonomous: 15 points per profile. Manual: 10",
+   {
+    "text": "Ranger also holds a depth and reports light",
+    "r": true
+   }
   ],
-  "notes": "Scout: 2027 SCOUT Manual, pp. 26 and 29. Nine temperatures are recorded at the surface, midwater on the way down, the bottom and midwater on the way up, for each profile, with the surface readings between them, within 4 degrees C of the station's sensor. Ranger adds light and more rules, covered later."
+  "notes": "Scout: 2027 SCOUT Manual, pp. 26 and 29. Nine temperatures are recorded at the surface, midwater on the way down, the bottom and midwater on the way up, for each profile, with the surface readings between them, within 4 degrees C of the station's sensor. Check the manual's points before telling students."
  },
  {
   "kind": "bullets",
   "kicker": "How it moves",
   "title": "A float changes its volume, not its weight",
   "bullets": [
-   "Squeeze: less volume, it sinks",
-   "Let go: more volume, it rises",
+   "Density is mass divided by volume",
+   "More volume, same mass: less dense, it rises",
+   "Less volume: more dense, it sinks",
    "A buoyancy engine does this with oil or a piston"
   ],
-  "notes": "Real floats push oil in and out of a bladder or move a piston. The mass stays the same; the volume changes, so the density changes. Link the words density and buoyancy to what the diver is about to do."
+  "notes": "Real floats push oil in and out of a bladder or move a piston. The mass stays the same; the volume changes, so the density changes. Water is about 1 kilogram per liter. A thing floats if it is less dense than the water."
  },
  {
   "kind": "bullets",
   "pause": 10,
-  "kicker": "Cartesian diver",
-  "title": "Make it dive",
+  "kicker": "Worksheet, page 1, part 1",
+  "title": "Sink or float?",
   "bullets": [
-   "A bottle full of water with a small air bubble inside a dropper or pen cap",
-   "Squeeze the bottle",
-   "Watch the bubble"
+   "A float has a mass of 1.20 kg and a volume of 1.15 L",
+   "Work out its density. Will it sink or rise?",
+   "Then the pump adds oil: the volume becomes 1.25 L"
   ],
-  "notes": "Fill the bottle to the top, cap it and squeeze. The air bubble compresses, the diver takes in water, becomes denser and sinks. Let go and it rises. The pen cap needs just enough air to barely float. Students will want to keep playing; hold the pause."
+  "notes": "The numbers are made up. 1.20 divided by 1.15 is 1.04 kg per liter, denser than water, so it sinks. 1.20 divided by 1.25 is 0.96 kg per liter, less dense, so it rises. The neutral volume is 1.20 L. Water is taken as 1.00 kg per liter; fresh pool water is close to that. A calculator is fine."
  },
  {
   "kind": "bullets",
@@ -425,22 +455,21 @@ const SLIDES = [
  },
  {
   "kind": "bullets",
-  "pause": 20,
-  "kicker": "Worksheet, page 1, part 1",
-  "title": "Build a thermocline",
+  "pause": 15,
+  "kicker": "Worksheet, page 1, part 2",
+  "title": "Plot the practice profile",
   "bullets": [
-   "Cold dyed water in the tank",
-   "Pour warm dyed water in slowly over a spoon",
-   "Read the temperature at five depths",
-   "Write them in the table"
+   "Made-up numbers from nine depths",
+   "Temperature across, depth down the side",
+   "Where does the temperature change fastest?"
   ],
-  "notes": "Cold with blue food coloring, warm with red, poured slowly over the back of a spoon so it sits on top. Thermometers or the project temperature sensors. If the layers mix, say what happened and try again slower. Mixed layers are also a result."
+  "notes": "Students plot nine points and connect them with depth increasing downward and 0 at the top. Do not show the next slide until the timer ends."
  },
  {
   "kind": "chart",
   "compact": true,
-  "kicker": "Part 2",
-  "title": "Practice data: one profile",
+  "kicker": "Check",
+  "title": "One profile",
   "chart": {
    "w": 440,
    "h": 420,
@@ -511,11 +540,11 @@ const SLIDES = [
    ]
   },
   "bullets": [
-   "Made-up numbers, nine depths",
-   "Plot them on page 1",
-   "Where does the temperature change fastest?"
+   "Nine depths, 0 to 4 m",
+   "The steepest drop is between 2.0 and 2.5 m",
+   "That is the thermocline in this profile"
   ],
-  "notes": "Show this after they have plotted their own copy. The numbers are made up (24.0 at the surface down to 17.2 at 4.0 m). The steepest drop is between 2.0 and 2.5 m, 2.5 degrees. That is the thermocline in this profile."
+  "notes": "The numbers are made up (24.0 at the surface down to 17.2 at 4.0 m). The steepest drop is between 2.0 and 2.5 m, 2.5 degrees."
  },
  {
   "kind": "bullets",
@@ -526,13 +555,13 @@ const SLIDES = [
    "Compare to the practice sensor first",
    "Graph on a computer"
   ],
-  "notes": "Scout: 2027 SCOUT Manual, p. 29 for the accuracy rule. Companies can compare their sensor against the station sensor to find an offset. The manual says the team must graph the data once on the surface; check the exact wording of the graph rules on p. 26 and later before the competition."
+  "notes": "Scout: 2027 SCOUT Manual, p. 29 for the accuracy rule. Companies can compare their sensor against the station sensor to find an offset. Check the exact wording of the graph rules on p. 26 and later before the competition."
  },
  {
   "kind": "chart",
   "ranger": true,
   "compact": true,
-  "kicker": "Ranger: light",
+  "kicker": "Going further",
   "title": "Light fades with depth",
   "chart": {
    "w": 440,
@@ -607,33 +636,100 @@ const SLIDES = [
    "Not a straight line",
    "Each meter loses the same fraction"
   ],
-  "notes": "Ranger only. The data are made up: 1000 at the surface and about 70 percent of the light left after each meter. Ranger floats report temperature and light at each 0.5 m on the way up (2027 RANGER Manual, p. 50)."
+  "notes": "The data are made up: 1000 at the surface and about 70 percent of the light left after each meter. Ranger floats report temperature and light at each 0.5 m on the way up (2027 RANGER Manual, p. 50). Scouts can read this graph too."
  },
  {
   "kind": "bullets",
   "ranger": true,
   "pause": 15,
-  "kicker": "Worksheet, page 2",
+  "kicker": "Going further",
   "title": "Find the attenuation",
   "bullets": [
    "Take the natural log of each light reading",
    "Find the slope from the surface to 4 m",
-   "Slope = minus k",
-   "What does k tell you?"
+   "Slope = minus k. What does k tell you?"
   ],
-  "notes": "Ranger only. Natural log of each reading: 6.91, 6.73, 6.56, 6.38, 6.21, 6.03, 5.86, 5.68, 5.51. From 0 to 4 m the slope is about -0.35 per meter, so k is about 0.35. Each meter keeps about 70 percent and loses about 30 percent."
+  "notes": "Natural log of each reading: 6.91, 6.73, 6.56, 6.38, 6.21, 6.03, 5.86, 5.68, 5.51. From 0 to 4 m the slope is about -0.35 per meter, so k is about 0.35. Each meter keeps about 70 percent and loses about 30 percent. Needs a calculator with ln; skip it for students who have not met logarithms and just read the graph."
  },
  {
   "kind": "bullets",
   "ranger": true,
-  "kicker": "Ranger: the hold",
-  "title": "Hold 2.0 m for 30 seconds",
+  "kicker": "Going further",
+  "title": "Holding a depth",
   "bullets": [
-   "Seven packets, 5 seconds apart",
-   "The top of the float must stay between 1.67 and 2.33 m",
-   "What does your float do when it drifts?"
+   "A float has to stay at one depth for a while",
+   "How would it know it had drifted?",
+   "What would it do about it?"
   ],
-  "notes": "Ranger only. 2027 RANGER Manual, p. 49. The band is plus or minus 0.33 m. Page 2 asks how long a float sinking at 0.1 m/s lasts before it leaves the band: about 3.3 seconds. That is why it needs a control loop and not just a guess. Do not design the controller for them."
+  "notes": "The Ranger task is to hold 2.0 m for 30 seconds, the top of the float between 1.67 and 2.33 m, seven packets 5 seconds apart (2027 RANGER Manual, p. 49). The band is plus or minus 0.33 m. Page 2 asks how long a float sinking at 0.1 m/s lasts before it leaves the band: about 3.3 seconds. That is why it needs feedback and not a guess. Do not design the controller for them."
+ },
+ {
+  "kind": "points",
+  "kicker": "Task 3: The Vertical Game: MATE Floats! 2027",
+  "title": "Where the points are",
+  "col0": "What to do",
+  "rows": [
+   {
+    "item": "Game Plan: design and build a float",
+    "scout": "5",
+    "ranger": "5"
+   },
+   {
+    "item": "Mic'd Up: the float talks to the station before diving",
+    "scout": "none",
+    "ranger": "5"
+   },
+   {
+    "item": "Execute: complete a vertical profile (up to two)",
+    "scout": "15 each, autonomous. 10 each, manual",
+    "ranger": "10 each, buoyancy engine. 5 each, other"
+   },
+   {
+    "item": "Execute: send the profile data",
+    "scout": "none",
+    "ranger": "5 each"
+   },
+   {
+    "item": "Execute: hold 2.0 m for 30 seconds",
+    "scout": "none",
+    "ranger": "5 each"
+   },
+   {
+    "item": "Temperature (and light for Ranger) at each depth",
+    "scout": "10 for all nine",
+    "ranger": "5 each profile"
+   },
+   {
+    "item": "Review the Play: graph the data",
+    "scout": "5 (temperature)",
+    "ranger": "5 temperature, 5 light"
+   },
+   {
+    "item": "Float touches the bottom",
+    "scout": "none",
+    "ranger": "minus 5 each profile"
+   }
+  ],
+  "source": "Task 3 is worth 50 points for Scout and 70 for Ranger.",
+  "notes": "Scout: Game Plan 5, two profiles at 15 each if autonomous or 10 each if manual, temperature data 10 (nine readings; 5 for two to eight), graph temperature against depth 5, for a total of 50 (2027 SCOUT Manual, Task 3, pp. 26 to 27). Ranger: Game Plan 5, Mic'd Up 5, per profile 10 or 5 for the profile plus 5 for sending the data, 5 for holding 2.0 m for 30 seconds and 5 for temperature and light every 0.5 m, a 5 point penalty if the float touches the bottom, and 5 each for the temperature and light graphs, for a total of 70 (2027 RANGER Manual, Task 3, pp. 46 to 47). Both classes have a fallback if the float fails: graph MATE's data instead. Check the points before the event."
+ },
+ {
+  "kind": "bullets",
+  "kicker": "Learn more",
+  "title": "Real floats, up close",
+  "bullets": [
+   {
+    "text": "Slides: robots that watch the ocean",
+    "href": "/cs50-psets/float-profile-slides/?slide=1"
+   },
+   "Videos, a map of about 4,000 real floats, and the competition",
+   {
+    "text": "Write a float's brain and its judge in Python",
+    "href": "/cs50-psets/float-profile/",
+    "r": true
+   }
+  ],
+  "notes": "These are the Profiling Float slides and problem from the CS50 problem sets. The first ten slides are the story of real floats: a NASA video of ocean currents, a photo and cutaway of an Argo float, a map of about 4,000 floats, a growth chart, a chemistry and biology video, two floats compared, and the MATE Floats task. They are fine for Scout students to watch. Slides 11 to 15 and the problem page are Python: the float's decide function and a judge that scores the packets. That is the R part. Open the slides at slide 1 and let the first video play without talking."
  },
  {
   "kind": "bullets",
@@ -647,6 +743,26 @@ const SLIDES = [
  }
 ];
 const { useState, useEffect, useRef, useCallback } = React;
+
+// Official MATE PDFs (PDF page = printed page + 1, because of the cover).
+const MANUALS = {
+  SCOUT: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20SCOUT%20Manual%20Final_w_CoverPage.pdf",
+  RANGER: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20RANGER%20Manual%20Final_w_CoverPage.pdf",
+};
+
+// Turn "2027 SCOUT Manual, Task 1.1, pp. 20 to 21" into a link to that page.
+function renderNotes(text) {
+  const re = /2027 (SCOUT|RANGER) Manual((?:, [A-Za-z0-9 .,\/()-]+?)?), (pp?)\. (\d+)((?: (?:to|and) \d+)*)/g;
+  const out = [];
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    out.push(text.slice(last, m.index));
+    out.push(<a key={m.index} href={MANUALS[m[1]] + "#page=" + (parseInt(m[4], 10) + 1)} target="_blank" rel="noopener">{m[0]}</a>);
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
 
 // Generic line chart. series: [{ name, color, pts: [[x, y], ...], dashed }].
 // invertY draws y increasing downward (depth).
@@ -664,20 +780,43 @@ function Chart({ w = 460, h = 400, xmin, xmax, ymin, ymax, xticks, yticks, xlabe
       <text x="18" y={T + ph / 2} fontSize="18" fontWeight="700" textAnchor="middle" transform={`rotate(-90 18 ${T + ph / 2})`}>{ylabel}</text>
       {series.map((s, i) => (
         <g key={i}>
-          <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />
+          {!s.noline && <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />}
           {!s.dashed && s.pts.map((p, j) => <circle key={j} cx={X(p[0])} cy={Y(p[1])} r="5" fill={s.color} />)}
-          {s.name && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
+          {s.name && !s.noline && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
         </g>
       ))}
     </svg>
   );
 }
 
-function renderBullets(bullets) {
+function PointsTable({ slide }) {
+  const heads = slide.heads || [slide.col0 || "What to do", "Scout", "Ranger"];
+  const widths = slide.widths || [50, 25, 25];
+  return (
+    <div className="points-wrap">
+      <table className="points-table" style={{ fontSize: slide.rows.length <= 3 ? 30 : slide.rows.length <= 5 ? 26 : slide.rows.length <= 7 ? 23 : 20 }}>
+        <colgroup>{widths.map((w, i) => <col key={i} style={{ width: w + "%" }} />)}</colgroup>
+        <thead><tr>{heads.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+        <tbody>
+          {slide.rows.map((r, i) => (
+            <tr key={i} className={r.group ? "group" : ""}>
+              <td>{r.item}</td>
+              <td className={r.scout === "none" ? "none" : ""}>{r.scout}</td>
+              <td className={r.ranger === "none" ? "none" : ""}>{r.ranger}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {slide.source && <p className="credit">{slide.source}</p>}
+    </div>
+  );
+}
+
+function renderBullets(bullets, ranger) {
   return (
     <ul>
       {bullets.map((b, i) => (
-        <li key={i}>{typeof b === "string" ? b : <a href={b.href}>{b.text}</a>}</li>
+        <li key={i}>{typeof b === "string" ? b : (b.href ? <a href={b.href}>{b.text}</a> : b.text)}{((ranger && i === bullets.length - 1) || (typeof b !== "string" && b.r)) && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</li>
       ))}
     </ul>
   );
@@ -705,14 +844,85 @@ function PauseBar({ minutes, slideKey }) {
   );
 }
 
+function TitleText({ slide }) {
+  return <React.Fragment>{slide.title}</React.Fragment>;
+}
+
 function Stage({ slide, aspect, index }) {
   const arClass = aspect === "4:3" ? "ar-4-3" : "ar-16-9";
   if (slide.kind === "title") {
+    const text = (
+      <div className="title-text">
+        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+      </div>
+    );
     return (
       <div className={"stage title-slide " + arClass}>
-        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        {slide.image ? (
+          <div className="title-split">
+            {text}
+            <div className="figbox">
+              <img src={slide.image} alt={slide.alt || ""} />
+              {slide.credit && <p className="credit">{slide.credit}</p>}
+            </div>
+          </div>
+        ) : text}
+      </div>
+    );
+  }
+  if (slide.kind === "image") {
+    return (
+      <div className={"stage compact " + arClass + (slide.wide ? " wide-stage" : "")}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className={"diagram-row" + (slide.wide ? " wide" : "")}>
+          <div className="figbox">
+            <img src={slide.image} alt={slide.alt || ""} />
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
+      </div>
+    );
+  }
+  if (slide.kind === "points") {
+    return (
+      <div className={"stage compact points-stage " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
         <h1 className="slide-title">{slide.title}</h1>
-        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+        <PointsTable slide={slide} />
+      </div>
+    );
+  }
+  if (slide.kind === "youtube") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className="diagram-row">
+          <div className="figbox">
+            <iframe width="560" height="315" src={"https://www.youtube-nocookie.com/embed/" + slide.youtube + "?rel=0"} title={slide.title} frameBorder="0" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ display: "block", borderRadius: 8, border: "1px solid #d0d7de" }}></iframe>
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
+      </div>
+    );
+  }
+  if (slide.kind === "video") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className="diagram-row">
+          <div className="figbox">
+            <video src={slide.video} poster={slide.poster} controls muted loop playsInline style={{ display: "block", maxWidth: 560, maxHeight: 340, borderRadius: 8, border: "1px solid #d0d7de" }} />
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
       </div>
     );
   }
@@ -720,10 +930,10 @@ function Stage({ slide, aspect, index }) {
     return (
       <div className={"stage compact " + arClass}>
         <p className="kicker">{slide.kicker}</p>
-        <h1 className="slide-title">{slide.title}</h1>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
         <div className="diagram-row">
           <Chart {...slide.chart} />
-          <div className="slide-body">{renderBullets(slide.bullets)}</div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
         </div>
       </div>
     );
@@ -732,8 +942,8 @@ function Stage({ slide, aspect, index }) {
     <div className={"stage " + arClass}>
       {slide.pause && <PauseBar minutes={slide.pause} slideKey={index} />}
       <p className="kicker">{slide.kicker}</p>
-      <h1 className="slide-title">{slide.title}</h1>
-      <div className="slide-body">{renderBullets(slide.bullets)}</div>
+      <h1 className="slide-title"><TitleText slide={slide} /></h1>
+      <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
     </div>
   );
 }
@@ -773,21 +983,21 @@ function bulletsToText(bullets) {
 function OutlineCard({ slide, heading }) {
   return (
     <div className="outline-slide">
-      <h2>{heading}{slide.ranger && <span className="outline-tag">Ranger only</span>}</h2>
+      <h2>{heading}{slide.ranger && <span className="outline-tag">R: a little extra for Ranger</span>}</h2>
       {slide.pause && <p className="outline-bullets">Stop here: {slide.pause} minutes.</p>}
       {slide.bullets && <p className="outline-bullets">On slide: {bulletsToText(slide.bullets)}</p>}
-      <div className="outline-notes"><p>{slide.notes}</p></div>
+      <div className="outline-notes"><p>{renderNotes(slide.notes)}</p></div>
     </div>
   );
 }
 
 // ?slide=3 opens on that slide (counting all slides), ?outline=1 opens the
-// speaker notes outline, ?scout=1 leaves out the slides marked Ranger only.
+// speaker notes outline.
 function initialStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const slideParam = parseInt(params.get("slide"), 10);
   const index = Number.isInteger(slideParam) ? Math.min(Math.max(slideParam - 1, 0), SLIDES.length - 1) : 0;
-  return { index, mode: params.get("outline") ? "outline" : "deck", scoutOnly: !!params.get("scout") };
+  return { index, mode: params.get("outline") ? "outline" : "deck" };
 }
 
 function App() {
@@ -796,9 +1006,7 @@ function App() {
   const [showNotes, setShowNotes] = useState(false);
   const [aspect, setAspect] = useState("16:9");
   const [mode, setMode] = useState(initial.mode);
-  const [scoutOnly, setScoutOnly] = useState(initial.scoutOnly);
-  const hasRanger = SLIDES.some(s => s.ranger) && SLIDES.some(s => !s.ranger);
-  const list = scoutOnly ? SLIDES.filter(s => !s.ranger) : SLIDES;
+  const list = SLIDES;
   const i = Math.min(index, list.length - 1);
   const slide = list[i];
 
@@ -834,7 +1042,7 @@ function App() {
         </div>
         <div className="outline">
           <h1>{DECK_TITLE}</h1>
-          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides marked Ranger only are left out of the Scout view.</p>
+          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides with a small Ranger note go a little further; Scout students can do them too.</p>
           {SLIDES.map((s, n) => <OutlineCard slide={s} heading={`${n + 1}. ${s.title}`} key={n} />)}
         </div>
       </div>
@@ -845,7 +1053,6 @@ function App() {
     <div className="app">
       <div className="stage-outer" style={{ position: "relative" }}>
         <ScaledStage slide={slide} aspect={aspect} index={i} />
-        {slide.ranger && <div className="ranger-badge">RANGER</div>}
         <div className="click-zone left" onClick={prev} title="Previous slide"></div>
         <div className="click-zone right" onClick={next} title="Next slide"></div>
         <div className="slide-counter-badge">{i + 1} / {list.length}</div>
@@ -853,7 +1060,7 @@ function App() {
       {showNotes && (
         <div className="notes-panel">
           <h3>Speaker notes</h3>
-          <p>{slide.notes}</p>
+          <p>{renderNotes(slide.notes)}</p>
         </div>
       )}
       <div className="toolbar">
@@ -862,7 +1069,6 @@ function App() {
         <button onClick={prev} disabled={i === 0}>&larr; Prev</button>
         <span className="counter">{i + 1} / {list.length}</span>
         <button onClick={next} disabled={i === list.length - 1}>Next &rarr;</button>
-        {hasRanger && <button className={scoutOnly ? "active" : ""} onClick={() => { setScoutOnly(v => !v); setIndex(0); }}>Scout view</button>}
         <button className={showNotes ? "active" : ""} onClick={() => setShowNotes(v => !v)}>Notes (N)</button>
         <button onClick={() => setMode("outline")}>Print notes (O)</button>
         <button onClick={() => setAspect(a => a === "16:9" ? "4:3" : "16:9")}>{aspect}</button>

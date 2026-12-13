@@ -343,7 +343,29 @@ permalink: /rov2027/midwater-slides/
     .toolbar { display: none !important; }
     .outline { height: auto; overflow: visible; }
   }
-  .ranger-badge { position: absolute; top: 22px; right: 30px; background: #1b1f23; color: #fff; font-weight: 800; letter-spacing: 0.08em; font-size: 20px; padding: 6px 16px; border-radius: 6px; z-index: 2; pointer-events: none; }
+  .rsup { font-size: 0.42em; font-weight: 600; vertical-align: super; margin-left: 0.3em; color: #8a929c; }
+  .title-split { display: flex; gap: 48px; align-items: center; }
+  .title-text { flex: 1 1 auto; }
+  .title-split .slide-title { font-size: 60px; }
+  .title-split .figbox img { max-width: 500px; max-height: 360px; }
+  .figbox { flex: 0 0 auto; max-width: 560px; }
+  .figbox img { display: block; max-width: 560px; max-height: 400px; border-radius: 8px; border: 1px solid var(--border); }
+  .stage.wide-stage { padding: 24px 48px; }
+  .stage.wide-stage .kicker { display: none; }
+  .stage.wide-stage .slide-title { font-size: 40px; margin-bottom: 12px; }
+  .diagram-row.wide .figbox { max-width: 860px; }
+  .diagram-row.wide .figbox img { max-width: 840px; max-height: 520px; }
+  .diagram-row.wide .slide-body { font-size: 26px; line-height: 1.3; }
+  .diagram-row.wide .slide-body li { margin-bottom: 14px; }
+  .points-stage { padding: 28px 56px; }
+  .points-stage .slide-title { font-size: 44px; margin-bottom: 12px; }
+  .points-table { width: 100%; border-collapse: collapse; font-size: 22px; line-height: 1.25; }
+  .points-table th, .points-table td { border: 1px solid #d0d7de; padding: 6px 12px; text-align: left; vertical-align: top; }
+  .points-table th { background: #f6f8fa; }
+  .points-table { table-layout: fixed; }
+  .points-table tr.group td { background: #f6f8fa; font-weight: 700; }
+  .points-table .none { color: #8a929c; }
+  .credit { margin: 8px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
   .outline-tag { font-size: 13px; font-weight: 700; margin-left: 12px; padding: 2px 8px; border: 1.5px solid #1b1f23; border-radius: 4px; vertical-align: middle; }
 </style>
 </head>
@@ -361,10 +383,13 @@ const LESSON_HREF = "/rov2027/task-1-midwater-you-make-the-call/";
 const SLIDES = [
  {
   "kind": "title",
-  "kicker": "MATE ROV 2027, Task 1.2 (Ranger)",
+  "kicker": "MATE ROV 2027, Task 1.2",
   "title": "You Make the Call",
   "subtitle": "Finding species in midwater video, by hand and by program",
-  "notes": "Ranger class only. About 55 minutes. Nothing here uses MATE's video; their practice videos are on the Ranger class page, linked from the lesson. Worksheet page 1 is the table, page 2 is the program check."
+  "image": "/assets/img/rov2027/midwater-jelly.jpg",
+  "alt": "A transparent jellyfish with long tentacles in dark blue water",
+  "credit": "Photo: NOAA Office of Ocean Exploration and Research, public domain. A jellyfish (Halitrephes maasi) at about 1,200 m.",
+  "notes": "The task is a Ranger one, but the table and the checking idea are data skills Scout students can learn too. About 55 minutes. Nothing here uses MATE's video; their practice videos are on the Ranger class page, linked from the lesson. Worksheet page 1 is the table, page 2 is the program check."
  },
  {
   "kind": "bullets",
@@ -473,6 +498,31 @@ const SLIDES = [
   "notes": "The written explanation is worth 5 points, 2027 RANGER Manual, p. 29. This outline is the same as the four things the worksheet exercised. The manual has a note about AI; read it with the team before anyone uses a trained model."
  },
  {
+  "kind": "points",
+  "kicker": "Task 1.2: Mid-water play by play (Ranger)",
+  "title": "Where the points are",
+  "col0": "What to do",
+  "rows": [
+   {
+    "item": "Mid-water Play by Play: develop the program",
+    "scout": "none",
+    "ranger": "5"
+   },
+   {
+    "item": "You Make the Call: identify the species with your program",
+    "scout": "none",
+    "ranger": "20"
+   },
+   {
+    "item": "You Make the Call: identify the species by hand",
+    "scout": "none",
+    "ranger": "10"
+   }
+  ],
+  "source": "Task 1.2 is a Ranger task. The Scout list for Task 1 has no mid-water item.",
+  "notes": "Task 1.2 Mid-water play by play: 5 points for developing the program, and up to 20 for identifying species in the transect, 20 if done autonomously and 10 if done manually (2027 RANGER Manual, Task 1, pp. 24 to 25). The Scout manual's Task 1 has no mid-water step (2027 SCOUT Manual, Task 1, p. 20). Check the points before the event."
+ },
+ {
   "kind": "bullets",
   "kicker": "Exit ticket",
   "title": "One sentence",
@@ -484,6 +534,26 @@ const SLIDES = [
  }
 ];
 const { useState, useEffect, useRef, useCallback } = React;
+
+// Official MATE PDFs (PDF page = printed page + 1, because of the cover).
+const MANUALS = {
+  SCOUT: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20SCOUT%20Manual%20Final_w_CoverPage.pdf",
+  RANGER: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20RANGER%20Manual%20Final_w_CoverPage.pdf",
+};
+
+// Turn "2027 SCOUT Manual, Task 1.1, pp. 20 to 21" into a link to that page.
+function renderNotes(text) {
+  const re = /2027 (SCOUT|RANGER) Manual((?:, [A-Za-z0-9 .,\/()-]+?)?), (pp?)\. (\d+)((?: (?:to|and) \d+)*)/g;
+  const out = [];
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    out.push(text.slice(last, m.index));
+    out.push(<a key={m.index} href={MANUALS[m[1]] + "#page=" + (parseInt(m[4], 10) + 1)} target="_blank" rel="noopener">{m[0]}</a>);
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
 
 // Generic line chart. series: [{ name, color, pts: [[x, y], ...], dashed }].
 // invertY draws y increasing downward (depth).
@@ -501,20 +571,43 @@ function Chart({ w = 460, h = 400, xmin, xmax, ymin, ymax, xticks, yticks, xlabe
       <text x="18" y={T + ph / 2} fontSize="18" fontWeight="700" textAnchor="middle" transform={`rotate(-90 18 ${T + ph / 2})`}>{ylabel}</text>
       {series.map((s, i) => (
         <g key={i}>
-          <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />
+          {!s.noline && <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />}
           {!s.dashed && s.pts.map((p, j) => <circle key={j} cx={X(p[0])} cy={Y(p[1])} r="5" fill={s.color} />)}
-          {s.name && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
+          {s.name && !s.noline && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
         </g>
       ))}
     </svg>
   );
 }
 
-function renderBullets(bullets) {
+function PointsTable({ slide }) {
+  const heads = slide.heads || [slide.col0 || "What to do", "Scout", "Ranger"];
+  const widths = slide.widths || [50, 25, 25];
+  return (
+    <div className="points-wrap">
+      <table className="points-table" style={{ fontSize: slide.rows.length <= 3 ? 30 : slide.rows.length <= 5 ? 26 : slide.rows.length <= 7 ? 23 : 20 }}>
+        <colgroup>{widths.map((w, i) => <col key={i} style={{ width: w + "%" }} />)}</colgroup>
+        <thead><tr>{heads.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+        <tbody>
+          {slide.rows.map((r, i) => (
+            <tr key={i} className={r.group ? "group" : ""}>
+              <td>{r.item}</td>
+              <td className={r.scout === "none" ? "none" : ""}>{r.scout}</td>
+              <td className={r.ranger === "none" ? "none" : ""}>{r.ranger}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {slide.source && <p className="credit">{slide.source}</p>}
+    </div>
+  );
+}
+
+function renderBullets(bullets, ranger) {
   return (
     <ul>
       {bullets.map((b, i) => (
-        <li key={i}>{typeof b === "string" ? b : <a href={b.href}>{b.text}</a>}</li>
+        <li key={i}>{typeof b === "string" ? b : (b.href ? <a href={b.href}>{b.text}</a> : b.text)}{((ranger && i === bullets.length - 1) || (typeof b !== "string" && b.r)) && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</li>
       ))}
     </ul>
   );
@@ -542,14 +635,85 @@ function PauseBar({ minutes, slideKey }) {
   );
 }
 
+function TitleText({ slide }) {
+  return <React.Fragment>{slide.title}</React.Fragment>;
+}
+
 function Stage({ slide, aspect, index }) {
   const arClass = aspect === "4:3" ? "ar-4-3" : "ar-16-9";
   if (slide.kind === "title") {
+    const text = (
+      <div className="title-text">
+        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+      </div>
+    );
     return (
       <div className={"stage title-slide " + arClass}>
-        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        {slide.image ? (
+          <div className="title-split">
+            {text}
+            <div className="figbox">
+              <img src={slide.image} alt={slide.alt || ""} />
+              {slide.credit && <p className="credit">{slide.credit}</p>}
+            </div>
+          </div>
+        ) : text}
+      </div>
+    );
+  }
+  if (slide.kind === "image") {
+    return (
+      <div className={"stage compact " + arClass + (slide.wide ? " wide-stage" : "")}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className={"diagram-row" + (slide.wide ? " wide" : "")}>
+          <div className="figbox">
+            <img src={slide.image} alt={slide.alt || ""} />
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
+      </div>
+    );
+  }
+  if (slide.kind === "points") {
+    return (
+      <div className={"stage compact points-stage " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
         <h1 className="slide-title">{slide.title}</h1>
-        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+        <PointsTable slide={slide} />
+      </div>
+    );
+  }
+  if (slide.kind === "youtube") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className="diagram-row">
+          <div className="figbox">
+            <iframe width="560" height="315" src={"https://www.youtube-nocookie.com/embed/" + slide.youtube + "?rel=0"} title={slide.title} frameBorder="0" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ display: "block", borderRadius: 8, border: "1px solid #d0d7de" }}></iframe>
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
+      </div>
+    );
+  }
+  if (slide.kind === "video") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className="diagram-row">
+          <div className="figbox">
+            <video src={slide.video} poster={slide.poster} controls muted loop playsInline style={{ display: "block", maxWidth: 560, maxHeight: 340, borderRadius: 8, border: "1px solid #d0d7de" }} />
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
       </div>
     );
   }
@@ -557,10 +721,10 @@ function Stage({ slide, aspect, index }) {
     return (
       <div className={"stage compact " + arClass}>
         <p className="kicker">{slide.kicker}</p>
-        <h1 className="slide-title">{slide.title}</h1>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
         <div className="diagram-row">
           <Chart {...slide.chart} />
-          <div className="slide-body">{renderBullets(slide.bullets)}</div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
         </div>
       </div>
     );
@@ -569,8 +733,8 @@ function Stage({ slide, aspect, index }) {
     <div className={"stage " + arClass}>
       {slide.pause && <PauseBar minutes={slide.pause} slideKey={index} />}
       <p className="kicker">{slide.kicker}</p>
-      <h1 className="slide-title">{slide.title}</h1>
-      <div className="slide-body">{renderBullets(slide.bullets)}</div>
+      <h1 className="slide-title"><TitleText slide={slide} /></h1>
+      <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
     </div>
   );
 }
@@ -610,21 +774,21 @@ function bulletsToText(bullets) {
 function OutlineCard({ slide, heading }) {
   return (
     <div className="outline-slide">
-      <h2>{heading}{slide.ranger && <span className="outline-tag">Ranger only</span>}</h2>
+      <h2>{heading}{slide.ranger && <span className="outline-tag">R: a little extra for Ranger</span>}</h2>
       {slide.pause && <p className="outline-bullets">Stop here: {slide.pause} minutes.</p>}
       {slide.bullets && <p className="outline-bullets">On slide: {bulletsToText(slide.bullets)}</p>}
-      <div className="outline-notes"><p>{slide.notes}</p></div>
+      <div className="outline-notes"><p>{renderNotes(slide.notes)}</p></div>
     </div>
   );
 }
 
 // ?slide=3 opens on that slide (counting all slides), ?outline=1 opens the
-// speaker notes outline, ?scout=1 leaves out the slides marked Ranger only.
+// speaker notes outline.
 function initialStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const slideParam = parseInt(params.get("slide"), 10);
   const index = Number.isInteger(slideParam) ? Math.min(Math.max(slideParam - 1, 0), SLIDES.length - 1) : 0;
-  return { index, mode: params.get("outline") ? "outline" : "deck", scoutOnly: !!params.get("scout") };
+  return { index, mode: params.get("outline") ? "outline" : "deck" };
 }
 
 function App() {
@@ -633,9 +797,7 @@ function App() {
   const [showNotes, setShowNotes] = useState(false);
   const [aspect, setAspect] = useState("16:9");
   const [mode, setMode] = useState(initial.mode);
-  const [scoutOnly, setScoutOnly] = useState(initial.scoutOnly);
-  const hasRanger = SLIDES.some(s => s.ranger) && SLIDES.some(s => !s.ranger);
-  const list = scoutOnly ? SLIDES.filter(s => !s.ranger) : SLIDES;
+  const list = SLIDES;
   const i = Math.min(index, list.length - 1);
   const slide = list[i];
 
@@ -671,7 +833,7 @@ function App() {
         </div>
         <div className="outline">
           <h1>{DECK_TITLE}</h1>
-          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides marked Ranger only are left out of the Scout view.</p>
+          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides with a small Ranger note go a little further; Scout students can do them too.</p>
           {SLIDES.map((s, n) => <OutlineCard slide={s} heading={`${n + 1}. ${s.title}`} key={n} />)}
         </div>
       </div>
@@ -682,7 +844,6 @@ function App() {
     <div className="app">
       <div className="stage-outer" style={{ position: "relative" }}>
         <ScaledStage slide={slide} aspect={aspect} index={i} />
-        {slide.ranger && <div className="ranger-badge">RANGER</div>}
         <div className="click-zone left" onClick={prev} title="Previous slide"></div>
         <div className="click-zone right" onClick={next} title="Next slide"></div>
         <div className="slide-counter-badge">{i + 1} / {list.length}</div>
@@ -690,7 +851,7 @@ function App() {
       {showNotes && (
         <div className="notes-panel">
           <h3>Speaker notes</h3>
-          <p>{slide.notes}</p>
+          <p>{renderNotes(slide.notes)}</p>
         </div>
       )}
       <div className="toolbar">
@@ -699,7 +860,6 @@ function App() {
         <button onClick={prev} disabled={i === 0}>&larr; Prev</button>
         <span className="counter">{i + 1} / {list.length}</span>
         <button onClick={next} disabled={i === list.length - 1}>Next &rarr;</button>
-        {hasRanger && <button className={scoutOnly ? "active" : ""} onClick={() => { setScoutOnly(v => !v); setIndex(0); }}>Scout view</button>}
         <button className={showNotes ? "active" : ""} onClick={() => setShowNotes(v => !v)}>Notes (N)</button>
         <button onClick={() => setMode("outline")}>Print notes (O)</button>
         <button onClick={() => setAspect(a => a === "16:9" ? "4:3" : "16:9")}>{aspect}</button>

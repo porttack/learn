@@ -343,7 +343,29 @@ permalink: /rov2027/seagrass-slides/
     .toolbar { display: none !important; }
     .outline { height: auto; overflow: visible; }
   }
-  .ranger-badge { position: absolute; top: 22px; right: 30px; background: #1b1f23; color: #fff; font-weight: 800; letter-spacing: 0.08em; font-size: 20px; padding: 6px 16px; border-radius: 6px; z-index: 2; pointer-events: none; }
+  .rsup { font-size: 0.42em; font-weight: 600; vertical-align: super; margin-left: 0.3em; color: #8a929c; }
+  .title-split { display: flex; gap: 48px; align-items: center; }
+  .title-text { flex: 1 1 auto; }
+  .title-split .slide-title { font-size: 60px; }
+  .title-split .figbox img { max-width: 500px; max-height: 360px; }
+  .figbox { flex: 0 0 auto; max-width: 560px; }
+  .figbox img { display: block; max-width: 560px; max-height: 400px; border-radius: 8px; border: 1px solid var(--border); }
+  .stage.wide-stage { padding: 24px 48px; }
+  .stage.wide-stage .kicker { display: none; }
+  .stage.wide-stage .slide-title { font-size: 40px; margin-bottom: 12px; }
+  .diagram-row.wide .figbox { max-width: 860px; }
+  .diagram-row.wide .figbox img { max-width: 840px; max-height: 520px; }
+  .diagram-row.wide .slide-body { font-size: 26px; line-height: 1.3; }
+  .diagram-row.wide .slide-body li { margin-bottom: 14px; }
+  .points-stage { padding: 28px 56px; }
+  .points-stage .slide-title { font-size: 44px; margin-bottom: 12px; }
+  .points-table { width: 100%; border-collapse: collapse; font-size: 22px; line-height: 1.25; }
+  .points-table th, .points-table td { border: 1px solid #d0d7de; padding: 6px 12px; text-align: left; vertical-align: top; }
+  .points-table th { background: #f6f8fa; }
+  .points-table { table-layout: fixed; }
+  .points-table tr.group td { background: #f6f8fa; font-weight: 700; }
+  .points-table .none { color: #8a929c; }
+  .credit { margin: 8px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
   .outline-tag { font-size: 13px; font-weight: 700; margin-left: 12px; padding: 2px 8px; border: 1.5px solid #1b1f23; border-radius: 4px; vertical-align: middle; }
 </style>
 </head>
@@ -364,29 +386,35 @@ const SLIDES = [
   "kicker": "MATE ROV 2027, Task 1",
   "title": "Seagrass: Light and Clear Water",
   "subtitle": "Why the plants need it, and what it means for the ROV",
-  "notes": "About 55 minutes. Two jars (one clear water, one with silt stirred in), a clear tub or bucket, a lid-sized disk, string and a marker. Hand out the worksheet face down. Scout teams use page 1 only. Slides marked RANGER are for the Ranger class; the Scout view button in the toolbar skips them."
+  "image": "/assets/img/rov2027/seagrass-meadow-fish.jpg",
+  "alt": "A school of fish swimming above a seagrass meadow",
+  "credit": "Photo: Karim saari, CC BY 4.0, via Wikimedia Commons. Posidonia seagrass in the Mediterranean.",
+  "notes": "About 50 minutes. No materials: paper, pencils and the slides. Hand out the worksheet face down. Slides with a small R at the end of the last line go a little further, for Ranger; Scout students can try them too. If you want a hands-on version, the Cloudy Water Lab is a separate lesson."
  },
  {
   "kind": "bullets",
   "kicker": "Warm-up",
   "title": "Same plant, two jars. Which one lets it grow deeper?",
   "bullets": [
-   "Clear water",
-   "Cloudy water",
+   "Picture one jar of clear water and one of cloudy water",
+   "Which lets the plant live deeper?",
    "Predict, and give a reason"
   ],
-  "notes": "Hold up the two jars. Take three predictions and the reasons. Do not explain yet. Students usually say light. Ask them to say what the light has to get through."
+  "notes": "Ask it as a thought experiment. Take three predictions and the reasons. Do not explain yet. Students usually say light. Ask them to say what the light has to get through."
  },
  {
-  "kind": "bullets",
-  "kicker": "The job",
-  "title": "Help a seagrass bed come back",
+  "kind": "image",
+  "kicker": "The plant",
+  "title": "This is eelgrass",
+  "image": "/assets/img/rov2027/eelgrass-quadrat.jpg",
+  "alt": "A diver holding an orange frame over a bed of eelgrass on the seafloor",
+  "credit": "Photo: Olivier Dugornay / Ifremer, CC BY 4.0, via Wikimedia Commons. Gulf of Morbihan, France. Eelgrass (Zostera marina) also grows in Puget Sound.",
   "bullets": [
-   "Collect two seagrasses from a healthy bed: 5 points each",
-   "Plant two seedlings in each of two black squares: 10 points",
-   "Everything has to stay in its square for the whole run"
+   "Long green blades, rooted in sand and mud",
+   "A flowering plant, not a seaweed",
+   "Divers lay a frame on it to study a patch"
   ],
-  "notes": "Scout: Task 1.1, collect and plant, 2027 SCOUT Manual, pp. 20 to 21. The healthy seagrass sits in a 30 cm green square and the planting squares are 30 cm and painted black. The seedlings are painted PVC tees; they only count if they are all the way inside."
+  "notes": "The Pacific Northwest seagrass is eelgrass, Zostera marina, the same species as in the photo. This bed is in France; the plant looks the same. The orange frame is a quadrat: a square of known size laid on the bed so you can count shoots or estimate cover inside it."
  },
  {
   "kind": "bullets",
@@ -398,92 +426,305 @@ const SLIDES = [
    "It stores carbon",
    "And it is a plant, so it needs light"
   ],
-  "notes": "Paraphrase of the 2027 SCOUT Manual, background section, p. 10: nursery grounds, erosion protection and carbon storage, and the causes of decline, which include warming water, coastal development and poor water quality. In Puget Sound the plant is eelgrass."
+  "notes": "Paraphrase of the 2027 SCOUT Manual, background section, p. 10: nursery grounds, erosion protection and carbon storage, and the causes of decline, which include warming water, coastal development and poor water quality."
+ },
+ {
+  "kind": "youtube",
+  "kicker": "A seagrass meadow",
+  "title": "A Puget Sound eelgrass meadow",
+  "youtube": "OVw3HgxwsLM",
+  "credit": "Video: Washington State Department of Natural Resources, on YouTube. If it does not load, skip it.",
+  "bullets": [
+   "A camera in a Puget Sound eelgrass meadow",
+   "Look for the animals that live here",
+   "Look at how thick the blades are"
+  ],
+  "notes": "A short Washington DNR video of a Puget Sound eelgrass meadow, embedded from YouTube (youtube-nocookie). I have not watched it myself, only checked that it can be embedded, so watch it before class. If YouTube is blocked at school or the video will not load, skip it; nothing later depends on it. Ask students what they notice before telling them anything."
  },
  {
   "kind": "bullets",
-  "kicker": "Light",
-  "title": "Cloudy water is a screen",
+  "kicker": "Key word",
+  "title": "Turbidity: cloudy water is a screen",
   "bullets": [
-   "Turbidity means how cloudy the water is",
-   "Silt and algae block and scatter light",
-   "More cloud, less light at the bottom",
-   "Less light, less depth for the plant"
+   "Turbidity is how cloudy the water is",
+   "Tiny bits of silt and algae float in it",
+   "They block and scatter light",
+   "Less light at the bottom, less depth for the plant",
+   {
+    "text": "Ranger measures it, in NTU",
+    "r": true
+   }
   ],
-  "notes": "The manual says an eelgrass hybrid may tolerate low light, a promising trait in turbid water, and that water-quality monitoring helps decide whether a site suits restoration (2027 SCOUT Manual, p. 10). That is why monitoring is part of restoration and why Ranger teams measure turbidity."
+  "notes": "Turbidity is a measure of how cloudy water is. Tiny particles (silt, algae, plankton) hang in the water and scatter and absorb light, so less of it gets through. Clear water has low turbidity; murky water has high turbidity. The manual says an eelgrass hybrid may tolerate low light, a promising trait in turbid water, and that water-quality monitoring helps decide whether a site suits restoration (2027 SCOUT Manual, p. 10). Ranger teams must report a water sample's turbidity in NTU, Nephelometric Turbidity Units, and a level (2027 RANGER Manual, pp. 27 to 28); that is the R. Say the word out loud and have students say it back; put it on the board with its meaning."
  },
  {
-  "kind": "bullets",
-  "kicker": "Build",
-  "title": "A Secchi disk",
+  "kind": "image",
+  "wide": true,
+  "kicker": "Measuring clarity",
+  "title": "Two Secchi depths",
+  "image": "/assets/img/rov2027/secchi-two-depths.svg",
+  "alt": "Two water columns with a Secchi disk: in clear water it disappears deep, in cloudy water it disappears near the surface, and seagrass grows deeper in the clear column",
+  "credit": "Our drawing. The depths are examples, not data.",
   "bullets": [
-   "A lid painted in black and white quarters",
-   "A weight underneath",
-   "A string marked every 5 cm"
+   "Lower the disk until it vanishes",
+   "That depth is the Secchi depth",
+   "Clear: deep. Cloudy: shallow."
   ],
-  "notes": "A Secchi disk is the oldest water-clarity tool there is. Oceanographers lower one until it just disappears and read the depth. Paint the quarters with a marker if paint is a hassle. Tape a few washers under the lid so it hangs flat. Mark the string every 5 cm with a marker."
+  "notes": "A Secchi disk is a black and white disk on a rope, in use since the 1860s. You lower it until the pattern disappears and read the rope. The drawing shows two example columns: clear water with a Secchi depth of 6 m and cloudy water with 2 m. The plants drawn along the sloping bottom stop at about 9 m in the clear column and about 3 m in the cloudy one, which is the made-up 1.5 times rule used on the next worksheet. It is an illustration, not a measurement. I could not find a free photo of the same scene at two known Secchi depths, so this is our drawing."
  },
  {
   "kind": "bullets",
   "pause": 20,
   "kicker": "Worksheet, page 1",
-  "title": "Measure the clarity",
+  "title": "Six sites, one pattern",
   "bullets": [
-   "Lower the disk until black and white blur together",
-   "Read the string. Write it down",
-   "Stir in one scoop of silt. Measure again",
-   "Four scoops, then graph it"
+   "A survey team measured how far they could see (Secchi depth) at six sites",
+   "They also found the deepest eelgrass at each",
+   "Plot the six points. What do you see?"
   ],
-  "notes": "Four or five scoops of garden soil or fine sand stirred in. Stir, wait three seconds so the big pieces settle, then measure. Everyone should read at the same spot and from the same side, or the numbers jump around. The depth falls fast at first and then flattens out. The example numbers on the lesson page are made up; the students' own numbers are the data."
+  "notes": "The numbers are made up for the exercise. Field studies of real beds find the same kind of pattern, deeper plants where the water is clearer, but these are not data and the straight line is a teaching simplification. Students plot Secchi depth across and deepest eelgrass down the side, with 0 at the top, because that is how depth is drawn. Then they draw a line through the points by eye."
+ },
+ {
+  "kind": "chart",
+  "compact": true,
+  "kicker": "Check",
+  "title": "Clearer water, deeper plants",
+  "chart": {
+   "w": 440,
+   "h": 420,
+   "xmin": 0,
+   "xmax": 7,
+   "ymin": 0,
+   "ymax": 10,
+   "xticks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "yticks": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "xlabel": "Secchi depth (m): how far you can see",
+   "ylabel": "Deepest eelgrass (m)",
+   "invertY": true,
+   "series": [
+    {
+     "color": "#4a6a8a",
+     "pts": [
+      [
+       0,
+       0.25333333333333385
+      ],
+      [
+       7,
+       10.613333333333333
+      ]
+     ],
+     "dashed": true
+    },
+    {
+     "color": "#2e8b2e",
+     "noline": true,
+     "pts": [
+      [
+       1,
+       1.8
+      ],
+      [
+       2,
+       3.1
+      ],
+      [
+       3,
+       4.6
+      ],
+      [
+       4,
+       6.4
+      ],
+      [
+       5,
+       7.6
+      ],
+      [
+       6,
+       9.1
+      ]
+     ]
+    }
+   ]
+  },
+  "bullets": [
+   "Each dot is a site",
+   "The dashed line is a best fit",
+   "At a Secchi depth of 3.5 m: about 5.5 m",
+   "At 7 m: about 10 or 11 m, but that is past the data"
+  ],
+  "notes": "The dashed line is a least squares fit to the six made-up points: about 1.5 times the Secchi depth, plus a quarter of a meter. Predictions inside the data are safer than predictions beyond it. Ask why a prediction at 7 m is less trustworthy (the line may bend, other things like the bottom type matter)."
  },
  {
   "kind": "bullets",
   "kicker": "Say it with evidence",
   "title": "Claim, evidence, reasoning",
   "bullets": [
-   "Claim: what happened to the depth",
-   "Evidence: two numbers from your table",
-   "Reasoning: why that matters to a plant"
+   "Claim: what is the pattern",
+   "Evidence: two sites and their numbers",
+   "Reasoning: why does clear water let plants live deeper"
   ],
-  "notes": "Take one claim from each pair. Push for numbers in the evidence line (\"it dropped from 55 to 26 cm\") and for the light idea in the reasoning line."
+  "notes": "Take one claim from each pair. Push for numbers in the evidence line (\"at 2 m the deepest was 3.1 m, at 5 m it was 7.6 m\") and for the light idea in the reasoning line."
  },
  {
   "kind": "bullets",
-  "kicker": "Back to the ROV",
-  "title": "Plant it gently",
+  "kicker": "The mission",
+  "title": "Collect, then plant",
   "bullets": [
-   "Seedlings are painted PVC tees",
-   "They must sit completely inside the black square",
-   "If one gets knocked out, you lose the points",
-   "What must a gripper not do?"
+   "Take healthy seagrass from its green square: 5 points per sample",
+   "Plant two seedlings in each of two black squares: 10 points",
+   "Everything has to stay in its square for the whole run",
+   {
+    "text": "Ranger also surveys the bed and measures turbidity",
+    "r": true
+   }
   ],
-  "notes": "Scout manual, p. 21. Do not hand them a design. Ask for two things a gripper must not do and write them on the board (crush, drag, drop, knock the neighbor out of the square). They are the start of a requirements list."
+  "notes": "Scout: 2027 SCOUT Manual, Task 1.1, pp. 20 to 21: two healthy samples in a 30 cm green square, 5 points each, and four seedlings to plant, two in each of two black 30 cm squares, 10 points. Ranger: one healthy sample, 5 points (2027 RANGER Manual, p. 26), and the planting squares are attached to the transect rope. Points are the manual's; check them before the event."
+ },
+ {
+  "kind": "image",
+  "kicker": "The job, for real",
+  "title": "Collecting seagrass",
+  "image": "/assets/img/rov2027/eelgrass-sample.jpg",
+  "alt": "Two divers holding a plant of eelgrass with its roots, over an eelgrass bed",
+  "credit": "Photo: Olivier Dugornay / Ifremer, CC BY 4.0, via Wikimedia Commons. Gulf of Morbihan, France.",
+  "bullets": [
+   "Divers collect plants with their roots",
+   "Healthy plants are moved to a new place",
+   "Gently, so the roots survive",
+   "Your gripper has a smaller version of this job"
+  ],
+  "notes": "Restoration crews take plants or seeds from a healthy bed and plant them where seagrass has been lost. Roots and the sediment around them matter; a plant that is torn up does not survive the move. On the pool deck the plant is a painted PVC tee, so the lesson is gentleness and placement more than strength."
+ },
+ {
+  "kind": "image",
+  "kicker": "The props",
+  "title": "Two tees and some pipe cleaners",
+  "image": "/assets/img/rov2027/prop-seagrass-tees.svg",
+  "alt": "A brown PVC tee with green pipe cleaners and a green PVC tee with green pipe cleaners",
+  "credit": "Our drawing, from the manual's description.",
+  "bullets": [
+   "Healthy seagrass: a brown tee",
+   "Seedling: a green tee",
+   "Both have green pipe cleaners",
+   "Four seedlings start on the surface"
+  ],
+  "notes": "Both are 1/2 inch PVC tees (2027 SCOUT Manual, pp. 20 to 21). The healthy sample is painted brown, the seedling green, both with green pipe cleaners. The drawing is ours and not to scale; it is not the manual's figure."
+ },
+ {
+  "kind": "image",
+  "kicker": "Design question",
+  "title": "Where could a gripper hold it?",
+  "image": "/assets/img/rov2027/prop-seedling-grab-points.svg",
+  "alt": "A seedling prop with four possible grab points marked A to D",
+  "credit": "Our drawing, from the manual's description. Not to scale.",
+  "bullets": [
+   "Which parts are stiff? Which are floppy?",
+   "What has to end up inside the square?",
+   "What does the gripper have to do to let go?",
+   "Pick one. Say why."
+  ],
+  "notes": "The manual does not say how to pick the prop up; that is the team's design. A seedling has no handle, unlike the crab trap, which has a U-bolt. What the manual requires is the end state: the base tee completely inside the black square, and staying there. Let students argue A to D and add their own. Ideas you may hear, not to be handed out: a pinch gripper on the branch or the run, a hook or pin into an opening, a cup or scoop, a fork that slides under the run. Trade-offs to draw out: alignment and approach angle, whether the pipe cleaners snag, whether the prop drags or tips on release, whether it can be pushed into place instead of carried, how much control the pilot has with a 3D view only on a camera. Mentors teach and inspire; the students design."
+ },
+ {
+  "kind": "image",
+  "wide": true,
+  "kicker": "The area",
+  "title": "Where things go",
+  "image": "/assets/img/rov2027/layout-task-1-1-big.svg",
+  "alt": "Top-down sketch of the pool deck and the squares on the bottom: green, two black and yellow",
+  "credit": "Our sketch from the manual's text. Squares to scale with each other; their positions in the pool are not.",
+  "bullets": [
+   "Green: seagrass",
+   "Black: seedlings",
+   "Yellow: crab trap",
+   {
+    "text": "Ranger: on a rope",
+    "r": true
+   }
+  ],
+  "notes": "The green and black squares are 30 cm; the yellow one is 40 cm and belongs to the crab trap swap (another lesson). The manual does not say how the squares are laid out in a pool, and it can change by venue, so this layout is ours. For Ranger the two black planting squares are attached to the transect rope (2027 RANGER Manual, p. 26); that is the R. Use the picture to talk about order of work: what comes first, what blocks what."
+ },
+ {
+  "kind": "image",
+  "kicker": "The rule",
+  "title": "Completely inside, and it stays",
+  "image": "/assets/img/rov2027/placement-in-or-out.svg",
+  "alt": "Three views of a black square: both tees inside counts, one tee over the pipe does not, a tee knocked out does not",
+  "credit": "Our drawing, from the manual's description.",
+  "bullets": [
+   "The whole tee must be inside the black pipe",
+   "Touching the pipe from outside does not count",
+   "If it gets knocked out, the points go",
+   "Try again to get them back"
+  ],
+  "notes": "2027 SCOUT Manual, p. 21: the base tee must be completely inside the black pipe of the designated area; both tees in each square, and both stay for the whole run. If one is moved out the points for planting are lost, and the team may replant to regain them."
  },
  {
   "kind": "bullets",
   "ranger": true,
   "pause": 15,
-  "kicker": "Ranger: Instant Replay",
-  "title": "Count the green squares",
+  "kicker": "Going further",
+  "title": "Compare two years of a bed",
   "bullets": [
-   "Last year's grid and the new grid, 10 by 10",
-   "Count green squares in each",
-   "Net change = after minus before"
+   "Last year's bed and today's, each a 10 by 10 grid",
+   "Green squares have seagrass",
+   "Count the green squares in each",
+   "The difference tells you if the bed recovered"
   ],
-  "notes": "Ranger only. Task 1.1 asks the team to tell the judge the net change in green squares between last year's 10 by 10 grid and the laminated grid on the bottom, 5 points (2027 RANGER Manual, p. 26). Worksheet page 2, part 1. Answer on the lesson page."
+  "notes": "Ranger teams are asked to report the overall change in green squares between last year's grid and today's, 5 points. The images are simulated by 10 by 10 grids with green squares (seagrass) and white squares (none): last year's is at the mission station and today's is on a laminated sheet on the bottom of the pool. The manual has teams report a recovery or a decrease of N squares (2027 RANGER Manual, pp. 26 to 27). So the competition compares two grids that stand for two pictures. Worksheet page 2. Answer on the lesson page. Scouts can do this one too."
  },
  {
-  "kind": "bullets",
-  "ranger": true,
-  "kicker": "Ranger: Playing Conditions",
-  "title": "Measure turbidity",
-  "bullets": [
-   "The task asks for turbidity in NTU and its level",
-   "An LED shines through a sample to a light sensor",
-   "More silt, less light arrives",
-   "Calibrate it, then read an unknown"
+  "kind": "points",
+  "kicker": "Task 1.1: The Seagrass Field Championship",
+  "title": "Where the points are",
+  "col0": "What to do",
+  "rows": [
+   {
+    "item": "Draft the All-Stars: collect the healthy seagrass",
+    "scout": "5 each, 10 total",
+    "ranger": "5"
+   },
+   {
+    "item": "Plant the Starting Line Up: plant the seedlings",
+    "scout": "5 per square, 10 total",
+    "ranger": "5 per square, 10 total"
+   },
+   {
+    "item": "Run the Sideline: survey along the transect rope",
+    "scout": "none",
+    "ranger": "up to 10"
+   },
+   {
+    "item": "Instant Replay Review: compare the two grids",
+    "scout": "none",
+    "ranger": "5"
+   },
+   {
+    "item": "Check the Playing Conditions: remove the cover, then measure turbidity",
+    "scout": "none",
+    "ranger": "up to 10"
+   }
   ],
-  "notes": "Ranger only. 2027 RANGER Manual, pp. 27 to 28: report the sample's turbidity in NTU and its level, matching the real level; measured in place or on the surface. NTU is Nephelometric Turbidity Units. A calibration table of sensor reading against known silt levels turns a raw number into a level. No lasers in 2027, so use an ordinary LED. Worksheet page 2, part 2."
+  "source": "Seagrass items of Task 1.1. The crab trap swap, Into the Net, is in the Green Crab lesson.",
+  "notes": "Scout: Task 1.1 The Seagrass Field Championship, the collect and plant items (2027 SCOUT Manual, Task 1, p. 20). Scout collects two healthy seagrasses at 5 points each and plants two seedlings in each of two squares for 5 points per square. Ranger: the same task with more items: one healthy seagrass (5), the transect survey (10 for all ten numbers, 5 for 4 to 9), planting (10), comparing the two grids (5), and the turbidity cover (5) and turbidity reading (5) (2027 RANGER Manual, Task 1, pp. 24 to 25). Points are the manuals'; check them before the event."
  },
  {
   "kind": "bullets",
@@ -491,12 +732,32 @@ const SLIDES = [
   "title": "One sentence",
   "bullets": [
    "Why does cloudy water hurt seagrass?",
-   "What does that mean for our ROV?"
+   "What would you grab, and where?"
   ],
-  "notes": "Collect the worksheets or read the exit ticket lines aloud. Looking for light getting blocked, and for the ROV stirring up silt when it works near the bottom (thrusters near the bed will cloud the water, and the camera and the plant both suffer)."
+  "notes": "Collect the worksheets or read the exit ticket lines aloud. Looking for light getting blocked, and for a reason tied to the prop's shape for the grab point."
  }
 ];
 const { useState, useEffect, useRef, useCallback } = React;
+
+// Official MATE PDFs (PDF page = printed page + 1, because of the cover).
+const MANUALS = {
+  SCOUT: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20SCOUT%20Manual%20Final_w_CoverPage.pdf",
+  RANGER: "https://20693798.fs1.hubspotusercontent-na1.net/hubfs/20693798/2027%20MATE%20ROV%20Competition/Full%20Competition%20Manuals/2027%20RANGER%20Manual%20Final_w_CoverPage.pdf",
+};
+
+// Turn "2027 SCOUT Manual, Task 1.1, pp. 20 to 21" into a link to that page.
+function renderNotes(text) {
+  const re = /2027 (SCOUT|RANGER) Manual((?:, [A-Za-z0-9 .,\/()-]+?)?), (pp?)\. (\d+)((?: (?:to|and) \d+)*)/g;
+  const out = [];
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    out.push(text.slice(last, m.index));
+    out.push(<a key={m.index} href={MANUALS[m[1]] + "#page=" + (parseInt(m[4], 10) + 1)} target="_blank" rel="noopener">{m[0]}</a>);
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
 
 // Generic line chart. series: [{ name, color, pts: [[x, y], ...], dashed }].
 // invertY draws y increasing downward (depth).
@@ -514,20 +775,43 @@ function Chart({ w = 460, h = 400, xmin, xmax, ymin, ymax, xticks, yticks, xlabe
       <text x="18" y={T + ph / 2} fontSize="18" fontWeight="700" textAnchor="middle" transform={`rotate(-90 18 ${T + ph / 2})`}>{ylabel}</text>
       {series.map((s, i) => (
         <g key={i}>
-          <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />
+          {!s.noline && <polyline points={s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3.5" strokeDasharray={s.dashed ? "8 5" : null} />}
           {!s.dashed && s.pts.map((p, j) => <circle key={j} cx={X(p[0])} cy={Y(p[1])} r="5" fill={s.color} />)}
-          {s.name && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
+          {s.name && !s.noline && <text x={X(s.pts[s.pts.length - 1][0]) - 8} y={Y(s.pts[s.pts.length - 1][1]) - 10} fontSize="16" fontWeight="700" fill={s.color} textAnchor="end">{s.name}</text>}
         </g>
       ))}
     </svg>
   );
 }
 
-function renderBullets(bullets) {
+function PointsTable({ slide }) {
+  const heads = slide.heads || [slide.col0 || "What to do", "Scout", "Ranger"];
+  const widths = slide.widths || [50, 25, 25];
+  return (
+    <div className="points-wrap">
+      <table className="points-table" style={{ fontSize: slide.rows.length <= 3 ? 30 : slide.rows.length <= 5 ? 26 : slide.rows.length <= 7 ? 23 : 20 }}>
+        <colgroup>{widths.map((w, i) => <col key={i} style={{ width: w + "%" }} />)}</colgroup>
+        <thead><tr>{heads.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+        <tbody>
+          {slide.rows.map((r, i) => (
+            <tr key={i} className={r.group ? "group" : ""}>
+              <td>{r.item}</td>
+              <td className={r.scout === "none" ? "none" : ""}>{r.scout}</td>
+              <td className={r.ranger === "none" ? "none" : ""}>{r.ranger}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {slide.source && <p className="credit">{slide.source}</p>}
+    </div>
+  );
+}
+
+function renderBullets(bullets, ranger) {
   return (
     <ul>
       {bullets.map((b, i) => (
-        <li key={i}>{typeof b === "string" ? b : <a href={b.href}>{b.text}</a>}</li>
+        <li key={i}>{typeof b === "string" ? b : (b.href ? <a href={b.href}>{b.text}</a> : b.text)}{((ranger && i === bullets.length - 1) || (typeof b !== "string" && b.r)) && <sup className="rsup" title="A little extra for Ranger. Scouts can try it too.">R</sup>}</li>
       ))}
     </ul>
   );
@@ -555,14 +839,85 @@ function PauseBar({ minutes, slideKey }) {
   );
 }
 
+function TitleText({ slide }) {
+  return <React.Fragment>{slide.title}</React.Fragment>;
+}
+
 function Stage({ slide, aspect, index }) {
   const arClass = aspect === "4:3" ? "ar-4-3" : "ar-16-9";
   if (slide.kind === "title") {
+    const text = (
+      <div className="title-text">
+        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+      </div>
+    );
     return (
       <div className={"stage title-slide " + arClass}>
-        {slide.kicker && <p className="kicker">{slide.kicker}</p>}
+        {slide.image ? (
+          <div className="title-split">
+            {text}
+            <div className="figbox">
+              <img src={slide.image} alt={slide.alt || ""} />
+              {slide.credit && <p className="credit">{slide.credit}</p>}
+            </div>
+          </div>
+        ) : text}
+      </div>
+    );
+  }
+  if (slide.kind === "image") {
+    return (
+      <div className={"stage compact " + arClass + (slide.wide ? " wide-stage" : "")}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className={"diagram-row" + (slide.wide ? " wide" : "")}>
+          <div className="figbox">
+            <img src={slide.image} alt={slide.alt || ""} />
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
+      </div>
+    );
+  }
+  if (slide.kind === "points") {
+    return (
+      <div className={"stage compact points-stage " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
         <h1 className="slide-title">{slide.title}</h1>
-        {slide.subtitle && <p className="slide-subtitle">{slide.subtitle}</p>}
+        <PointsTable slide={slide} />
+      </div>
+    );
+  }
+  if (slide.kind === "youtube") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className="diagram-row">
+          <div className="figbox">
+            <iframe width="560" height="315" src={"https://www.youtube-nocookie.com/embed/" + slide.youtube + "?rel=0"} title={slide.title} frameBorder="0" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ display: "block", borderRadius: 8, border: "1px solid #d0d7de" }}></iframe>
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
+      </div>
+    );
+  }
+  if (slide.kind === "video") {
+    return (
+      <div className={"stage compact " + arClass}>
+        <p className="kicker">{slide.kicker}</p>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
+        <div className="diagram-row">
+          <div className="figbox">
+            <video src={slide.video} poster={slide.poster} controls muted loop playsInline style={{ display: "block", maxWidth: 560, maxHeight: 340, borderRadius: 8, border: "1px solid #d0d7de" }} />
+            {slide.credit && <p className="credit">{slide.credit}</p>}
+          </div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
+        </div>
       </div>
     );
   }
@@ -570,10 +925,10 @@ function Stage({ slide, aspect, index }) {
     return (
       <div className={"stage compact " + arClass}>
         <p className="kicker">{slide.kicker}</p>
-        <h1 className="slide-title">{slide.title}</h1>
+        <h1 className="slide-title"><TitleText slide={slide} /></h1>
         <div className="diagram-row">
           <Chart {...slide.chart} />
-          <div className="slide-body">{renderBullets(slide.bullets)}</div>
+          <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
         </div>
       </div>
     );
@@ -582,8 +937,8 @@ function Stage({ slide, aspect, index }) {
     <div className={"stage " + arClass}>
       {slide.pause && <PauseBar minutes={slide.pause} slideKey={index} />}
       <p className="kicker">{slide.kicker}</p>
-      <h1 className="slide-title">{slide.title}</h1>
-      <div className="slide-body">{renderBullets(slide.bullets)}</div>
+      <h1 className="slide-title"><TitleText slide={slide} /></h1>
+      <div className="slide-body">{renderBullets(slide.bullets, slide.ranger)}</div>
     </div>
   );
 }
@@ -623,21 +978,21 @@ function bulletsToText(bullets) {
 function OutlineCard({ slide, heading }) {
   return (
     <div className="outline-slide">
-      <h2>{heading}{slide.ranger && <span className="outline-tag">Ranger only</span>}</h2>
+      <h2>{heading}{slide.ranger && <span className="outline-tag">R: a little extra for Ranger</span>}</h2>
       {slide.pause && <p className="outline-bullets">Stop here: {slide.pause} minutes.</p>}
       {slide.bullets && <p className="outline-bullets">On slide: {bulletsToText(slide.bullets)}</p>}
-      <div className="outline-notes"><p>{slide.notes}</p></div>
+      <div className="outline-notes"><p>{renderNotes(slide.notes)}</p></div>
     </div>
   );
 }
 
 // ?slide=3 opens on that slide (counting all slides), ?outline=1 opens the
-// speaker notes outline, ?scout=1 leaves out the slides marked Ranger only.
+// speaker notes outline.
 function initialStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const slideParam = parseInt(params.get("slide"), 10);
   const index = Number.isInteger(slideParam) ? Math.min(Math.max(slideParam - 1, 0), SLIDES.length - 1) : 0;
-  return { index, mode: params.get("outline") ? "outline" : "deck", scoutOnly: !!params.get("scout") };
+  return { index, mode: params.get("outline") ? "outline" : "deck" };
 }
 
 function App() {
@@ -646,9 +1001,7 @@ function App() {
   const [showNotes, setShowNotes] = useState(false);
   const [aspect, setAspect] = useState("16:9");
   const [mode, setMode] = useState(initial.mode);
-  const [scoutOnly, setScoutOnly] = useState(initial.scoutOnly);
-  const hasRanger = SLIDES.some(s => s.ranger) && SLIDES.some(s => !s.ranger);
-  const list = scoutOnly ? SLIDES.filter(s => !s.ranger) : SLIDES;
+  const list = SLIDES;
   const i = Math.min(index, list.length - 1);
   const slide = list[i];
 
@@ -684,7 +1037,7 @@ function App() {
         </div>
         <div className="outline">
           <h1>{DECK_TITLE}</h1>
-          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides marked Ranger only are left out of the Scout view.</p>
+          <p className="outline-sub">Speaker notes outline. Print this before class if you would rather have paper than toggle notes on screen. Slides with a small Ranger note go a little further; Scout students can do them too.</p>
           {SLIDES.map((s, n) => <OutlineCard slide={s} heading={`${n + 1}. ${s.title}`} key={n} />)}
         </div>
       </div>
@@ -695,7 +1048,6 @@ function App() {
     <div className="app">
       <div className="stage-outer" style={{ position: "relative" }}>
         <ScaledStage slide={slide} aspect={aspect} index={i} />
-        {slide.ranger && <div className="ranger-badge">RANGER</div>}
         <div className="click-zone left" onClick={prev} title="Previous slide"></div>
         <div className="click-zone right" onClick={next} title="Next slide"></div>
         <div className="slide-counter-badge">{i + 1} / {list.length}</div>
@@ -703,7 +1055,7 @@ function App() {
       {showNotes && (
         <div className="notes-panel">
           <h3>Speaker notes</h3>
-          <p>{slide.notes}</p>
+          <p>{renderNotes(slide.notes)}</p>
         </div>
       )}
       <div className="toolbar">
@@ -712,7 +1064,6 @@ function App() {
         <button onClick={prev} disabled={i === 0}>&larr; Prev</button>
         <span className="counter">{i + 1} / {list.length}</span>
         <button onClick={next} disabled={i === list.length - 1}>Next &rarr;</button>
-        {hasRanger && <button className={scoutOnly ? "active" : ""} onClick={() => { setScoutOnly(v => !v); setIndex(0); }}>Scout view</button>}
         <button className={showNotes ? "active" : ""} onClick={() => setShowNotes(v => !v)}>Notes (N)</button>
         <button onClick={() => setMode("outline")}>Print notes (O)</button>
         <button onClick={() => setAspect(a => a === "16:9" ? "4:3" : "16:9")}>{aspect}</button>

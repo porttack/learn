@@ -63,7 +63,7 @@ permalink: /rov2027/crab-worksheet/
   .tbl { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
   .tbl th, .tbl td { border: 1.2px solid var(--ink); padding: 3px 9px; min-width: 0.6in; height: 0.27in; text-align: center; }
   .tbl th { background: #f6f8fa; }
-  .rtag { display: inline-block; border: 2px solid var(--ink); border-radius: 5px; padding: 1px 9px; font-weight: 800; font-size: 10pt; letter-spacing: 0.06em; vertical-align: middle; margin-left: 8px; }
+  .rg { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.05em; vertical-align: super; margin-left: 6px; color: #57606a; text-transform: uppercase; }
   h2 { font-size: 12pt; margin: 8px 0 3px; }
   body.p1only .sheet.ranger { display: none; }
   @media print { body.p1only .sheet.ranger { display: none; } }
@@ -72,8 +72,8 @@ permalink: /rov2027/crab-worksheet/
 <body>
 
 <div class="tools">
-  <p>Page 1 is for Scout and Ranger. Page 2 is Ranger only. The answer key is on the lesson page.</p>
-  <button type="button" onclick="window.print()">Print both pages (Ranger)</button> <button type="button" onclick="document.body.classList.add('p1only');window.print();setTimeout(function(){document.body.classList.remove('p1only')},500)">Print page 1 only (Scout)</button>
+  <p>Page 1 is the core. Page 2 goes a little further (marked Ranger). The answer key is on the lesson page.</p>
+  <button type="button" onclick="window.print()">Print both pages</button> <button type="button" onclick="document.body.classList.add('p1only');window.print();setTimeout(function(){document.body.classList.remove('p1only')},500)">Print page 1 only</button>
 </div>
 
 <div class="sheet">
@@ -114,9 +114,9 @@ permalink: /rov2027/crab-worksheet/
     <div class="fld period">Period</div>
     <div class="fld date">Date</div>
   </div>
-  <h1>European Green Crab <small>A toy model</small><span class="rtag">RANGER</span></h1>
-  <div class="rule">This page is for the Ranger class. A <b>model</b> is a rule you can run again and again. This one is a toy, with made-up numbers, but it shows how trapping fights growth.<br>
-  Each cycle the crabs grow by a fraction <b>r</b>, then trapping removes a fraction <b>f</b>: <b>next = now &times; (1 + r) &times; (1 &minus; f)</b>. Use r = 0.5 and start with 100 crabs.</div>
+  <h1>European Green Crab <small>A toy model</small></h1>
+  <div class="rule">A <b>model</b> is a rule you can run again and again. This one is a toy, with made-up numbers, but it shows how trapping fights growth.<br>
+  Each cycle the crabs grow by a fraction <b>r</b>, then trapping removes a fraction <b>f</b>: <b>next = now &times; (1 + r) &times; (1 &minus; f)</b>. Use r = 0.5 and start with 100 crabs. This page goes a little further.<sup class="rg" title="A little extra for Ranger. Scouts can try it too.">R</sup></div>
   <h2>Part 1. Run the model</h2>
   <table class="tbl"><tr><th>Cycle</th><th>f = 0</th><th>f = 0.2</th><th>f = 0.4</th></tr>
   <tr><td>0</td><td>100</td><td>100</td><td>100</td></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr></table>
