@@ -3,10 +3,18 @@ layout: default
 title: Privacy Policy
 permalink: /privacy/
 ---
+<!--
+DRAFT NOTES, delete before publishing
+- Updated by Claude, 2026-12-13, after an audit of what the site loads and stores. Everything I added is marked here; the rest is your published text, unchanged.
+- Added: the "Short version" list of exceptions (it said there were two, and there are more); the "What is not on this site" corrections (forms/uploads and embedded content); the sections "3D tools: OpenSCAD, 3D Files and Python in 3D", "Slide decks and code libraries" and "Videos and other embedded content".
+- What I found: slide decks load React and Babel from unpkg.com (20 pages); the 3D tools load libraries from cdn.jsdelivr.net, can read from GitHub and, if you sign in with your own token, save to it or publish a public gist; the token and your work are kept in the browser; YouTube players on movie and CS50 pages; one image from cs50.harvard.edu and one terminal recording from asciinema.org. The Google Drive option in 3D Files is switched off (no client ID set).
+- Not changed, but for you to decide: the FERPA and children's sections are legal claims written before these tools were added. A student can publish a public gist from the OpenSCAD page with their own GitHub account; the FERPA section does not mention it.
+- Not checked: how GitHub, unpkg.com, jsDelivr or YouTube log requests; whether the CS50 problem pages' embeds set cookies (the youtube-nocookie.com player is used on some pages, the plain youtube.com player on others).
+-->
 
 # Privacy Policy
 
-Effective date: November 4, 2026
+Effective date: November 4, 2026. Updated December 13, 2026.
 
 ## Short version
 
@@ -15,15 +23,15 @@ from anyone who visits it. There are no accounts, no forms, and no
 analytics or tracking scripts. Almost every page is a static file with
 nowhere for visitor data to go, even if that were the intent.
 
-There are two exceptions, and both keep your own work in your own
-browser. The Working in Python pathway embeds an in-browser Python
-environment (JupyterLite) so you can run notebooks live, and it uses
-your browser's local storage to save your work between visits.
-TurtleLab, a block-based drawing tool, keeps a copy of the blocks and
-notes you are working on in your browser's local storage so that refreshing the
-page does not lose them. In both cases the storage stays entirely on
-your device and is never transmitted to any server. Both are explained
-in full below. (JSLogo, a Logo interpreter we host, keeps nothing at all.)
+A few pages are exceptions, and each is explained in full below.
+Several tools keep your own work in your own browser's local storage:
+the Working in Python pathway (JupyterLite), TurtleLab, and the 3D tools
+(OpenSCAD, 3D Files and Python in 3D). That storage stays on your device and is
+never sent to a server run by this site. The 3D tools can also, only when you
+press a button, read from or save to GitHub, and for saving they use a GitHub
+token you paste in yourself. Slide decks load a few code libraries from another
+site (unpkg.com), the 3D tools load libraries from jsDelivr, and some pages show a YouTube video player or a picture or recording
+from another site. (JSLogo, a Logo interpreter we host, keeps nothing at all.)
 
 ## Why that is true, technically
 
@@ -62,9 +70,8 @@ place.
 - No user accounts or login of any kind
 - No analytics (for example, Google Analytics), tracking pixels, or
   advertising code
-- No comment sections or embedded third-party widgets that require a
-  login
-- No forms, quizzes, or file uploads that transmit data anywhere
+- No comment sections or embedded widgets that require a login. The only third-party content on pages is described below (code libraries, video players and a few pictures).
+- No forms or quizzes. The only things that can send something to another service are the GitHub buttons in the 3D tools, and only when you press them (see below).
 - No cookies of any kind used to identify, track, or recognize you
   across visits or across sites. (The Working in Python pathway and
   TurtleLab keep your work locally using your browser's storage, not
@@ -139,6 +146,54 @@ fresh. TurtleLab's Logo box has a button that opens your program in JSLogo. The 
 travels in the part of the address after the `#`, which stays in your browser, and it is
 opened on this same site. What changed from the original is listed on the
 [about page]({{ '/logo/about-this-copy.html' | relative_url }}).
+
+## 3D tools: OpenSCAD, 3D Files and Python in 3D
+
+The [OpenSCAD](/openscad/) page, the [3D Files](/stl/) page and the Python in 3D
+lessons run in your browser. They load their code libraries (three.js and
+similar) from [cdn.jsdelivr.net](https://www.jsdelivr.com/), a public code host,
+so jsDelivr can see your IP address, browser type and which page asked, as with
+any request. Your designs, and the Python you type, are not sent to this site.
+
+To let you keep your work between visits, they use your browser's local storage:
+the code or drawing you are working on, the files you opened, and a note that
+hands a project from one page to another. It stays on your device and is not a
+cookie. You can clear it through your browser's site settings.
+
+Both pages can also talk to GitHub, but only for things you ask for. If you paste
+a link to a `.scad` file, a gist or a repository, the page fetches it from
+GitHub (`api.github.com`, `raw.githubusercontent.com`), so GitHub sees the
+request. If you want to save a file to a repository, or use "Share as public
+gist", you paste a GitHub personal access token yourself. The page keeps that
+token in your browser's local storage, under a name that includes the repository,
+and sends it only to GitHub. Anyone who uses the same browser profile on that
+device could use it, so on a shared computer remove it when you are finished.
+**Anything you publish to GitHub this way is stored by GitHub under your own
+account, may be public, and is governed by GitHub's policies, not this one.**
+3D Files also has a Google Drive option; it is switched off, and nothing is sent
+to Google unless that is ever turned on, in which case this page will be updated
+first. The [Vectorize](/vec/) page keeps everything in your browser: its page policy
+tells the browser to refuse any request to another site.
+
+## Slide decks and code libraries
+
+The slide decks (the pages marked "slides") use React and Babel, two open source
+code libraries, which they load from [unpkg.com](https://unpkg.com), another
+public code host, instead of from this site. When a slide deck opens, your browser
+asks unpkg.com for those files, so unpkg.com and the network that serves it can
+see your IP address, browser type and which page asked. Nothing you do on the
+slides is sent anywhere.
+
+## Videos and other embedded content
+
+The movie pages show the film's trailer, and some CS50 problem pages show a
+walkthrough video, in a YouTube player. YouTube is run by Google. Most pages use
+the "privacy-enhanced" player (`youtube-nocookie.com`), which YouTube says does
+not store information about you until you play the video; a few use the regular
+`youtube.com` player. When a page with a player loads, your browser contacts
+YouTube, and if you play the video YouTube's own privacy policy applies. One CS50
+problem page also loads a picture from cs50.harvard.edu and a terminal recording
+from [asciinema.org](https://asciinema.org). Those sites see the request, as above.
 
 ## Hosting and standard web server logs
 
