@@ -8,16 +8,17 @@ part1:
   - q: "Who do they meet in the Overworld who already knows how to survive?"
     options: ["Steve", "Alex", "A villager", "A skeleton"]
     answer: A
-  - q: "What do the group have to do to get by in the Overworld?"
+  - q: "What does the group have to do to get by in the Overworld?"
     options: ["Wait for rescue", "Make tools and shelters from the blocks around them", "Hide from everyone", "Pay for supplies"]
     answer: B
   - q: "Who is the main villain who wants to take over the Overworld?"
     options: ["Malgosha, the leader of the piglins", "A creeper named Carl", "Steve", "The Ender Dragon"]
     answer: A
 part2_title: "Think and Reflect"
+part2_note: "Answer any TWO of questions 6 to 9, then answer question 10."
 part2:
   - label: "Self-Awareness"
-    text: "Henry feels like he does not fit in until he starts making things. What is something you make or do that makes you feel like yourself? What does it feel like when you are doing it?"
+    text: "Henry's ideas get laughed at in his old world, but in the Overworld they help save everyone. What is something you make or do that makes you feel like yourself? What does it feel like when you are doing it?"
     lines: 4
   - label: "Social Awareness"
     text: "Henry and Natalie have lost their mother and moved to a new town. How can you tell when someone is carrying something heavy? What would you do to help a new kid?"
@@ -26,7 +27,7 @@ part2:
     text: "The group is made of people who would never be friends. Pick a moment when they had to cooperate to solve a problem. What did each person bring to the team?"
     lines: 4
   - label: "Responsible Decision-Making"
-    text: "Garrett has to decide whether to run away from a problem or stay. Name a choice a character made that was brave or foolish. What would you have done?"
+    text: "Name a choice a character made that was brave or foolish. Why do you think so? What would you have done?"
     lines: 4
   - label: "Personal Connection"
     text: "Which character in the movie do you think you are most like and why? (Henry, Natalie, Garrett, Dawn, Steve, or another character)"

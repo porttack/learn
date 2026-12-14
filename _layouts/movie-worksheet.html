@@ -31,6 +31,7 @@ layout: minimal
 
   <div class="ws-back{% if ws.one_side or ws.part2_flows %} ws-same-side{% endif %}">
   <h2>Part 2: {{ ws.part2_title }}</h2>
+  {% if ws.part2_note %}<p class="ws-part2-note"><strong>{{ ws.part2_note }}</strong></p>{% endif %}
   <ol class="ws-free" start="6">
   {% for q in ws.part2 %}
     <li>
