@@ -25,9 +25,6 @@ collections:
   electronics101:
     output: true
     permalink: /electronics101/:name/
-  rovrobotics:
-    output: true
-    permalink: /rovrobotics/:name/
   cs50psets:
     output: true
     permalink: /cs50-psets/:name/
@@ -56,10 +53,6 @@ defaults:
     values:
       layout: lesson
       pathway: electronics101
-  - scope: { path: "", type: "rovrobotics" }
-    values:
-      layout: lesson
-      pathway: rovrobotics
   - scope: { path: "", type: "cs50psets" }
     values:
       layout: lesson

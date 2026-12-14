@@ -33,8 +33,8 @@ pathway/lesson content here as that transition lands.
 AND teacher recommendation. Underwater robotics (MATE ROV): students run
 the class as a simulated engineering company with roles/titles, meeting an
 RFP from the competition manual — design, build, and test an ROV, then
-compete at local/regional events. This is the course the `rovrobotics`
-pathway serves.
+compete at local/regional events. Its ROV material now lives at
+rov.porttack.com (`../rov`).
 
 ## Architecture
 
@@ -42,20 +42,19 @@ One Jekyll **collection per pathway**. A pathway is a sequenced set of
 lessons for one course or unit.
 
     _pico/         MicroPython on Raspberry Pi Pico
-    _rovrobotics/  MATE ROV: running the program as an engineering studio
     _electronics101/  Tinkercad circuit sequence
 
-Collections give `/rovrobotics/card-0-2-writing-a-design-decision-record/`
-for free via the permalink config. Filenames use the stable card number, not
+Collections give each lesson its own address (for example `/pico/<name>/`)
+for free via the permalink config. Filenames use a stable number, not
 a sequence prefix, so inserting a lesson later never forces a rename cascade;
 `order:` front matter alone drives sort and prev/next nav. Each pathway also
-has a landing page at `rovrobotics/index.md` with `permalink: /rovrobotics/`.
+has a landing page at `pico/index.md` with `permalink: /pico/`.
 
 `_data/pathways.yml` drives the site index. `suggest_edits: true` on a
 pathway there adds "Suggest an edit" / "Request a change or fix" / "History"
 links to the bottom of its lesson pages (GitHub web editor, a prefilled
 issue, and on-demand version history; see `_layouts/lesson.html`). On for
-CS Unplugged, CS50 Problems, and ROV Robotics. `docx_export: true` adds a
+CS Unplugged and CS50 Problems. `docx_export: true` adds a
 "Download as Word (.docx)" button (in-browser conversion of the page as
 shown; `assets/js/docx-export.js`); on for CS Unplugged. Add a pathway there when you
 create its collection, and add the collection to `_config.yml`.
@@ -112,18 +111,19 @@ in kramdown: the answer key's `<section>` needs `markdown="1"`.
 
 ### ROV material moved to rov.porttack.com (2026-12-13)
 
-The ROV pages are no longer built here. The core lessons, the ROV Scout Journey (SeaMATE) and ROV 2027 live in the `porttack/rov`
-repo (`../rov`, rov.porttack.com), and the SLV program calendar is `../slvrov` (slvrov.porttack.com). The old addresses
-(`/rov/`, `/rov/why-we-float*`, `/rovmate/**`, `/rov2027/**`) are 80 small redirect pages that forward to the same path on
-rov.porttack.com (the core lessons went to `/lessons/`), keeping `?` and `#`. Delete them when nothing links there. The generators
-(`build_rovmate_library.py`, `build_landmap.py`) and the Hurricane checker went with the content.
+The ROV pages are no longer built here. The core lessons, the ROV Scout Journey (SeaMATE), ROV 2027, the RANGER 2027 Navigator and
+ROV Robotics (the old studio program, kept as an archive) live in the `porttack/rov` repo (`../rov`, rov.porttack.com). The SLV class's
+own sprint calendar went to `../slvrov` (slvrov.porttack.com/sprints/). The old addresses (`/rov/`, `/rov/why-we-float*`, `/rovmate/**`,
+`/rov2027/**`, `/rovrobotics/**`, `/ranger2027/`) are small redirect pages that forward to the same path on rov.porttack.com (the core
+lessons went to `/lessons/`, the sprint calendar to slvrov), keeping `?` and `#`. Delete them when nothing links there. The generators
+(`build_rovmate_library.py`, `build_landmap.py`) and the Hurricane checker went with the content. `_data/site_menu.yml` and the home
+cards in `_data/pathways.yml` still point at the old addresses, which forward.
 
 **Still here:** the ROV inventory moved to rov.porttack.com/resources/ on 2026-12-13 (the untracked `rov/resources.md` here is an old copy; delete it),
-`_rovrobotics/` (the unused studio pathway, an archive), the MATE map under `standards/mate/`, the CS50
+the MATE map under `standards/mate/`, the CS50
 Profiling Float pages and Argo data that the ROV 2027 float lessons load from here by full address (do not move
 `assets/js/cs50psets/float-data.js`, `float-sim-data.js` or `assets/img/cs50psets/argo-float-aranda.jpg` without telling
 `../rov`), and all standards alignment. The standards widget is never copied to `rov`: it stays here, loaded cross-origin.
-The home cards for ROV in `_data/pathways.yml` still point at the old addresses, which forward.
 
 ### CS Unplugged (`_unplugged/`)
 
@@ -411,7 +411,7 @@ Front matter:
     ---
     layout: lesson
     title: "Reading a depth sensor"
-    pathway: rovrobotics
+    pathway: pico
     order: 8
     source: original          # or rpi-pico-2e
     ---
@@ -419,7 +419,7 @@ Front matter:
 Figures:
 
     <figure id="fig-8-2">
-      <img src="{{ '/assets/img/rovrobotics/fig-8-2.jpg' | relative_url }}" alt="…">
+      <img src="{{ '/assets/img/pico/fig-8-2.jpg' | relative_url }}" alt="…">
       <figcaption>Figure 8-2: …</figcaption>
     </figure>
 
