@@ -59,6 +59,7 @@ permalink: /stl/
   #bar input[type=number] { width:4.2em; font:inherit; padding:1px 4px; }
   #empty[hidden] { display:none; }
   #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); padding:20px; pointer-events:none; }
+  #empty button { pointer-events:auto; }
   #drop { position:absolute; inset:8px; border:3px dashed var(--accent); border-radius:12px; background:rgba(42,122,226,.12); display:none; align-items:center; justify-content:center; font-size:20px; color:var(--accent); z-index:5; pointer-events:none; }
   body.dragging #drop { display:flex; }
   .site-menu { position:relative; flex:none; z-index:40; }
@@ -133,7 +134,7 @@ permalink: /stl/
     <input id="filter" type="search" placeholder="Search all files by name or folder" aria-label="Search files" hidden>
     <div id="files" class="flist"><div class="note">Type a repository above to see its .stl, .3mf, .scad and .svg files.</div></div>
     <div class="row">
-      <button id="localBtn" class="secondary" title="Look at a file from this computer without saving it anywhere">Preview a file&hellip;</button>
+      <button id="localBtn" class="secondary" title="Look at a file from this computer without saving it anywhere">Open a file&hellip;</button>
       <button id="upBtn" disabled>Upload files&hellip;</button>
       <button id="forget" class="secondary" hidden title="Remove the token this browser saved for this repository">Forget token</button>
     </div>
@@ -144,7 +145,7 @@ permalink: /stl/
   <div class="stage">
     <div id="bar"><span id="barName">Nothing open</span></div>
     <div id="view">
-      <div id="empty">Pick a file on the left, or drag a .stl, .3mf, .scad or .svg file here to preview it.</div>
+      <div id="empty">Pick a file on the left, drag a .stl, .3mf, .scad or .svg file here, or <button id="emptyOpen">Open a file&hellip;</button></div>
       <pre id="scad" hidden></pre>
       <div id="svgView" hidden><img id="svgImg" alt="The SVG drawing"></div>
       <div class="zoom" id="zoom" hidden>
@@ -156,6 +157,12 @@ permalink: /stl/
       <div id="ovpanel" hidden>
         <label><input id="ovh" type="checkbox"> Show overhangs steeper than <input id="ovhAngle" type="number" min="1" max="89" value="45" aria-label="Overhang angle in degrees">&deg;</label>
         <div id="ovInfo">Turn on to see which faces need support when printed.</div>
+        <div class="row" style="margin-top:4px">
+          <button id="orientBtn" class="secondary small" title="Try many ways to lay the part on the print bed and turn it to the one that needs the least support">Find best orientation</button>
+          <button id="orientUndo" class="secondary small" hidden>Undo</button>
+          <button id="orientSave" class="small" hidden title="Save the part as an STL in this orientation">Download oriented STL</button>
+        </div>
+        <div id="orientInfo" style="margin-top:3px"></div>
         <label style="display:block;margin-top:3px"><input id="axes" type="checkbox"> Show numbers on the axes</label>
         <label style="display:block"><input id="gizmo" type="checkbox"> Show X Y Z arrows</label>
       </div>
@@ -358,6 +365,7 @@ function clearModel() {
   if (model) { model.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); scene.remove(model); model = null; }
   if (grid) { scene.remove(grid); grid.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && !labelCache.has(o.material.map.userData.key)) o.material.map.dispose(); o.material.dispose(); } }); grid = null; }
   labelSprites.length = 0;
+  resetOrientUi();
   lastBox = null; $("sizepanel").hidden = true; $("ovpanel").hidden = true; $("zoom").hidden = true;
 }
 function setModel(obj, note) {
@@ -506,6 +514,101 @@ function applyOverhang(infoOnly) {
   else { info.append(document.createElement("i"), `Red: ${pct.toFixed(1)}% of the surface (${Number((over * f2).toFixed({ mm: 0, cm: 2, in: 3 }[u]))} ${UNIT_NAME[u]}\u00b2) needs support.`); }
   draw();
 }
+// ---- orientation: try many ways of standing the part on the bed, keep the one with the least overhang ----
+function resetOrientUi() { for (const id of ["orientUndo", "orientSave"]) $(id).hidden = true; $("orientInfo").textContent = ""; orientBefore = null; }
+let orientBefore = null;   // { position, quaternion } of the model before the last turn
+function worldTriangles() {
+  model.updateMatrixWorld(true);
+  const parts = [], v = new THREE.Vector3(); let n = 0;
+  model.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, pos = g.attributes.position, idx = g.index, cnt = idx ? idx.count : pos.count, out = new Float64Array(cnt * 3);
+    for (let i = 0; i < cnt; i++) { v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(o.matrixWorld); out[3 * i] = v.x; out[3 * i + 1] = v.y; out[3 * i + 2] = v.z; }
+    parts.push(out); n += cnt;
+  });
+  const all = new Float64Array(n * 3); let at = 0; for (const p of parts) { all.set(p, at); at += p.length; }
+  return all;
+}
+// Overhang area when the direction u points up: faces tilted down past the limit that are not on the bed itself.
+function overhangFor(tri, nrm, area, u, lim, out) {
+  const T = area.length; let lo = Infinity;
+  for (let i = 0; i < tri.length; i += 3) { const h = tri[i] * u[0] + tri[i + 1] * u[1] + tri[i + 2] * u[2]; if (h < lo) lo = h; }
+  let over = 0, contact = 0;
+  for (let t = 0; t < T; t++) {
+    const o = 9 * t, nu = nrm[3 * t] * u[0] + nrm[3 * t + 1] * u[1] + nrm[3 * t + 2] * u[2];
+    if (nu >= lim && nu > -0.999) continue;
+    const hmax = Math.max(tri[o] * u[0] + tri[o + 1] * u[1] + tri[o + 2] * u[2], tri[o + 3] * u[0] + tri[o + 4] * u[1] + tri[o + 5] * u[2], tri[o + 6] * u[0] + tri[o + 7] * u[1] + tri[o + 8] * u[2]);
+    if (hmax > lo + 0.01) { if (nu < lim) over += area[t]; } else if (nu <= -0.999) contact += area[t];
+  }
+  if (out) out.contact = contact;
+  return over;
+}
+function findBestOrientation() {
+  const tri = worldTriangles(), T = tri.length / 9, nrm = new Float64Array(T * 3), area = new Float64Array(T);
+  let total = 0;
+  for (let t = 0; t < T; t++) {
+    const o = 9 * t, e1x = tri[o + 3] - tri[o], e1y = tri[o + 4] - tri[o + 1], e1z = tri[o + 5] - tri[o + 2], e2x = tri[o + 6] - tri[o], e2y = tri[o + 7] - tri[o + 1], e2z = tri[o + 8] - tri[o + 2];
+    const x = e1y * e2z - e1z * e2y, y = e1z * e2x - e1x * e2z, z = e1x * e2y - e1y * e2x, L = Math.hypot(x, y, z);
+    area[t] = L / 2; total += L / 2; if (L > 0) { nrm[3 * t] = x / L; nrm[3 * t + 1] = y / L; nrm[3 * t + 2] = z / L; }
+  }
+  const lim = -(Math.sin(limitDeg() * Math.PI / 180) + SLACK);
+  const cands = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]];
+  // a good bed face is a big flat one: try the biggest groups of faces that point the same way, each face down
+  const groups = new Map();
+  for (let t = 0; t < T; t++) { const k = [0, 1, 2].map((i) => Math.round(nrm[3 * t + i] * 50)).join(","); const g = groups.get(k) || { a: 0, n: [0, 0, 0] }; g.a += area[t]; for (let i = 0; i < 3; i++) g.n[i] += nrm[3 * t + i] * area[t]; groups.set(k, g); }
+  for (const g of [...groups.values()].sort((p, q) => q.a - p.a).slice(0, 30)) { const L = Math.hypot(...g.n); if (L > 0) cands.push(g.n.map((c) => -c / L)); }
+  const budget = 2e8, nFib = Math.max(40, Math.min(300, Math.floor(budget / (T * 6))));
+  for (let i = 0; i < nFib; i++) { const z = 1 - 2 * (i + 0.5) / nFib, r = Math.sqrt(1 - z * z), a = i * 2.399963229728653; cands.push([r * Math.cos(a), r * Math.sin(a), z]); }
+  // Overhang area, plus a charge when it would stand on almost nothing (a part balanced on a corner has no overhang and cannot be printed)
+  const need = 0.15 * total, cost = (r) => r.over + Math.max(0, need - r.contact);
+  const rate = (u) => { const r = {}; r.over = overhangFor(tri, nrm, area, u, lim, r); return r; };
+  const now = rate([0, 0, 1]);
+  let best = { u: [0, 0, 1], r: now };
+  for (const u of cands) { const r = rate(u); if (cost(r) < cost(best.r) - 0.005 * total) best = { u, r }; }   // it must beat lying as it is by a real margin
+  return { u: best.u, total, before: now.over, after: best.r.over, same: best.u === undefined || best.u[2] === 1 && best.u[0] === 0 && best.u[1] === 0 };
+}
+function turnModel(u) {
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...u).normalize(), new THREE.Vector3(0, 0, 1));
+  const c0 = new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3());
+  model.quaternion.premultiply(q); model.position.applyQuaternion(q); model.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(model), c1 = b.getCenter(new THREE.Vector3());
+  model.position.add(new THREE.Vector3(c0.x - c1.x, c0.y - c1.y, -b.min.z)); model.updateMatrixWorld(true);
+  lastBox = new THREE.Box3().setFromObject(model);
+}
+function showOrientation(msg) {
+  $("ovh").checked = true; updateSize(); fitView(true);
+  $("orientInfo").textContent = msg; $("orientUndo").hidden = false; $("orientSave").hidden = false;
+}
+$("orientBtn").onclick = () => {
+  if (!model) return;
+  $("orientInfo").textContent = "Trying orientations\u2026";
+  setTimeout(() => {
+    const r = findBestOrientation(), f2 = PER_MM[unit()] ** 2, pct = (a) => (r.total ? a / r.total * 100 : 0).toFixed(1);
+    if (r.same) { $("orientInfo").textContent = r.before < 1e-9 ? "It already needs no support as it lies." : `No other way of standing it does better than the ${pct(r.before)}% it has now.`; return; }
+    orientBefore = { position: model.position.clone(), quaternion: model.quaternion.clone() };
+    turnModel(r.u);
+    showOrientation(`Turned it to need ${pct(r.after)}% support (was ${pct(r.before)}%). Download the STL to print it this way.`);
+  }, 30);
+};
+$("orientUndo").onclick = () => {
+  if (!orientBefore || !model) return;
+  model.position.copy(orientBefore.position); model.quaternion.copy(orientBefore.quaternion); model.updateMatrixWorld(true);
+  lastBox = new THREE.Box3().setFromObject(model); resetOrientUi(); updateSize(); fitView(true);
+};
+$("orientSave").onclick = () => {
+  const tri = worldTriangles(), T = tri.length / 9, buf = new ArrayBuffer(84 + T * 50), dv = new DataView(buf);
+  new TextEncoder().encodeInto("Re-oriented by learn.porttack.com/stl", new Uint8Array(buf, 0, 80));
+  dv.setUint32(80, T, true);
+  for (let t = 0; t < T; t++) {
+    const o = 9 * t, p = 84 + 50 * t, e1 = [0, 1, 2].map((i) => tri[o + 3 + i] - tri[o + i]), e2 = [0, 1, 2].map((i) => tri[o + 6 + i] - tri[o + i]);
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], L = Math.hypot(...n) || 1;
+    for (let i = 0; i < 3; i++) dv.setFloat32(p + 4 * i, n[i] / L, true);
+    for (let i = 0; i < 9; i++) dv.setFloat32(p + 12 + 4 * i, tri[o + i], true);
+  }
+  const base = ((current && current.path) || "model").split("/").pop().replace(/\.[^.]+$/, "");
+  const u = URL.createObjectURL(new Blob([buf], { type: "model/stl" }));
+  Object.assign(document.createElement("a"), { href: u, download: base + "-oriented.stl" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
 $("ovh").onchange = () => applyOverhang();
 $("ovhAngle").onchange = () => applyOverhang();
 
@@ -803,6 +906,7 @@ function takeFiles(files) {
   renderLocal(); previewLocal(local[0]);
 }
 $("localBtn").onclick = () => $("localPick").click();
+$("emptyOpen").onclick = () => $("localPick").click();
 $("localPick").onchange = (e) => { if (e.target.files.length) takeFiles(e.target.files); e.target.value = ""; };
 $("localClear").onclick = () => { local = []; renderLocal(); };
 $("localUp").onclick = () => startUpload(local.map((l) => l.file));
