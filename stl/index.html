@@ -59,7 +59,7 @@ permalink: /stl/
   #bar input[type=number] { width:4.2em; font:inherit; padding:1px 4px; }
   #empty[hidden] { display:none; }
   #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); padding:20px; pointer-events:none; }
-  #empty button { pointer-events:auto; }
+  #empty button { pointer-events:auto; margin-left:6px; }
   #drop { position:absolute; inset:8px; border:3px dashed var(--accent); border-radius:12px; background:rgba(42,122,226,.12); display:none; align-items:center; justify-content:center; font-size:20px; color:var(--accent); z-index:5; pointer-events:none; }
   body.dragging #drop { display:flex; }
   .site-menu { position:relative; flex:none; z-index:40; }
@@ -159,8 +159,9 @@ permalink: /stl/
         <div id="ovInfo">Turn on to see which faces need support when printed.</div>
         <div class="row" style="margin-top:4px">
           <button id="orientBtn" class="secondary small" title="Try many ways to lay the part on the print bed and turn it to the one that needs the least support">Find best orientation</button>
+          <button id="fillBtn" class="secondary small" title="Where a face hangs in the air over a gap, add solid material straight down to whatever is below it (or the bed)">Fill under overhangs</button>
           <button id="orientUndo" class="secondary small" hidden>Undo</button>
-          <button id="orientSave" class="small" hidden title="Save the part as an STL in this orientation">Download oriented STL</button>
+          <button id="orientSave" class="small" hidden title="Save the part as an STL the way it is now">Download STL for printing</button>
         </div>
         <div id="orientInfo" style="margin-top:3px"></div>
         <label style="display:block;margin-top:3px"><input id="axes" type="checkbox"> Show numbers on the axes</label>
@@ -494,13 +495,13 @@ function applyOverhang(infoOnly) {
     let g = o.geometry;
     if (g.index) { const old = g; g = old.toNonIndexed(); g.userData = { ...old.userData }; o.geometry = g; old.dispose(); }   // one color per triangle needs its own corners
     if (g.attributes.color && !g.userData.origColor) g.userData.origColor = g.attributes.color; else if (!g.attributes.color) g.userData.madeColor = true;
-    const pos = g.attributes.position, tris = pos.count / 3, col = new Float32Array(pos.count * 3);
+    const skip = g.userData.skip, pos = g.attributes.position, tris = pos.count / 3, col = new Float32Array(pos.count * 3);
     for (let t = 0; t < tris; t++) {
       a.fromBufferAttribute(pos, 3 * t).applyMatrix4(o.matrixWorld); b.fromBufferAttribute(pos, 3 * t + 1).applyMatrix4(o.matrixWorld); c.fromBufferAttribute(pos, 3 * t + 2).applyMatrix4(o.matrixWorld);
       n.crossVectors(e1.subVectors(b, a), e2.subVectors(c, a));
       const area = n.length() / 2; if (area > 0) n.normalize();
       total += area;
-      const bad = Math.max(a.z, b.z, c.z) > lo + 0.01 && n.z < lim;   // not just sitting on the bed
+      const bad = Math.max(a.z, b.z, c.z) > lo + 0.01 && n.z < lim && !(skip && skip[t]);   // not just sitting on the bed, and not the inside end of a fill
       if (bad) over += area;
       const k = bad ? RED : YELLOW;
       for (let v = 0; v < 3; v++) { col[(3 * t + v) * 3] = k.r; col[(3 * t + v) * 3 + 1] = k.g; col[(3 * t + v) * 3 + 2] = k.b; }
@@ -515,8 +516,8 @@ function applyOverhang(infoOnly) {
   draw();
 }
 // ---- orientation: try many ways of standing the part on the bed, keep the one with the least overhang ----
-function resetOrientUi() { for (const id of ["orientUndo", "orientSave"]) $(id).hidden = true; $("orientInfo").textContent = ""; orientBefore = null; }
-let orientBefore = null;   // { position, quaternion } of the model before the last turn
+function resetOrientUi() { for (const id of ["orientUndo", "orientSave"]) $(id).hidden = true; $("orientInfo").textContent = ""; undoFn = null; }
+let undoFn = null;   // puts the model back as it was before the last turn or fill
 function worldTriangles() {
   model.updateMatrixWorld(true);
   const parts = [], v = new THREE.Vector3(); let n = 0;
@@ -585,19 +586,96 @@ $("orientBtn").onclick = () => {
   setTimeout(() => {
     const r = findBestOrientation(), f2 = PER_MM[unit()] ** 2, pct = (a) => (r.total ? a / r.total * 100 : 0).toFixed(1);
     if (r.same) { $("orientInfo").textContent = r.before < 1e-9 ? "It already needs no support as it lies." : `No other way of standing it does better than the ${pct(r.before)}% it has now.`; return; }
-    orientBefore = { position: model.position.clone(), quaternion: model.quaternion.clone() };
+    const pos = model.position.clone(), quat = model.quaternion.clone();
+    undoFn = () => { model.position.copy(pos); model.quaternion.copy(quat); model.updateMatrixWorld(true); lastBox = new THREE.Box3().setFromObject(model); };
     turnModel(r.u);
     showOrientation(`Turned it to need ${pct(r.after)}% support (was ${pct(r.before)}%). Download the STL to print it this way.`);
   }, 30);
 };
 $("orientUndo").onclick = () => {
-  if (!orientBefore || !model) return;
-  model.position.copy(orientBefore.position); model.quaternion.copy(orientBefore.quaternion); model.updateMatrixWorld(true);
-  lastBox = new THREE.Box3().setFromObject(model); resetOrientUi(); updateSize(); fitView(true);
+  if (!undoFn || !model) return;
+  const f = undoFn; resetOrientUi(); f(); updateSize(); fitView(true);
+};
+
+// ---- fill under overhangs: a face that hangs in the air gets solid material straight down to what is below it ----
+function meshFromTris(tri, skip) {
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(tri), 3));
+  g.computeVertexNormals(); if (skip) g.userData.skip = skip;
+  return new THREE.Mesh(g, mat());
+}
+function fillUnderOverhangs() {
+  const tri = worldTriangles(), T = tri.length / 9, lim = -(Math.sin(limitDeg() * Math.PI / 180) + SLACK);
+  let lo = Infinity, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < tri.length; i += 3) { lo = Math.min(lo, tri[i + 2]); x0 = Math.min(x0, tri[i]); x1 = Math.max(x1, tri[i]); y0 = Math.min(y0, tri[i + 1]); y1 = Math.max(y1, tri[i + 1]); }
+  const nz = new Float64Array(T), flagged = new Uint8Array(T);
+  for (let t = 0; t < T; t++) {
+    const o = 9 * t, e1x = tri[o + 3] - tri[o], e1y = tri[o + 4] - tri[o + 1], e1z = tri[o + 5] - tri[o + 2], e2x = tri[o + 6] - tri[o], e2y = tri[o + 7] - tri[o + 1], e2z = tri[o + 8] - tri[o + 2];
+    const x = e1y * e2z - e1z * e2y, y = e1z * e2x - e1x * e2z, z = e1x * e2y - e1y * e2x, L = Math.hypot(x, y, z);
+    nz[t] = L > 0 ? z / L : 0;
+    flagged[t] = L > 0 && nz[t] < lim && Math.max(tri[o + 2], tri[o + 5], tri[o + 8]) > lo + 0.01 ? 1 : 0;
+  }
+  let nFlag = 0; for (let t = 0; t < T; t++) nFlag += flagged[t];
+  if (!nFlag) return null;
+  // a grid over the floor plan, so a ray straight down only looks at the faces near it
+  const G = Math.max(8, Math.min(300, Math.round(Math.sqrt(T)))), cw = (x1 - x0 || 1) / G, ch = (y1 - y0 || 1) / G, cells = new Map();
+  const cell = (cx, cy) => Math.min(G - 1, Math.max(0, cx)) * G + Math.min(G - 1, Math.max(0, cy));
+  for (let t = 0; t < T; t++) {
+    const o = 9 * t, ax = Math.min(tri[o], tri[o + 3], tri[o + 6]), bx = Math.max(tri[o], tri[o + 3], tri[o + 6]), ay = Math.min(tri[o + 1], tri[o + 4], tri[o + 7]), by = Math.max(tri[o + 1], tri[o + 4], tri[o + 7]);
+    for (let cx = Math.floor((ax - x0) / cw); cx <= Math.floor((bx - x0) / cw); cx++) for (let cy = Math.floor((ay - y0) / ch); cy <= Math.floor((by - y0) / ch); cy++) { const k = cell(cx, cy); (cells.get(k) || cells.set(k, []).get(k)).push(t); }
+  }
+  const EMBED = 0.2, key = (x, y, z) => Math.round(x * 1e4) + "," + Math.round(y * 1e4) + "," + Math.round(z * 1e4), floorOf = new Map();
+  function floorBelow(px, py, pz) {   // z of the floor under a point (the bed when nothing is below), and how deep to go into it
+    const k = key(px, py, pz); if (floorOf.has(k)) return floorOf.get(k);
+    let best = -Infinity, up = false;
+    for (const t of cells.get(cell(Math.floor((px - x0) / cw), Math.floor((py - y0) / ch))) || []) {
+      const o = 9 * t, ax = tri[o], ay = tri[o + 1], bx = tri[o + 3], by = tri[o + 4], cx = tri[o + 6], cy = tri[o + 7], d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+      if (Math.abs(d) < 1e-12) continue;
+      const l1 = ((by - cy) * (px - cx) + (cx - bx) * (py - cy)) / d, l2 = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) / d, l3 = 1 - l1 - l2;
+      if (l1 < -1e-9 || l2 < -1e-9 || l3 < -1e-9) continue;
+      const z = l1 * tri[o + 2] + l2 * tri[o + 5] + l3 * tri[o + 8];
+      if (z < pz - 0.002 && z > best) { best = z; up = nz[t] > 0; }
+    }
+    const r = best === -Infinity ? { z: lo, solid: false } : { z: up ? best - EMBED : best, solid: up };
+    floorOf.set(k, r); return r;
+  }
+  const out = [], skip = [];
+  const push = (a, b, c, sk) => { out.push(...a, ...b, ...c); skip.push(sk ? 1 : 0); };
+  const edges = new Set();
+  const V = (t, i) => [tri[9 * t + 3 * i], tri[9 * t + 3 * i + 1], tri[9 * t + 3 * i + 2]];
+  for (let t = 0; t < T; t++) if (flagged[t]) for (let i = 0; i < 3; i++) { const a = V(t, i), b = V(t, (i + 1) % 3); edges.add(key(...a) + ">" + key(...b)); }
+  for (let t = 0; t < T; t++) {
+    if (!flagged[t]) { push(V(t, 0), V(t, 1), V(t, 2), false); continue; }
+    const P = [V(t, 0), V(t, 1), V(t, 2)], F = P.map((p) => floorBelow(p[0], p[1], p[2])), Q = P.map((p, i) => [p[0], p[1], Math.min(F[i].z, p[2])]);
+    push(Q[0], Q[1], Q[2], F.every((f) => f.solid));   // the new underside (inside the body below when it lands on one)
+    for (let i = 0; i < 3; i++) {
+      const j = (i + 1) % 3;
+      if (edges.has(key(...P[j]) + ">" + key(...P[i]))) continue;   // shared with another face that is filled too: no wall
+      // outward from the new solid: the edge direction crossed with the face normal (which points down)
+      const e = [P[j][0] - P[i][0], P[j][1] - P[i][1]], out2 = [-e[1], e[0]];   // e x (0,0,-1), in x and y
+      const w = [P[i], P[j], Q[j]], u = [w[1][0] - w[0][0], w[1][1] - w[0][1], w[1][2] - w[0][2]], v = [w[2][0] - w[0][0], w[2][1] - w[0][1], w[2][2] - w[0][2]];
+      const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2]], flip = n[0] * out2[0] + n[1] * out2[1] < 0;
+      const wall = (a, b, c) => flip ? push(a, c, b, true) : push(a, b, c, true);
+      wall(P[i], P[j], Q[j]); wall(P[i], Q[j], Q[i]);
+    }
+  }
+  return { tris: out, skip: Uint8Array.from(skip), count: nFlag };
+}
+$("fillBtn").onclick = () => {
+  if (!model) return;
+  $("orientInfo").textContent = "Filling…";
+  setTimeout(() => {
+    const before = worldTriangles(), r = fillUnderOverhangs();
+    if (!r) { $("orientInfo").textContent = "Nothing hangs in the air at this angle, so there is nothing to fill."; return; }
+    const cam = camera.position.clone(), tgt = controls.target.clone();
+    setModel(meshFromTris(r.tris, r.skip), unitNote);
+    camera.position.copy(cam); controls.target.copy(tgt); controls.update();
+    undoFn = () => { setModel(meshFromTris(before), unitNote); camera.position.copy(cam); controls.target.copy(tgt); controls.update(); };
+    showOrientation(`Filled under ${r.count} faces that hung in the air. The new material runs straight down to what is below. Download the STL to print it.`);
+  }, 30);
 };
 $("orientSave").onclick = () => {
   const tri = worldTriangles(), T = tri.length / 9, buf = new ArrayBuffer(84 + T * 50), dv = new DataView(buf);
-  new TextEncoder().encodeInto("Re-oriented by learn.porttack.com/stl", new Uint8Array(buf, 0, 80));
+  new TextEncoder().encodeInto("Changed by learn.porttack.com/stl", new Uint8Array(buf, 0, 80));
   dv.setUint32(80, T, true);
   for (let t = 0; t < T; t++) {
     const o = 9 * t, p = 84 + 50 * t, e1 = [0, 1, 2].map((i) => tri[o + 3 + i] - tri[o + i]), e2 = [0, 1, 2].map((i) => tri[o + 6 + i] - tri[o + i]);
@@ -607,7 +685,7 @@ $("orientSave").onclick = () => {
   }
   const base = ((current && current.path) || "model").split("/").pop().replace(/\.[^.]+$/, "");
   const u = URL.createObjectURL(new Blob([buf], { type: "model/stl" }));
-  Object.assign(document.createElement("a"), { href: u, download: base + "-oriented.stl" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  Object.assign(document.createElement("a"), { href: u, download: base + "-print.stl" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
 };
 $("ovh").onchange = () => applyOverhang();
 $("ovhAngle").onchange = () => applyOverhang();
