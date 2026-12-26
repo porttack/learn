@@ -31,26 +31,16 @@
     Then build a click game that uses and, or and not. Then steer a snake with
     the keyboard, moved by a timer. Last, make a game of your own.
 
-- id: python3d-studio
-  banner: /assets/img/python3d/studio-banner.png
-  banner_alt: "Python in 3D Studio: a blue 3D cube with a hole, next to a few lines of code"
-  title: "Python in 3D Studio"
-  url: /python3d/studio/
+- id: 3d
+  banner: /assets/img/3d/banner.png
+  banner_alt: "3D tools: a yellow washer with bolt holes next to a few lines of OpenSCAD code"
+  title: "3D: Python in 3D, OpenSCAD, 3D Files and more"
+  url: https://3d.porttack.com/
   blurb: >-
-    The tool the lessons use, open on its own: type Python, see the 3D model
-    appear, spin it around, and export it for printing. Start here if you
-    already know what you want to build.
-
-- id: python3d
-  banner: /assets/img/python3d/lessons-banner.png
-  banner_alt: "Python in 3D Lessons: a flat square becomes a solid cube, then a cube with a hole"
-  title: "Python in 3D Lessons"
-  url: /python3d/
-  blurb: >-
-    A short series of lessons: write Python and watch it become an actual 3D
-    model you can spin around and print. Same idea as the 2D shapes you
-    already know, one more axis: boxes, cylinders, extruded text, booleans,
-    holes.
+    Design and print 3D parts in the browser. Python in 3D (a Studio and a
+    short series of lessons), the real OpenSCAD, a viewer for your STL and
+    OpenSCAD files, and a tool that turns a picture into an SVG. These
+    moved to their own site, 3d.porttack.com.
 
 - id: pico
   banner: /assets/img/pico/banner.png
@@ -183,40 +173,6 @@
     float, props, leadership roles and a final presentation. A teacher's
     plan for each session, with the slide decks, documents and standards
     PDFs it uses.
-
-- id: openscad
-  banner: /assets/img/openscad/banner.png
-  banner_alt: "OpenSCAD: a yellow washer with bolt holes next to a few lines of OpenSCAD code"
-  title: "OpenSCAD"
-  url: /openscad/
-  blurb: >-
-    The real OpenSCAD, running in your browser: type code, see the 3D model,
-    check which parts of it overhang for printing, and download an STL. Your
-    drawings are saved by name in this browser and nothing you type goes to
-    another website.
-
-- id: stl
-  banner: /assets/img/stl/banner.png
-  banner_alt: "3D Files: a yellow L-shaped bracket on a numbered grid next to a list of STL, 3MF and SCAD files"
-  title: "3D Files"
-  url: /stl/
-  blurb: >-
-    Keep your 3D files in a GitHub repository and look at them in your
-    browser: drag in an STL, 3MF or OpenSCAD file, turn it around, measure it
-    in millimeters or inches, check which parts overhang for printing, and
-    upload new files or see earlier versions. Nothing goes anywhere except the
-    repository you choose.
-
-- id: vec
-  banner: /assets/img/vec/banner.png
-  banner_alt: "Vectorize: a pixelated red ring next to the same ring drawn as smooth outlines with anchor points"
-  title: "Vectorize"
-  url: /vec/
-  blurb: >-
-    Turn a PNG, JPG or GIF into an SVG drawing and watch the original and the
-    vector side by side. Tune the cutoff, simplification and number of colors,
-    see how many shapes and points you end up with, then download the SVG at a
-    size in millimeters for 3D work. The picture never leaves your browser.
 
 - id: jslogo
   banner: /assets/img/jslogo/banner.png

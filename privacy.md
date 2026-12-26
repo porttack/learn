@@ -9,12 +9,13 @@ DRAFT NOTES, delete before publishing
 - Added: the "Short version" list of exceptions (it said there were two, and there are more); the "What is not on this site" corrections (forms/uploads and embedded content); the sections "3D tools: OpenSCAD, 3D Files and Python in 3D", "Slide decks and code libraries" and "Videos and other embedded content".
 - What I found: slide decks load React and Babel from unpkg.com (20 pages); the 3D tools load libraries from cdn.jsdelivr.net, can read from GitHub and, if you sign in with your own token, save to it or publish a public gist; the token and your work are kept in the browser; YouTube players on movie and CS50 pages; one image from cs50.harvard.edu and one terminal recording from asciinema.org. The Google Drive option in 3D Files is switched off (no client ID set).
 - Not changed, but for you to decide: the FERPA and children's sections are legal claims written before these tools were added. A student can publish a public gist from the OpenSCAD page with their own GitHub account; the FERPA section does not mention it.
+- 2026-12-25, Claude: the 3D section now only points to 3d.porttack.com (the 3D tools moved there). The "Short version" and "What is not on this site" lines that mention the 3D tools still say "this site"; you decide how to reword them.
 - Not checked: how GitHub, unpkg.com, jsDelivr or YouTube log requests; whether the CS50 problem pages' embeds set cookies (the youtube-nocookie.com player is used on some pages, the plain youtube.com player on others).
 -->
 
 # Privacy Policy
 
-Effective date: November 4, 2026. Updated December 13, 2026.
+Effective date: November 4, 2026. Updated December 25, 2026.
 
 ## Short version
 
@@ -147,33 +148,13 @@ travels in the part of the address after the `#`, which stays in your browser, a
 opened on this same site. What changed from the original is listed on the
 [about page]({{ '/logo/about-this-copy.html' | relative_url }}).
 
-## 3D tools: OpenSCAD, 3D Files and Python in 3D
+## 3D tools
 
-The [OpenSCAD](/openscad/) page, the [3D Files](/stl/) page and the Python in 3D
-lessons run in your browser. They load their code libraries (three.js and
-similar) from [cdn.jsdelivr.net](https://www.jsdelivr.com/), a public code host,
-so jsDelivr can see your IP address, browser type and which page asked, as with
-any request. Your designs, and the Python you type, are not sent to this site.
-
-To let you keep your work between visits, they use your browser's local storage:
-the code or drawing you are working on, the files you opened, and a note that
-hands a project from one page to another. It stays on your device and is not a
-cookie. You can clear it through your browser's site settings.
-
-Both pages can also talk to GitHub, but only for things you ask for. If you paste
-a link to a `.scad` file, a gist or a repository, the page fetches it from
-GitHub (`api.github.com`, `raw.githubusercontent.com`), so GitHub sees the
-request. If you want to save a file to a repository, or use "Share as public
-gist", you paste a GitHub personal access token yourself. The page keeps that
-token in your browser's local storage, under a name that includes the repository,
-and sends it only to GitHub. Anyone who uses the same browser profile on that
-device could use it, so on a shared computer remove it when you are finished.
-**Anything you publish to GitHub this way is stored by GitHub under your own
-account, may be public, and is governed by GitHub's policies, not this one.**
-3D Files also has a Google Drive option; it is switched off, and nothing is sent
-to Google unless that is ever turned on, in which case this page will be updated
-first. The [Vectorize](/vec/) page keeps everything in your browser: its page policy
-tells the browser to refuse any request to another site.
+The 3D tools (Python in 3D, OpenSCAD, 3D Files, Vectorize and the Worm Gear Generator)
+moved to [3d.porttack.com](https://3d.porttack.com/) on December 25, 2026. What they load
+from other sites and what they keep in your browser is described on
+[its privacy page](https://3d.porttack.com/privacy/). The old addresses on this site only
+send you there.
 
 ## Slide decks and code libraries
 
